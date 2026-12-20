@@ -13,6 +13,115 @@ export const AUTHOR = {
 
 export const ARTICLES = [
   {
+    id: "nextjs-security-release-december-2026",
+    slug: L("actualizacion-seguridad-nextjs-16-5-2", "nextjs-security-update-16-5-2"),
+    title: L("Actualización de seguridad de Next.js: 16.5.2 y 15.5.31", "Next.js security update: 16.5.2 and 15.5.31"),
+    h1: L("Actualización de seguridad de Next.js de diciembre de 2026: qué corrige y cómo proteger tu aplicación", "Next.js December 2026 security update: what it fixes and how to protect your app"),
+    description: L("Next.js 16.5.2 y 15.5.31 corrigen ocho vulnerabilidades. Cómo saber si tu proyecto está afectado, actualizar y mover la autorización fuera del Proxy.", "Next.js 16.5.2 and 15.5.31 fix eight vulnerabilities. How to check whether your project is affected, update safely and move authorization out of Proxy."),
+    published: "2026-12-20",
+    updated: "2026-12-20",
+    topic: L("Ciberseguridad", "Cybersecurity"),
+    related: [["service", "application-security"], ["service", "web-applications"], ["research", "website-security-checklist"]],
+    body: [
+      ["p", L("El 15 de diciembre de 2026 Next.js publicó las versiones 16.5.2 y 15.5.31, que corrigen ocho vulnerabilidades: cinco de severidad alta y tres media. Si mantienes una aplicación en producción con Next.js 15 o 16, conviene actualizar esta semana.", "On December 15, 2026, Next.js released versions 16.5.2 and 15.5.31, fixing eight vulnerabilities: five rated high and three medium. If you run a production app on Next.js 15 or 16, plan to update this week.")],
+      ["p", L("El boletín trae además un cambio de criterio que afecta a cómo se diseña la seguridad: el Proxy (antes middleware) deja de considerarse una frontera de autorización.", "The release also brings a policy change that affects how you design security: Proxy (formerly middleware) is no longer treated as an authorization boundary.")],
+      ["h2", L("Qué vulnerabilidades corrige la actualización de diciembre", "Which vulnerabilities the December release fixes")],
+      ["p", L("Estas son las ocho, con su identificador GHSA tal como aparecen en el anuncio oficial. Cada una exige condiciones concretas, así que no todas afectan a todas las aplicaciones.", "These are the eight issues, with the GHSA identifiers listed in the official announcement. Each requires specific conditions, so not every app is affected by all of them.")],
+      ["ul", [
+        L("Alta · GHSA-4f2j-f7g9-g3gf: una cadena de redirecciones desde una Server Action puede enviar credenciales de la plataforma a un origen del atacante.", "High · GHSA-4f2j-f7g9-g3gf: a Server Action redirect chain can send platform credentials to an attacker-controlled origin."),
+        L("Alta · GHSA-rq6j-fh97-5944: un distDir que se solapa con una carpeta estática servida expone artefactos del build, incluidas las claves de cifrado de Server Actions. La carpeta .next por defecto no está afectada.", "High · GHSA-rq6j-fh97-5944: a distDir that overlaps a served static folder exposes build artifacts, including Server Action encryption keys. The default .next folder is not affected."),
+        L("Alta · GHSA-88fg-wmqf-r2vf: una petición HEAD sin autenticar a un Route Handler GET con streaming puede consumir memoria sin límite.", "High · GHSA-88fg-wmqf-r2vf: an unauthenticated HEAD request to a streaming GET Route Handler can allocate unbounded memory."),
+        L("Alta · GHSA-8887-pcm3-cj28 y GHSA-7v27-pfr2-q832: imágenes TIFF manipuladas o PNG con proporciones extremas pueden tumbar la optimización de imágenes.", "High · GHSA-8887-pcm3-cj28 and GHSA-7v27-pfr2-q832: crafted TIFF images or PNGs with extreme aspect ratios can take down Image Optimization."),
+        L("Media · GHSA-v7pf-f7p7-pj9g: el prefetch de un Link hacia otro origen puede provocar cross-site scripting si el destino lo controla un atacante.", "Medium · GHSA-v7pf-f7p7-pj9g: prefetching a cross-origin Link can lead to cross-site scripting when an attacker controls the target."),
+        L("Media · GHSA-v3w4-h9c5-whmh: parámetros de consulta duplicados pueden saltarse una autorización hecha en el Proxy.", "Medium · GHSA-v3w4-h9c5-whmh: duplicate query parameters can bypass authorization enforced in Proxy."),
+        L("Media · GHSA-ccxq-p9j9-rxm5: la descarga de fuentes de Turbopack confía en autoridades de certificación comprometidas.", "Medium · GHSA-ccxq-p9j9-rxm5: Turbopack font fetching trusts compromised certificate authorities."),
+      ]],
+      ["h2", L("Cómo saber si tu proyecto está afectado", "How to check whether your project is affected")],
+      ["p", L("Lo primero es ver qué versión tienes instalada. Ejecuta npm ls next en la raíz del proyecto. Están corregidas la 16.5.2 o superior de la rama 16.5, y la 15.5.31 o superior de la rama 15.5.", "Start by checking the installed version. Run npm ls next in the project root. Fixed versions are 16.5.2 or later on the 16.5 line, and 15.5.31 or later on the 15.5 line.")],
+      ["p", L("Para que nadie despliegue una versión vulnerable por descuido, puedes añadir este comprobador al pipeline de CI. No usa dependencias y también trata como no corregidas las versiones canary anteriores al parche.", "To stop anyone from deploying a vulnerable version by accident, add this check to your CI pipeline. It has no dependencies and also treats canary builds that predate the patch as unfixed.")],
+      ["code", "javascript", `// scripts/check-next.mjs — fails the build if Next.js predates the December 2026 fixes
+import { createRequire } from "node:module";
+
+const require = createRequire(import.meta.url);
+const { version } = require("next/package.json");
+
+export function isPatched(v) {
+  const [core, pre] = v.split("-");
+  const [major, minor, patch] = core.split(".").map(Number);
+  const atLeast = (min) => patch > min || (patch === min && !pre); // 16.5.2-canary.1 < 16.5.2
+  if (major > 16) return true;
+  if (major === 16) return minor > 5 || (minor === 5 && atLeast(2));
+  if (major === 15) return minor === 5 && atLeast(31);
+  return false; // older lines are not covered by this release
+}
+
+if (!isPatched(version)) {
+  console.error(\`next@\${version} is missing the December 2026 security fixes. Update to 16.5.2+ or 15.5.31+.\`);
+  process.exit(1);
+}
+console.log(\`next@\${version} includes the December 2026 security fixes.\`);`],
+      ["p", L("Ejecútalo con node scripts/check-next.mjs después de instalar las dependencias. Si la versión no está corregida, termina con código 1 y el pipeline se detiene.", "Run it with node scripts/check-next.mjs after installing dependencies. If the version is not fixed, it exits with code 1 and the pipeline stops.")],
+      ["h2", L("Cómo actualizar Next.js a la versión corregida", "How to update Next.js to a fixed version")],
+      ["p", L("Actualiza dentro de tu rama: npm install next@16.5.2 si estás en la 16.5, o npm install next@15.5.31 si estás en la 15.5. Cualquier parche posterior de la misma rama también sirve. Después ejecuta tus pruebas y revisa el build antes de desplegar.", "Update within your line: npm install next@16.5.2 on 16.5, or npm install next@15.5.31 on 15.5. Any later patch on the same line works too. Then run your tests and check the build before deploying.")],
+      ["note", L("Según la política de soporte de Next.js, la rama 15 recibirá actualizaciones de seguridad hasta el 31 de enero de 2027. Si sigues en la 15, este es buen momento para planificar el paso a la 16.", "According to the Next.js support policy, the 15 line will receive security releases through January 31, 2027. If you are still on 15, this is a good time to plan the move to 16.")],
+      ["h2", L("El Proxy ya no es una frontera de autorización", "Proxy is no longer an authorization boundary")],
+      ["p", L("Desde esta versión, Next.js trata los bypass del Proxy como errores normales, no como vulnerabilidades. La razón: el equipo lleva tiempo recomendando autorizar cerca de los datos, en Server Components, Server Actions, Route Handlers o una capa de acceso a datos.", "Starting with this release, Next.js treats Proxy bypasses as regular bugs, not vulnerabilities. The reason: the team has long recommended authorizing close to the data, in Server Components, Server Actions, Route Handlers or a data access layer.")],
+      ["p", L("En la práctica, si tu aplicación decide quién puede ver qué solo en el Proxy, un fallo de configuración del matcher o un bypass deja los datos expuestos, y ya no habrá un aviso de seguridad que te alerte. La comprobación tiene que estar también donde se leen los datos.", "In practice, if your app decides who can see what only in Proxy, a matcher mistake or a bypass leaves data exposed, and there will be no security advisory to warn you. The check must also live where the data is read.")],
+      ["p", L("Este Route Handler aplica tres lecciones del boletín: autentica, comprueba que el recurso pertenece a la organización del usuario y define un HEAD explícito sin cuerpo.", "This Route Handler applies three lessons from the release: it authenticates, checks that the resource belongs to the user's organization, and defines an explicit, bodyless HEAD.")],
+      ["code", "typescript", `// app/api/reports/[id]/route.ts
+import { getCurrentUser } from "@/lib/auth";
+import { findReport } from "@/lib/reports";
+
+type Context = { params: Promise<{ id: string }> };
+
+export async function GET(_request: Request, { params }: Context) {
+  // 1. Authentication: who is making the request?
+  const user = await getCurrentUser();
+  if (!user) return new Response("Unauthorized", { status: 401 });
+
+  // 2. Authorization next to the data: does this report belong to their organization?
+  const { id } = await params;
+  const report = await findReport(id);
+  if (!report || report.orgId !== user.orgId) {
+    return new Response("Not found", { status: 404 });
+  }
+
+  return Response.json({ id: report.id, title: report.title });
+}
+
+// Explicit, bodyless HEAD: Next.js no longer answers HEAD by running GET.
+export async function HEAD() {
+  return new Response(null, { status: 204 });
+}`],
+      ["p", L("Devolver 404 en lugar de 403 cuando el recurso es de otra organización evita confirmar que ese identificador existe. El HEAD explícito no sustituye a la actualización, pero impide que Next.js ejecute el GET completo para responder a un HEAD.", "Returning 404 instead of 403 when the resource belongs to another organization avoids confirming that the ID exists. The explicit HEAD does not replace the update, but it stops Next.js from running the full GET to answer a HEAD request.")],
+      ["h2", L("Patrones de código que conviene revisar", "Code patterns worth reviewing")],
+      ["p", L("Actualizar corrige las vulnerabilidades, pero el boletín también señala patrones que merece la pena revisar en cualquier proyecto:", "Updating fixes the vulnerabilities, but the release also points to patterns worth reviewing in any project:")],
+      ["ul", [
+        L("Server Actions que redirigen a una ruta propia que, a su vez, redirige a un dominio externo.", "Server Actions that redirect to an app route which then redirects to an external domain."),
+        L("Un distDir personalizado dentro de public o de cualquier carpeta que sirva archivos estáticos.", "A custom distDir inside public or any folder that serves static files."),
+        L("Route Handlers GET que devuelven streams y no tienen un HEAD propio.", "GET Route Handlers that return streams and have no HEAD handler of their own."),
+        L("Imágenes subidas por usuarios que pasan por la optimización de imágenes.", "User-uploaded images that go through Image Optimization."),
+        L("Componentes Link cuyo href viene de datos que puede controlar un usuario.", "Link components whose href comes from data a user can control."),
+        L("Reglas de autorización en el Proxy que dependen de parámetros de la URL.", "Authorization rules in Proxy that depend on URL query parameters."),
+      ]],
+      ["h2", L("Qué hacer hoy", "What to do today")],
+      ["ol", [
+        L("Ejecuta npm ls next en cada proyecto y apunta la versión.", "Run npm ls next in every project and note the version."),
+        L("Actualiza a 16.5.2 o 15.5.31 (o un parche posterior de tu rama) y despliega después de pasar las pruebas.", "Update to 16.5.2 or 15.5.31 (or a later patch on your line) and deploy once tests pass."),
+        L("Añade el comprobador de versión al CI.", "Add the version check to CI."),
+        L("Busca autorizaciones que solo vivan en el Proxy y repítelas donde se leen los datos.", "Find authorization that lives only in Proxy and repeat it where the data is read."),
+      ]],
+      ["p", L("Si quieres que revise la seguridad de tu aplicación Next.js, incluidas las Server Actions, los Route Handlers y el control de acceso, puedes escribirme desde la página de contacto.", "If you want me to review your Next.js app's security, including Server Actions, Route Handlers and access control, you can reach me through the contact page.")],
+      ["sources", [
+        [L("Next.js: anuncio de seguridad de diciembre de 2026", "Next.js: December 2026 Security Release"), "https://nextjs.org/blog/december-2026-security-release"],
+        [L("Next.js: guía de seguridad de datos", "Next.js: Data Security guide"), "https://nextjs.org/docs/app/guides/data-security"],
+        [L("Next.js: referencia de Route Handlers (route.js)", "Next.js: Route Handlers reference (route.js)"), "https://nextjs.org/docs/app/api-reference/file-conventions/route"],
+        [L("Next.js: referencia de Proxy", "Next.js: Proxy reference"), "https://nextjs.org/docs/app/api-reference/file-conventions/proxy"],
+        [L("Next.js: política de soporte", "Next.js: Support policy"), "https://nextjs.org/support-policy"],
+      ]],
+    ],
+  },
+  {
     id: "choose-software-company",
     slug: L("como-elegir-desarrollador-software", "how-to-choose-a-software-developer"),
     title: L("Cómo elegir quién desarrolla tu software", "How to choose who builds your software"),
@@ -258,7 +367,7 @@ with check (
     published: "2026-11-15",
     updated: "2026-12-14",
     topic: L("Ciberseguridad", "Cybersecurity"),
-    related: [["service", "websites"], ["service", "infrastructure-security"], ["project", "codegurex-com"]],
+    related: [["service", "websites"], ["service", "infrastructure-security"], ["project", "codegurex-com"], ["research", "nextjs-security-release-december-2026"]],
     body: [
       ["p", L(
         "Una página web corporativa parece de bajo riesgo, pero es la puerta de entrada de tu empresa: recibe datos de contacto, carga scripts de terceros y representa tu marca. Esta es la lista que aplico antes de publicar mis propios sitios, incluido codegurex.com.",

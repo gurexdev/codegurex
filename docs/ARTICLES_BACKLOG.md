@@ -40,3 +40,6 @@ Palabra clave principal entre paréntesis (ES / EN).
 - [ ] CORS explicado: por qué tu API da error y cómo configurarlo bien (cors error / cors explained)
 - [ ] Subida de archivos segura en una aplicación web (subida de archivos segura / secure file upload)
 - [ ] Cómo guardar contraseñas correctamente: bcrypt y Argon2 (hash contraseñas / password hashing argon2)
+
+## Publicados por actualidad
+- [x] 2026-12-20 · Actualización de seguridad de Next.js de diciembre de 2026 (16.5.2 / 15.5.31) · `nextjs-security-release-december-2026`
