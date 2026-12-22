@@ -104,6 +104,10 @@ export const WORK_SEO = {
     title: L("SonoraTrino: app para aprender trompeta | CodeGurex", "SonoraTrino: trumpet learning app | CodeGurex"),
     h1: L("SonoraTrino: aplicación para aprender trompeta en español", "SonoraTrino: an app to learn the trumpet in Spanish"),
   },
+  alertmanta: {
+    title: L("AlertManta: diario digital con mapa de alertas | CodeGurex", "AlertManta: local news site with alerts map | CodeGurex"),
+    h1: L("AlertManta: medio digital de noticias locales con mapa de alertas", "AlertManta: local news outlet with an alerts map"),
+  },
   barbus: {
     title: L("BARBUS: software de gestión para barberías | CodeGurex", "BARBUS: barbershop management software | CodeGurex"),
     h1: L("BARBUS: software de gestión para barberías", "BARBUS: barbershop management software"),
@@ -115,10 +119,6 @@ export const WORK_SEO = {
   brisel: {
     title: L("BRISEL: catálogo mayorista con pedido por WhatsApp", "BRISEL: wholesale catalog with WhatsApp orders"),
     h1: L("BRISEL: catálogo web mayorista de ropa con pedido por WhatsApp", "BRISEL: wholesale clothing catalog with WhatsApp ordering"),
-  },
-  costflow: {
-    title: L("CostFlow: sistema de inventario y fiados | CodeGurex", "CostFlow: inventory & store-credit SaaS | CodeGurex"),
-    h1: L("CostFlow: sistema de ventas, inventario y fiados para pequeños negocios", "CostFlow: sales, inventory and store-credit system for small businesses"),
   },
   adulam: {
     title: L("Página web para consultorio médico familiar | CodeGurex", "Family medical practice website | CodeGurex"),

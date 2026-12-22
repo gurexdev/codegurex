@@ -266,7 +266,7 @@ export const SERVICES = [
     limits: [L("Trabajo por fases cerradas; cada fase termina con evidencia, no con una fecha.", "I work in closed phases; each phase ends with evidence, not with a date.")],
     requirements: [L("Una persona del negocio que decida sobre el alcance", "A business owner who decides on scope")],
     references: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright"],
-    evidence: [["project", "prez"], ["project", "barbus"], ["project", "costflow"], ["project", "crm"]],
+    evidence: [["project", "prez"], ["project", "barbus"], ["project", "crm"]],
     faq: [],
   },
   {
@@ -292,7 +292,7 @@ export const SERVICES = [
     limits: [L("No reemplazo sistemas contables o tributarios oficiales.", "I do not replace official accounting or tax systems.")],
     requirements: [L("Ejemplos reales de los datos y del proceso actual", "Real examples of the data and the current process")],
     references: ["TypeScript", "PostgreSQL", "Prisma", "SheetJS"],
-    evidence: [["project", "crm"], ["project", "barbus"], ["project", "costflow"]],
+    evidence: [["project", "crm"], ["project", "barbus"]],
     faq: [],
   },
   {

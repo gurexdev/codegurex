@@ -91,7 +91,7 @@ export const TECH = [
     rows: [
       ["Cloudflare Workers · OpenNext", L("Next.js ejecutado en el edge; validado contra el runtime workerd en CI", "Next.js running at the edge, validated against the workerd runtime in CI"), "PREZ"],
       [L("Workers con assets embebidos", "Workers with embedded assets"), L("Sitio completo dentro de un Worker, con caché por ETag y cabeceras de seguridad", "An entire site inside a Worker, with ETag caching and security headers"), "BRISEL"],
-      ["Cloudflare Pages · Vercel", L("Publicación continua de sitios y productos", "Continuous deployment of sites and products"), "ADULAM · BARBUS · CostFlow"],
+      ["Cloudflare Pages · Vercel", L("Publicación continua de sitios y productos", "Continuous deployment of sites and products"), "ADULAM · BARBUS"],
       ["GitHub Actions", L("Pipelines con lockfile congelado, servicios efímeros (Supabase en Docker) y despliegue condicionado a la validación", "Pipelines with frozen lockfiles, ephemeral services (Supabase in Docker) and validation-gated deploys"), "PREZ · CodeGurex.com"],
     ],
   },

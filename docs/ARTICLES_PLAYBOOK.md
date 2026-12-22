@@ -34,7 +34,7 @@ No escribimos temas genéricos con mucha competencia ("qué es JavaScript"). Bus
 - **Nada inventado.** Ni estadísticas, ni clientes, ni resultados, ni precios, ni citas, ni versiones o números de CVE. Todo dato verificable debe venir de la documentación oficial y aparecer en el bloque `sources`.
 - **Código probado.** Todo fragmento de código se ejecuta o compila antes de publicarlo: TypeScript con `tsc`, SQL contra un PostgreSQL local cuando sea posible. Si algo no se puede probar, no se incluye.
 - **Seguridad ofensiva solo defensiva.** Explica cómo detectar y corregir. Nada de exploits listos para usar contra terceros. Recuerda que solo se prueban sistemas propios o con autorización por escrito.
-- **Voz:** primera persona del singular, la de José. Puede mencionar proyectos reales (PREZ, BARBUS, CRM, CostFlow) solo si es cierto lo que se dice de ellos. Nunca "nuestro equipo" ni "nuestra empresa".
+- **Voz:** primera persona del singular, la de José. Puede mencionar proyectos reales (PREZ, BARBUS, CRM, SonoraTrino) solo si es cierto lo que se dice de ellos. Nunca "nuestro equipo" ni "nuestra empresa".
 - **Tono profesional y directo.** Evita las frases de relleno típicas de la IA:
   - "en el mundo actual", "en la era digital", "sin lugar a dudas";
   - "es crucial", "juega un papel fundamental", "adentrémonos", "en conclusión".
