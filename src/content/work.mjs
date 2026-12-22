@@ -80,6 +80,79 @@ export const WORK = [
     ],
   },
   {
+    id: "sonoratrino",
+    slug: L("sonoratrino", "sonoratrino"),
+    name: "SonoraTrino",
+    kind: L("Aplicación para aprender trompeta en español", "Trumpet learning app in Spanish"),
+    sector: L("Educación musical · Trompeta", "Music education · Trumpet"),
+    status: "beta",
+    year: "2026",
+    disciplines: ["engineering", "saas"],
+    featured: false,
+    summary: L(
+      "Academia, afinador con micrófono, entrenamiento de oído y laboratorio de trompeta, para web y Windows. El sonido se analiza en el equipo: no se graba ni se envía.",
+      "Lessons, a microphone tuner, ear training and a trumpet lab in one app, for the web and Windows. Sound is analyzed on the device: it is never recorded or sent.",
+    ),
+    context: L(
+      "SonoraTrino es un entorno de aprendizaje musical en español cuyo primer instrumento es la trompeta. Sigue un método de cuatro pasos: escuchar, entender, tocar y comprobar. Primero el sonido y después el símbolo.",
+      "SonoraTrino is a Spanish-language music learning environment whose first instrument is the trumpet. It follows a four-step method: listen, understand, play and check. Sound first, then the symbol.",
+    ),
+    challenge: L(
+      "Quien empieza con la trompeta practica casi siempre solo y no sabe si la nota que toca es la correcta. La aplicación tenía que escuchar al alumno en tiempo real, decirle qué falla y cómo corregirlo, y hacerlo sin cuentas ni servidores que guarden su sonido.",
+      "Beginners usually practice alone and cannot tell whether the note they play is the right one. The app had to listen to the student in real time, say what is wrong and how to fix it, and do so without accounts or servers that store their sound.",
+    ),
+    solution: L(
+      "Un monorepo en TypeScript con motores separados para la música, la trompeta, el audio, el aprendizaje y el progreso. La detección de notas corre en un AudioWorklet del navegador; los datos se guardan en el propio equipo. La misma aplicación funciona como web instalable sin conexión y como app de escritorio para Windows.",
+      "A TypeScript monorepo with separate engines for music, trumpet, audio, learning and progress. Pitch detection runs in a browser AudioWorklet, and data stays on the device. The same app works as an installable offline web app and as a Windows desktop app.",
+    ),
+    architecture: [
+      [L("Interfaz", "Interface"), ["React 19 · TypeScript", "Vite", L("Sistema de diseño propio", "Custom design system")]],
+      [L("Audio", "Audio"), ["AudioWorklet", L("Detección MPM / YIN", "MPM / YIN pitch detection"), "Web Audio"]],
+      [L("Contenido", "Content"), [L("Lecciones en YAML", "Lessons in YAML"), L("Compilador con Zod", "Zod compiler"), L("Pentagrama SVG propio", "Custom SVG staff")]],
+      [L("Plataformas", "Platforms"), [L("PWA sin conexión", "Offline PWA"), "Tauri 2 · Windows", "IndexedDB"]],
+    ],
+    features: [
+      L("Academia con 67 lecciones de las etapas 0 a 3, repaso espaciado y un coach que propone qué practicar cada día", "Academy with 67 lessons across stages 0 to 3, spaced review and a coach that suggests what to practice each day"),
+      L("Afinador con micrófono, modo guiado y notas largas", "Microphone tuner with a guided mode and long tones"),
+      L("Entrenamiento de oído con dificultad que se adapta a las respuestas", "Ear training whose difficulty adapts to the answers"),
+      L("Trumpet Lab: digitaciones, armónicos y la diferencia entre la nota escrita y la que suena, para trompeta en Si♭ y en Do", "Trumpet Lab: fingerings, harmonics and the difference between written and sounding pitch, for B♭ and C trumpets"),
+      L("Estudio de práctica con metrónomo, calentamiento y descansos", "Practice studio with metronome, warm-up and rest breaks"),
+      L("Progreso por competencias e informe de texto para el profesor", "Progress by skill and a text report for the teacher"),
+      L("Copia de seguridad, borrado de datos y modo claro u oscuro", "Backup, data deletion and light or dark mode"),
+    ],
+    stack: [
+      ["React 19 · TypeScript", L("Modo estricto en todo el monorepo", "Strict mode across the monorepo")],
+      ["AudioWorklet · Web Audio", L("Detección de notas en tiempo real, en el equipo", "Real-time pitch detection on the device")],
+      ["Dexie (IndexedDB)", L("Progreso y resultados guardados en local", "Progress and results stored locally")],
+      ["Zod", L("Validación del contenido de las lecciones al compilar", "Lesson content validated at build time")],
+      ["Tauri 2", L("App de Windows con instalador y actualizaciones firmadas", "Windows app with installer and signed updates")],
+      ["Vitest · Playwright · axe", L("Pruebas unitarias, E2E y de accesibilidad", "Unit, E2E and accessibility tests")],
+      ["pnpm · GitHub Actions", L("Monorepo y comprobación completa en cada push", "Monorepo and a full check on every push")],
+    ],
+    contribution: L(
+      "Investigación pedagógica, arquitectura, motores de música, trompeta y audio, contenido de las lecciones, interfaz, app de escritorio y pruebas.",
+      "Teaching research, architecture, music, trumpet and audio engines, lesson content, interface, desktop app and tests.",
+    ),
+    results: [
+      L("570 pruebas unitarias en verde en 45 archivos, ejecutadas el 22/12/2026.", "570 unit tests passing across 45 files, run on 2026-12-22."),
+      L("Las 67 lecciones pasan la validación de esquema, referencias y música del compilador de contenido.", "All 67 lessons pass the content compiler's schema, reference and music checks."),
+      L("Digitaciones de la trompeta cotejadas con la tabla publicada por Yamaha.", "Trumpet fingerings cross-checked against Yamaha's published chart."),
+    ],
+    pending: L(
+      "Versión de prueba 0.1.0. Pendiente: revisión de las lecciones por un profesor de trompeta, pruebas con alumnos reales, firma de código de Windows y publicación.",
+      "Test release 0.1.0. Pending: lesson review by a trumpet teacher, testing with real students, Windows code signing and public release.",
+    ),
+    basis: L("Código fuente revisado, pruebas y build ejecutados en local (repositorio privado)", "Source code reviewed, tests and build run locally (private repository)"),
+    evidence: [
+      [L("Repositorio privado", "Private repository"), L("2 apps, 9 paquetes, 16 decisiones de arquitectura (ADR)", "2 apps, 9 packages, 16 architecture decision records")],
+      [L("Documentación", "Documentation"), L("Arquitectura, producto, seguridad, QA e investigación educativa", "Architecture, product, security, QA and teaching research")],
+    ],
+    images: [
+      ["sonoratrino-home", L("Pantalla de inicio de SonoraTrino: escuchar, entender, tocar y comprobar (versión de prueba)", "SonoraTrino home screen: listen, understand, play and check (test release)")],
+      ["sonoratrino-lab", L("Trumpet Lab: explorador de notas con pentagrama, pistones, frecuencia y consejo de afinación", "Trumpet Lab: note explorer with staff, valves, frequency and tuning tip")],
+    ],
+  },
+  {
     id: "barbus",
     slug: L("barbus", "barbus"),
     name: "BARBUS",
@@ -478,7 +551,7 @@ export const WORK = [
 
 // Display order: strongest client-facing work first (visual impact and business value),
 // in-house experiments last.
-export const WORK_ORDER = ["brisel", "adulam", "prez", "crm", "barbus", "costflow", "psicoquiz", "codegurex-com"];
+export const WORK_ORDER = ["brisel", "adulam", "prez", "sonoratrino", "crm", "barbus", "costflow", "psicoquiz", "codegurex-com"];
 WORK.sort((a, b) => WORK_ORDER.indexOf(a.id) - WORK_ORDER.indexOf(b.id));
 
 // Other verified-by-owner work without a full case study yet.
@@ -487,6 +560,7 @@ export const INDEX_ONLY = [];
 // CodeGurex 2.0: one English slug per project (same in both languages) and a category.
 const PROJECT_META = {
   prez: ["prez", "saas"],
+  sonoratrino: ["sonoratrino", "saas"],
   barbus: ["barbus", "saas"],
   crm: ["sales-crm", "saas"],
   costflow: ["costflow", "saas"],
