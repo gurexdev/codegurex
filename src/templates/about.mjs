@@ -136,8 +136,8 @@ ${hero({
         "I work across the whole lifecycle: architecture, database, backend, interface, deployment and security testing. That end-to-end view is what I bring to auditing other teams' applications.",
       )}</p>
       <p>${_(
-        "Proyectos recientes: PREZ (SaaS de entrenamiento con Next.js, Supabase y Row Level Security), un CRM comercial a medida, BARBUS y CostFlow. Publico herramientas de seguridad open source en GitHub.",
-        "Recent projects: PREZ (a training SaaS built with Next.js, Supabase and Row Level Security), a custom sales CRM, BARBUS and CostFlow. I publish open-source security tools on GitHub.",
+        "Proyectos recientes: PREZ (SaaS de entrenamiento con Next.js, Supabase y Row Level Security), un CRM comercial a medida y BARBUS. Publico herramientas de seguridad open source en GitHub.",
+        "Recent projects: PREZ (a training SaaS built with Next.js, Supabase and Row Level Security), a custom sales CRM and BARBUS. I publish open-source security tools on GitHub.",
       )}</p>
     </div>
   </div>

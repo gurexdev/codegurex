@@ -331,51 +331,77 @@ export const WORK = [
     ],
   },
   {
-    id: "costflow",
-    slug: L("costflow", "costflow"),
-    name: "CostFlow",
-    kind: L("SaaS para pequeños negocios", "SaaS for small businesses"),
-    sector: L("Comercio · Tiendas, restaurantes, distribuidoras", "Retail · Shops, restaurants, distributors"),
+    id: "alertmanta",
+    slug: L("alertmanta", "alertmanta"),
+    name: "AlertManta",
+    kind: L("Medio digital de noticias locales con mapa de alertas", "Local digital news outlet with an alerts map"),
+    sector: L("Medios digitales · Noticias locales", "Digital media · Local news"),
     status: "published",
     year: "2026",
-    disciplines: ["engineering", "saas"],
+    disciplines: ["web", "engineering"],
     featured: false,
     summary: L(
-      "Compras, ventas, fiados e inventario en un solo lugar, con utilidad y margen automáticos y datos separados por negocio.",
-      "Purchases, sales, store credit and inventory in one place, with automatic profit and margin and data separated per business.",
+      "Diario digital local con noticias de fuentes citadas, mapa de zonas afectadas, tráfico, clima y estado del mar, publicado en Cloudflare Workers.",
+      "Local digital newspaper with source-cited news, a map of affected areas, traffic, weather and sea conditions, published on Cloudflare Workers.",
     ),
     context: L(
-      "Tiendas, panaderías y minimarkets registran su operación en cuadernos, Excel y mensajes. El fiado —crédito informal a clientes— casi nunca queda bien controlado.",
-      "Shops, bakeries and minimarkets record their operations in notebooks, Excel and messages. Store credit — informal tabs for customers — is rarely tracked well.",
+      "AlertManta reúne en un solo sitio lo que un vecino necesita saber cada día: qué pasó, qué barrios están afectados, cómo está el tráfico y qué tiempo hará. No tiene cuentas de usuario ni formularios.",
+      "AlertManta brings together what residents need to know every day: what happened, which neighbourhoods are affected, how the traffic is and what the weather will be. It has no user accounts and no forms.",
     ),
     challenge: L(
-      "Una herramienta simple para usuarios no técnicos, que calcule la utilidad sin trabajo extra y mantenga aislada la información de cada negocio.",
-      "A simple tool for non-technical users that calculates profit with no extra work and keeps each business's information isolated.",
+      "Un medio local publica varias noticias al día y cada una tiene que llegar rápido a Google, a las redes y al lector desde el celular. Al mismo tiempo, un error en una noticia o en el mapa no puede tumbar el sitio ni publicar información sin fuente.",
+      "A local outlet publishes several stories a day, and each one has to reach Google, social media and readers on their phones quickly. At the same time, a mistake in a story or on the map must not take the site down or publish information without a source.",
     ),
     solution: L(
-      "Un SaaS multi-tenant con panel de ventas, compras, fiados y utilidad, y comparación de los últimos seis meses.",
-      "A multi-tenant SaaS with a dashboard for sales, purchases, credit and profit, plus a six-month comparison.",
+      "Las noticias se escriben como archivos Markdown en el repositorio y un script las valida en cada compilación: campos obligatorios, fechas y fuentes con HTTPS. Si algo falla, la compilación se detiene y el sitio sigue con la versión anterior. Publicar es hacer push.",
+      "Stories are written as Markdown files in the repository, and a script validates them on every build: required fields, dates and HTTPS sources. If something fails, the build stops and the site keeps the previous version. Publishing is a git push.",
     ),
     architecture: [
-      [L("Aplicación", "Application"), ["Next.js", L("Panel y registros", "Dashboard and records")]],
-      [L("Datos", "Data"), ["Supabase", "PostgreSQL", "Multi-tenant"]],
+      [L("Contenido", "Content"), [L("Noticias en Markdown", "Markdown stories"), L("Validación al compilar", "Build-time validation"), L("Zonas en JSON", "Zones in JSON")]],
+      [L("Aplicación", "Application"), ["Next.js · App Router", "TypeScript", "Tailwind CSS"]],
+      [L("Datos en vivo", "Live data"), ["MapLibre", "Mapbox Traffic", "Open-Meteo"]],
+      [L("Entrega", "Delivery"), ["OpenNext → Workers", L("Páginas estáticas", "Static pages"), "CSP · HSTS"]],
     ],
     features: [
-      L("Ventas y compras", "Sales and purchases"),
-      L("Fiados por cliente", "Customer credit tabs"),
-      L("Inventario", "Inventory"),
-      L("Utilidad, margen y alertas", "Profit, margin and alerts"),
+      L("Portada editorial y noticias por categoría, con fuentes citadas en cada artículo", "Editorial front page and news by category, with sources cited in every story"),
+      L("Mapa de zonas afectadas; cada zona necesita una noticia publicada que la respalde", "Map of affected areas; every zone must be backed by a published story"),
+      L("Tráfico, clima y estado del mar en tiempo real", "Live traffic, weather and sea conditions"),
+      L("Páginas por barrio con su estado en el mapa", "Neighbourhood pages with their status on the map"),
+      L("Búsqueda interna, RSS y sitemap de Google News", "Site search, RSS and a Google News sitemap"),
+      L("Imagen para redes generada para cada noticia", "A social sharing image generated for every story"),
+      L("Páginas de política editorial, correcciones, fuentes y privacidad", "Editorial policy, corrections, sources and privacy pages"),
     ],
     stack: [
-      ["Next.js", L("Aplicación", "Application")],
-      ["Supabase · PostgreSQL", L("Autenticación y datos aislados por negocio", "Authentication and per-business isolated data")],
+      ["Next.js 14 · React 18", L("Páginas generadas al compilar", "Pages generated at build time")],
+      ["TypeScript · Tailwind CSS", L("Tipado y estilos de toda la interfaz", "Typing and styling across the interface")],
+      ["MapLibre · Mapbox", L("Mapa de zonas y tráfico en vivo", "Zones map and live traffic")],
+      ["Open-Meteo", L("Clima y oleaje sin clave de API", "Weather and waves without an API key")],
+      ["OpenNext · Cloudflare Workers", L("Publicación automática en cada push", "Automatic deployment on every push")],
+      [L("Cabeceras de seguridad", "Security headers"), L("CSP, HSTS, X-Frame-Options y Permissions-Policy", "CSP, HSTS, X-Frame-Options and Permissions-Policy")],
     ],
-    contribution: L("Producto completo.", "Full product."),
-    results: [L("Producto publicado con suscripción mensual.", "Published product with a monthly subscription.")],
-    basis: L("Documentación del propietario y captura real; código no revisado en esta auditoría", "Owner documentation and a real screenshot; source code not reviewed in this audit"),
-    evidence: [[L("Sitio", "Site"), "costflow-five.vercel.app"]],
-    link: "https://costflow-five.vercel.app",
-    images: [["costflow", L("Página principal de CostFlow con el panel de ventas, utilidad, compras y fiados", "CostFlow homepage with the sales, profit, purchases and credit dashboard")]],
+    contribution: L(
+      "Desarrollo completo del sitio, sistema de publicación por archivos, mapa de zonas, integraciones de datos, SEO para noticias y publicación.",
+      "Full site development, file-based publishing system, zones map, data integrations, news SEO and deployment.",
+    ),
+    results: [
+      L("465 noticias publicadas con fuentes citadas, a 22/12/2026.", "465 stories published with cited sources, as of 2026-12-22."),
+      L("983 páginas estáticas generadas en una compilación verificada en local.", "983 static pages generated in a build verified locally."),
+      L("Último despliegue en Cloudflare Workers Builds completado con éxito el 22/12/2026.", "Latest Cloudflare Workers Builds deployment completed successfully on 2026-12-22."),
+    ],
+    pending: L(
+      "Pendiente: APIs oficiales o acuerdos de datos para tráfico y servicios básicos, y actualizar Next.js a una versión con soporte de seguridad.",
+      "Pending: official APIs or data agreements for traffic and public services, and an upgrade to a Next.js version with security support.",
+    ),
+    basis: L("Código fuente revisado, build ejecutado en local y despliegue verificado (repositorio privado)", "Source code reviewed, build run locally and deployment verified (private repository)"),
+    evidence: [
+      [L("Sitio publicado", "Live site"), "alertmanta.com"],
+      [L("Repositorio", "Repository"), L("Privado · Next.js · Cloudflare Workers", "Private · Next.js · Cloudflare Workers")],
+    ],
+    link: "https://alertmanta.com/",
+    images: [
+      ["alertmanta-home", L("Portada de AlertManta con la noticia principal y las últimas publicaciones", "AlertManta front page with the lead story and the latest stories")],
+      ["alertmanta-noticia", L("Página de noticia de AlertManta con categoría, autoría, fecha y botones para compartir", "AlertManta story page with category, byline, date and share buttons")],
+    ],
   },
   {
     id: "adulam",
@@ -551,7 +577,7 @@ export const WORK = [
 
 // Display order: strongest client-facing work first (visual impact and business value),
 // in-house experiments last.
-export const WORK_ORDER = ["brisel", "adulam", "prez", "sonoratrino", "crm", "barbus", "costflow", "psicoquiz", "codegurex-com"];
+export const WORK_ORDER = ["brisel", "adulam", "alertmanta", "prez", "sonoratrino", "crm", "barbus", "psicoquiz", "codegurex-com"];
 WORK.sort((a, b) => WORK_ORDER.indexOf(a.id) - WORK_ORDER.indexOf(b.id));
 
 // Other verified-by-owner work without a full case study yet.
@@ -563,9 +589,9 @@ const PROJECT_META = {
   sonoratrino: ["sonoratrino", "saas"],
   barbus: ["barbus", "saas"],
   crm: ["sales-crm", "saas"],
-  costflow: ["costflow", "saas"],
   brisel: ["brisel-wholesale-catalog", "web"],
   adulam: ["adulam-medical-practice", "web"],
+  alertmanta: ["alertmanta", "web"],
   psicoquiz: ["psicoquiz", "web"],
   "codegurex-com": ["codegurex-com", "security"],
 };
@@ -574,13 +600,3 @@ for (const item of WORK) {
   item.slug = slug;
   item.category = category;
 }
-
-// Public, verifiable code that is not a full case study.
-INDEX_ONLY.push({
-  name: "CodeGurex Finance",
-  kind: L("Aplicación de finanzas personales y de negocio (uso propio)", "Personal and business finance app (own use)"),
-  stack: "Next.js · Supabase · Prisma",
-  status: "internal",
-  note: L("Repositorio público; sin despliegue público", "Public repository; no public deployment"),
-  link: "https://github.com/gurexdev/codegurex-finance",
-});

@@ -75,7 +75,7 @@ Revisión de un consultor SEO externo: demasiado texto corrido, encabezados gen�
 4. **Cloudflare → Rules → Redirect Rules / Bulk Redirects**: carga `docs/cloudflare-redirects.csv` para que las 14 URLs antiguas respondan con 301.
 
 ### Semanas 2–4 — primeros enlaces y reseñas
-5. **Enlaces desde tus propios proyectos**, la fuente de autoridad más rápida y legítima: en el pie de ADULAM (ya enlaza a codegurex.com), BARBUS y CostFlow, usa un texto descriptivo como *"Desarrollado por CodeGurex — desarrollo de software en Ecuador"*, que enlace a la portada o a `/servicios/saas/`.
+5. **Enlaces desde tus propios proyectos**, la fuente de autoridad más rápida y legítima: en el pie de ADULAM (ya enlaza a codegurex.com) y BARBUS, usa un texto descriptivo como *"Desarrollado por CodeGurex — desarrollo de software en Ecuador"*, que enlace a la portada o a `/servicios/saas/`.
 6. **Reseñas en Google Business Profile** de clientes reales (ADULAM, Tahor Clean, usuarios de BARBUS). Pídelas con el enlace directo de reseñas de la ficha. Nunca compres reseñas.
 7. **Perfiles consistentes** (mismo nombre, web y teléfono): LinkedIn (página de empresa, no solo perfil personal), Clutch, GoodFirms, directorios de Ecuador y la Cámara de Comercio de Manta.
 8. **Unifica cuentas**: el sitio enlaza a `linkedin.com/in/codegurex` y `github.com/gurexdev`, mientras que el CV usa `linkedin.com/in/gurexdev`. Elige una identidad y úsala en todas partes.

@@ -94,7 +94,7 @@ Es la fuente de autoridad más rápida y totalmente legítima.
 |---|---|---|
 | Consultorio ADULAM | Ya enlaza a codegurex.com en el pie | Nada |
 | BRISEL | Crédito "codegurex" **sin enlace** (`src/config/store.ts`, `credit.url: ''`) | Poner `url: 'https://codegurex.com'` y volver a desplegar (`npm run deploy`) |
-| BARBUS, CostFlow | Por revisar | Pie con "Desarrollado por CodeGurex" enlazando a `https://codegurex.com` |
+| BARBUS | Por revisar | Pie con "Desarrollado por CodeGurex" enlazando a `https://codegurex.com` |
 
 ---
 
