@@ -13,6 +13,140 @@ export const AUTHOR = {
 
 export const ARTICLES = [
   {
+    id: "nextjs-webpack-to-turbopack",
+    slug: L("migrar-nextjs-webpack-a-turbopack", "migrate-nextjs-webpack-to-turbopack"),
+    title: L("Migrar Next.js de webpack a Turbopack antes de Next.js 17", "Migrate Next.js from webpack to Turbopack"),
+    h1: L("Next.js deja webpack: cómo migrar tu proyecto a Turbopack antes de Next.js 17", "Next.js is dropping webpack: how to migrate your project to Turbopack before Next.js 17"),
+    description: L("Next.js 17 eliminará webpack a principios de 2027. Cómo detectar qué ata tu proyecto a webpack y pasar loaders, alias y DefinePlugin a Turbopack.", "Next.js 17 removes webpack in early 2027. How to find what ties your project to webpack and move loaders, aliases and DefinePlugin to Turbopack."),
+    published: "2026-12-22",
+    updated: "2026-12-22",
+    topic: L("Desarrollo de software", "Software development"),
+    related: [["service", "web-applications"], ["service", "custom-systems"], ["research", "nextjs-security-release-december-2026"]],
+    body: [
+      ["p", L("El 16 de diciembre de 2026 el equipo de Next.js anunció que Next.js 17, previsto para principios de 2027, tendrá Turbopack como único bundler y eliminará el soporte de webpack. Si tu proyecto todavía compila con webpack, ahora es buen momento para planificar el cambio.", "On December 16, 2026, the Next.js team announced that Next.js 17, planned for early 2027, will make Turbopack the only bundler and remove webpack support. If your project still builds with webpack, now is a good time to plan the switch.")],
+      ["p", L("En este artículo explico cómo saber qué ata tu proyecto a webpack, cómo traducir las configuraciones más comunes y cómo comprobar que la migración no rompe nada. Todo el código lo he probado con Next.js 16.5.3.", "This article covers how to find what ties your project to webpack, how to translate the most common configurations and how to check that the migration breaks nothing. I tested all the code with Next.js 16.5.3.")],
+      ["h2", L("Qué anunció Next.js y a quién afecta", "What Next.js announced and who is affected")],
+      ["p", L("Turbopack ya es el bundler por defecto de next dev y next build desde Next.js 16. Según el blog oficial, en el último mes generó el 90,4 % de los builds de producción de proyectos con Next.js 16. El resto sigue con webpack, normalmente con el flag --webpack.", "Turbopack has been the default bundler for next dev and next build since Next.js 16. According to the official blog, it ran 90.4% of Next.js 16 production builds over the past month. The rest still use webpack, usually through the --webpack flag.")],
+      ["p", L("El motivo, según el equipo de Next.js, es mantener un solo compilador. Con webpack, Next.js coordina varias instancias para servidor, navegador y edge, mientras que Turbopack usa un único grafo de módulos. Funciones recientes como \"use cache: remote\" o los assets estáticos inmutables dependen de esa integración.", "According to the Next.js team, the reason is to maintain a single compiler. With webpack, Next.js coordinates several compiler instances for server, browser and edge, while Turbopack uses one module graph. Recent features such as \"use cache: remote\" and immutable static assets depend on that integration.")],
+      ["p", L("Te afecta si cualquiera de estos puntos se cumple en tu proyecto:", "You are affected if any of these applies to your project:")],
+      ["ul", [
+        L("Algún script de package.json, del CI o del despliegue usa next build --webpack o next dev --webpack.", "A package.json, CI or deployment script runs next build --webpack or next dev --webpack."),
+        L("Tu next.config tiene una función webpack(), propia o añadida por un wrapper como withBundleAnalyzer.", "Your next.config has a webpack() function, your own or added by a wrapper such as withBundleAnalyzer."),
+        L("Usas loaders o plugins de webpack: raw-loader, @svgr/webpack, DefinePlugin o similares.", "You use webpack loaders or plugins: raw-loader, @svgr/webpack, DefinePlugin and the like."),
+      ]],
+      ["note", L("No hay que migrar con prisas: Next.js amplió el soporte de la versión 16 LTS, que recibirá correcciones críticas y de seguridad durante al menos 18 meses después de que salga Next.js 17, hasta finales de 2028.", "There is no need to rush: Next.js extended support for Next.js 16 LTS, which will get critical bug fixes and security updates for at least 18 months after Next.js 17 ships, through late 2028.")],
+      ["h2", L("Cómo saber qué ata tu proyecto a webpack", "How to find what ties your project to webpack")],
+      ["p", L("La guía oficial recomienda revisar los scripts, la función webpack() y los wrappers de configuración antes de tocar nada. Este script sin dependencias hace esa revisión inicial y termina con código 1 si encuentra algo, así que también sirve en el CI.", "The official guide recommends reviewing scripts, the webpack() function and config wrappers before changing anything. This dependency-free script does that first pass and exits with code 1 when it finds something, so it also works in CI.")],
+      ["code", "javascript", `// scripts/find-webpack.mjs — lists what ties a Next.js project to webpack
+import { existsSync, readFileSync } from "node:fs";
+
+const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+const findings = [];
+
+for (const [name, cmd] of Object.entries(pkg.scripts ?? {})) {
+  if (/--webpack\\b/.test(cmd)) findings.push(\`script "\${name}" uses --webpack\`);
+}
+
+const configs = ["next.config.js", "next.config.mjs", "next.config.ts"];
+for (const file of configs.filter((f) => existsSync(f))) {
+  const src = readFileSync(file, "utf8");
+  if (/\\bwebpack\\s*[(:]/.test(src)) findings.push(\`\${file} defines a webpack() callback\`);
+  if (/\\bwith[A-Z]\\w*\\(/.test(src)) findings.push(\`\${file} uses a config wrapper: check whether it adds webpack config\`);
+}
+
+const webpackOnly = /^(@next\\/bundle-analyzer|@svgr\\/webpack|webpack-bundle-analyzer|.*-loader|.*-webpack-plugin|webpack.*)$/;
+const deps = { ...pkg.dependencies, ...pkg.devDependencies };
+for (const name of Object.keys(deps)) {
+  if (webpackOnly.test(name)) findings.push(\`dependency \${name} is webpack-specific\`);
+}
+
+if (findings.length === 0) {
+  console.log("No webpack customizations found.");
+} else {
+  for (const f of findings) console.log(\`- \${f}\`);
+  process.exitCode = 1;
+}`],
+      ["p", L("Ejecútalo con node scripts/find-webpack.mjs en la raíz del proyecto. Es una primera pasada, no un análisis completo: un wrapper puede añadir reglas de webpack sin que se vean en tu archivo, así que revisa también lo que hace cada uno.", "Run it with node scripts/find-webpack.mjs in the project root. It is a first pass, not a full analysis: a wrapper can add webpack rules that do not appear in your file, so also check what each one does.")],
+      ["p", L("Antes de cambiar la configuración, guarda una referencia: ejecuta next build --webpack y anota el resultado. Así podrás distinguir un fallo de la migración de uno que ya existía.", "Before changing the config, record a baseline: run next build --webpack and note the result. That way you can tell a migration regression from a pre-existing issue.")],
+      ["h2", L("Cómo pasar la configuración de webpack a Turbopack", "How to move your webpack config to Turbopack")],
+      ["p", L("Turbopack puede ejecutar la mayoría de loaders de webpack mediante turbopack.rules, pero no admite la API de plugins de webpack. Los plugins se sustituyen por funciones de Next.js u opciones de Turbopack. Este es un caso típico: importar archivos .sql como texto e inyectar la versión de la app con DefinePlugin.", "Turbopack can run most webpack loaders through turbopack.rules, but it does not support the webpack plugin API. Plugins are replaced by Next.js features or Turbopack options. Here is a typical case: importing .sql files as text and injecting the app version with DefinePlugin.")],
+      ["code", "typescript", `// next.config.ts — before (webpack)
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  webpack(config, { webpack }) {
+    config.module.rules.push({ test: /\\.sql$/, type: "asset/source" });
+    config.plugins.push(
+      new webpack.DefinePlugin({ __APP_VERSION__: JSON.stringify("2.3.0") })
+    );
+    return config;
+  },
+};
+
+export default nextConfig;`],
+      ["code", "typescript", `// next.config.ts — after (Turbopack, Next.js 16.4+)
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      "*.sql": { type: "text" },
+    },
+  },
+  compiler: {
+    define: {
+      __APP_VERSION__: "2.3.0",
+    },
+  },
+};
+
+export default nextConfig;`],
+      ["p", L("Compilé las dos versiones con una página que muestra la versión y el contenido del .sql. Con webpack el log dice Next.js 16.5.3 (webpack) y con la nueva configuración dice (Turbopack). El HTML generado es idéntico en ambos casos.", "I built both versions with a page that renders the version and the .sql contents. With webpack the log reads Next.js 16.5.3 (webpack), and with the new config it reads (Turbopack). The generated HTML is identical in both cases.")],
+      ["p", L("Si dependes de un plugin de webpack, la guía propone ver qué hace su método apply y buscar el reemplazo según el caso: un loader si transforma archivos uno a uno, un paso previo al build si genera archivos, o un script posterior a next build si solo procesa la salida.", "If you depend on a webpack plugin, the guide suggests reading its apply method and picking a replacement by case: a loader if it transforms files one by one, a pre-build step if it generates files, or a script after next build if it only processes the output.")],
+      ["h2", L("Equivalencias de webpack en Turbopack más habituales", "Common webpack equivalents in Turbopack")],
+      ["p", L("La guía oficial tiene una tabla completa. Estas son las equivalencias que más aparecen en proyectos reales:", "The official guide has a full table. These are the equivalents that come up most often in real projects:")],
+      ["ul", [
+        L("resolve.alias: turbopack.resolveAlias. Para alias de tu propio código, usa paths en tsconfig.json, que funciona con los dos bundlers.", "resolve.alias: turbopack.resolveAlias. For aliases to your own code, use paths in tsconfig.json, which works with both bundlers."),
+        L("raw-loader o asset/source: una regla con type: 'text' (16.4+).", "raw-loader or asset/source: a rule with type: 'text' (16.4+)."),
+        L("file-loader o asset/resource: una regla con type: 'asset' (16.2+).", "file-loader or asset/resource: a rule with type: 'asset' (16.2+)."),
+        L("@svgr/webpack: se reutiliza el mismo loader en turbopack.rules con as: '*.js'.", "@svgr/webpack: reuse the same loader in turbopack.rules with as: '*.js'."),
+        L("DefinePlugin: compiler.define, o compiler.defineServer para valores que solo deben existir en el servidor.", "DefinePlugin: compiler.define, or compiler.defineServer for values that must only exist on the server."),
+        L("@next/bundle-analyzer: el analizador integrado, con next analyze o next build --analyze (16.4+).", "@next/bundle-analyzer: the built-in analyzer, with next analyze or next build --analyze (16.4+)."),
+        L("babel-loader, ts-loader, css-loader o sass-loader: normalmente se eliminan, porque Next.js ya lo resuelve con su compilador y su soporte de CSS y Sass.", "babel-loader, ts-loader, css-loader or sass-loader: usually removed, because Next.js already handles them with its compiler and built-in CSS and Sass support."),
+      ]],
+      ["h2", L("Errores comunes al migrar a Turbopack", "Common mistakes when migrating to Turbopack")],
+      ["p", L("Estos son los fallos que vi al probar la migración o que la documentación oficial señala expresamente:", "These are the failures I saw while testing the migration, or that the official docs call out explicitly:")],
+      ["ul", [
+        L("Dejar JSON.stringify en compiler.define. A diferencia de DefinePlugin, espera el valor literal. Lo comprobé: con JSON.stringify(\"2.3.0\") la página muestra \"2.3.0\" con las comillas incluidas, y el build no da ningún aviso.", "Keeping JSON.stringify in compiler.define. Unlike DefinePlugin, it expects the literal value. I checked: with JSON.stringify(\"2.3.0\") the page renders \"2.3.0\" with the quotes included, and the build gives no warning."),
+        L("Quitar el flag --webpack sin migrar la configuración. Si next.config tiene webpack() y no tiene turbopack, next build se detiene con un error que lo explica.", "Dropping the --webpack flag without migrating the config. If next.config has webpack() and no turbopack key, next build stops with an error that says so."),
+        L("Alias sin comodín. En resolveAlias, una clave sin comodín solo coincide con ese import exacto. Para subrutas como @content/post usa '@content/*': './content/*'.", "Aliases without a wildcard. In resolveAlias, a key without a wildcard matches only that exact import. For subpaths such as @content/post, use '@content/*': './content/*'."),
+        L("Reglas de loader demasiado amplias. En Turbopack cada loader cuesta más por archivo que en webpack. Limita cada regla con un glob concreto y condition: { not: 'foreign' } para excluir node_modules.", "Loader rules that are too broad. In Turbopack each loader costs more per file than in webpack. Scope each rule with a narrow glob and condition: { not: 'foreign' } to skip node_modules."),
+      ]],
+      ["h2", L("Cómo comprobar que la migración funciona", "How to verify the migration works")],
+      ["p", L("Que el build pase no demuestra que la aplicación funcione igual. Antes de borrar las dependencias de webpack, revisa esto:", "A passing build does not prove the app behaves the same. Before removing your webpack dependencies, check the following:")],
+      ["ol", [
+        L("Que next dev y next build muestren (Turbopack) en el log, y que ningún script auxiliar siga usando webpack.", "That next dev and next build show (Turbopack) in the log, and that no auxiliary script still uses webpack."),
+        L("El HTML generado, la hidratación en el navegador, los estilos y las URL de los archivos estáticos.", "The rendered HTML, browser hydration, styles and static asset URLs."),
+        L("Que los cambios en archivos fuente y loaders se reflejen con next dev en marcha.", "That edits to source files and loaders show up while next dev is running."),
+        L("El artefacto que despliegas, por ejemplo la salida standalone, en un entorno limpio.", "The artifact you actually deploy, such as standalone output, in a clean environment."),
+      ]],
+      ["h2", L("Qué hacer esta semana", "What to do this week")],
+      ["ol", [
+        L("Ejecuta el script de detección en cada proyecto Next.js que mantengas.", "Run the detection script in every Next.js project you maintain."),
+        L("Si no encuentra nada, quita --webpack de los scripts y comprueba el build.", "If it finds nothing, remove --webpack from your scripts and check the build."),
+        L("Si encuentra algo, migra una regla cada vez, comparando con el build de referencia.", "If it finds something, migrate one rule at a time and compare against the baseline build."),
+        L("Si hay un loader o plugin sin equivalente, consulta la discusión oficial de migración antes de que salga Next.js 17.", "If a loader or plugin has no equivalent, check the official migration discussion before Next.js 17 ships."),
+      ]],
+      ["p", L("Si mantienes una aplicación Next.js con una configuración de webpack compleja y quieres ayuda con la migración, puedes escribirme desde la página de contacto.", "If you maintain a Next.js app with a complex webpack setup and want help with the migration, you can reach me through the contact page.")],
+      ["sources", [
+        [L("Next.js: Deprecating webpack support as Next.js moves to Turbopack", "Next.js: Deprecating webpack support as Next.js moves to Turbopack"), "https://nextjs.org/blog/deprecating-webpack-support-as-nextjs-moves-to-turbopack"],
+        [L("Next.js: guía de migración de webpack a Turbopack", "Next.js: Migrating from webpack to Turbopack"), "https://nextjs.org/docs/app/guides/migrating/turbopack"],
+        [L("Next.js: referencia de la opción turbopack en next.config", "Next.js: turbopack option in next.config"), "https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack"],
+        [L("Next.js: discusión oficial sobre la migración", "Next.js: official migration discussion"), "https://github.com/vercel/next.js/discussions/103420"],
+      ]],
+    ],
+  },
+  {
     id: "nextjs-security-release-december-2026",
     slug: L("actualizacion-seguridad-nextjs-16-5-2", "nextjs-security-update-16-5-2"),
     title: L("Actualización de seguridad de Next.js: 16.5.2 y 15.5.31", "Next.js security update: 16.5.2 and 15.5.31"),
@@ -21,7 +155,7 @@ export const ARTICLES = [
     published: "2026-12-20",
     updated: "2026-12-20",
     topic: L("Ciberseguridad", "Cybersecurity"),
-    related: [["service", "application-security"], ["service", "web-applications"], ["research", "website-security-checklist"]],
+    related: [["service", "application-security"], ["service", "web-applications"], ["research", "website-security-checklist"], ["research", "nextjs-webpack-to-turbopack"]],
     body: [
       ["p", L("El 15 de diciembre de 2026 Next.js publicó las versiones 16.5.2 y 15.5.31, que corrigen ocho vulnerabilidades: cinco de severidad alta y tres media. Si mantienes una aplicación en producción con Next.js 15 o 16, conviene actualizar esta semana.", "On December 15, 2026, Next.js released versions 16.5.2 and 15.5.31, fixing eight vulnerabilities: five rated high and three medium. If you run a production app on Next.js 15 or 16, plan to update this week.")],
       ["p", L("El boletín trae además un cambio de criterio que afecta a cómo se diseña la seguridad: el Proxy (antes middleware) deja de considerarse una frontera de autorización.", "The release also brings a policy change that affects how you design security: Proxy (formerly middleware) is no longer treated as an authorization boundary.")],

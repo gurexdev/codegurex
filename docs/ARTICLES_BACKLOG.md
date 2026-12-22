@@ -43,3 +43,4 @@ Palabra clave principal entre paréntesis (ES / EN).
 
 ## Publicados por actualidad
 - [x] 2026-12-20 · Actualización de seguridad de Next.js de diciembre de 2026 (16.5.2 / 15.5.31) · `nextjs-security-release-december-2026`
+- [x] 2026-12-22 · Next.js deja webpack: migrar a Turbopack antes de Next.js 17 (migrar webpack a turbopack / migrate next.js webpack to turbopack) · `nextjs-webpack-to-turbopack`
