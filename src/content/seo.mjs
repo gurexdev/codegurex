@@ -100,6 +100,10 @@ export const WORK_SEO = {
     title: L("PREZ: plataforma de entrenamiento con Next.js y Supabase", "PREZ: training platform built with Next.js & Supabase"),
     h1: L("PREZ: plataforma de entrenamiento y nutrición deportiva", "PREZ: training and sports-nutrition platform"),
   },
+  sonoratrino: {
+    title: L("SonoraTrino: app para aprender trompeta | CodeGurex", "SonoraTrino: trumpet learning app | CodeGurex"),
+    h1: L("SonoraTrino: aplicación para aprender trompeta en español", "SonoraTrino: an app to learn the trumpet in Spanish"),
+  },
   barbus: {
     title: L("BARBUS: software de gestión para barberías | CodeGurex", "BARBUS: barbershop management software | CodeGurex"),
     h1: L("BARBUS: software de gestión para barberías", "BARBUS: barbershop management software"),
