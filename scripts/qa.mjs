@@ -112,7 +112,7 @@ for (const [label, viewport] of viewports) {
   const visibleItems = () => page.$$eval("[data-catalog] [data-item]", (els) => els.filter((e) => !e.hidden).length);
   await page.goto(base + "/en/open-source/");
   await page.fill("#q", "phishing");
-  expect((await visibleItems()) === 1, "search 'phishing' shows 1 tool");
+  expect((await visibleItems()) === 2, "search 'phishing' shows 2 tools");
   await page.fill("#q", "");
   await page.selectOption("#status-filter", "experimental");
   expect((await visibleItems()) === 3, "experimental filter shows 3 tools");

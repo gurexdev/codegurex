@@ -8,6 +8,62 @@ import { L } from "./site.mjs";
 // release: null until a GitHub Release exists; then { tag, url, date }.
 export const TOOLS = [
   {
+    slug: "phishvigia",
+    name: L("PhishVigia", "PhishVigia"),
+    repoName: "phishvigia",
+    category: "security",
+    status: "alpha",
+    purpose: "production",
+    summary: L(
+      "Vigila los dominios que imitan tu marca para phishing, avisa cuando aparece uno nuevo y explica cada riesgo en lenguaje claro, en español o inglés.",
+      "Watches for domains that imitate your brand for phishing, alerts you when a new one appears and explains every risk in plain Spanish or English.",
+    ),
+    problem: L(
+      "Detectar a tiempo un dominio que se hace pasar por el de un negocio (una letra cambiada, una palabra añadida, otra terminación) y explicarlo para que lo entienda quien no es especialista en seguridad.",
+      "Spot in time a domain posing as a business's own (a swapped letter, an added word, another ending) and explain it so someone who is not a security specialist understands it.",
+    ),
+    features: [
+      L("Genera imitaciones del dominio y busca la marca en certificados públicos (crt.sh) y en dominios nuevos", "Generates look-alikes of the domain and searches for the brand in public certificates (crt.sh) and new domains"),
+      L("Puntuación de 0 a 100 que siempre muestra qué la subió o la bajó", "A 0–100 score that always shows what raised or lowered it"),
+      L("Informe en HTML, JSON y CSV, en español o en inglés", "Report in HTML, JSON and CSV, in Spanish or English"),
+      L("Vigilancia continua con alertas por Telegram, Slack, Discord o correo", "Continuous monitoring with alerts via Telegram, Slack, Discord or email"),
+      L("Borrador de denuncia al registrador, que el usuario revisa y envía", "Draft abuse report to the registrar, which the user reviews and sends"),
+      L("Revisa webs sospechosas sin ejecutar su código ni enviar datos, y nunca conecta con direcciones internas", "Checks suspicious sites without running their code or submitting data, and never connects to internal addresses"),
+    ],
+    limits: [
+      L("Versión alfa: las opciones aún pueden cambiar.", "Alpha version: options may still change."),
+      L("No lo encuentra todo: la lista de dominios nuevos cubre 7 días y crt.sh a veces no responde; el informe avisa si el resultado está incompleto.", "It does not find everything: the new-domain list covers 7 days and crt.sh sometimes does not answer; the report says when the result is incomplete."),
+      L("No ejecuta JavaScript, así que no ve formularios creados después de cargar la página.", "It does not run JavaScript, so it misses forms created after the page loads."),
+      L("La puntuación es una señal para revisar, no una prueba de fraude. Úsalo solo para marcas propias o que tengas autorización para proteger.", "The score is a reason to look closer, not proof of fraud. Use it only for brands that are yours or that you are authorized to protect."),
+    ],
+    languages: ["Python"],
+    requires: ["Python 3.11+", "dnspython", "publicsuffixlist"],
+    installNote: L("Todavía no hay un release: se instala con pip directamente desde el repositorio.", "There is no release yet: you install it with pip straight from the repository."),
+    install: `pip install git+https://github.com/gurexdev/phishvigia
+phishvigia demo
+phishvigia scan yourcompany.com`,
+    code: `def is_public(address: str) -> bool:
+    ip = ipaddress.ip_address(address)
+    if ip.version == 6:
+        for inner in (ip.ipv4_mapped, ip.sixtofour):
+            if inner is not None:
+                ip = inner
+                break
+        else:
+            if ip in ipaddress.ip_network("64:ff9b::/96"):
+                ip = ipaddress.ip_address(int(ip) & 0xFFFFFFFF)
+    return ip.is_global and not ip.is_multicast`,
+    codeFile: "src/phishvigia/webcheck.py",
+    version: "0.1.0",
+    release: null,
+    license: "MIT",
+    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    docs: "README",
+    updated: "2026-12-22",
+    verified: "2026-12-23",
+    authorization: false,
+  },
+  {
     slug: "password-manager",
     name: L("Gestor de contraseñas CLI", "CLI password manager"),
     repoName: "Gestor-Contrase-as",

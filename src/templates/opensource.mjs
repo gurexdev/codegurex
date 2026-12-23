@@ -92,7 +92,7 @@ ${hero({
   <div class="wrap">
     ${secHead("02", "policy-title", _("Cómo leer este catálogo", "How to read this catalog"))}
     <ul class="grid-3 cells">
-      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Hoy todas son experimentales: no están pensadas para producción.", "All are experimental today: not meant for production.")}</p></li>
+      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental: para aprender, no para producción. Alfa: ya funciona para uso real, pero sus opciones aún pueden cambiar.", "Experimental: for learning, not for production. Alpha: already works for real use, but its options may still change.")}</p></li>
       <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("Solo con un GitHub Release o un archivo LICENSE.", "Only with a GitHub Release or a LICENSE file.")}</p></li>
       <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Análisis de red solo en equipos propios o autorizados.", "Network analysis only on your own or authorized machines.")}</p></li>
     </ul>
@@ -152,7 +152,7 @@ ${x.authorization ? `<div class="wrap">${notice(`<strong>${_("Uso autorizado.", 
 </section>
 <section class="section" aria-labelledby="t-install">
   <div class="wrap">
-    ${secHead(num(), "t-install", _("Instalación y uso", "Installation and use"), _("Todavía no hay un paquete ni un release: se usa clonando el repositorio.", "There is no package or release yet: you use it by cloning the repository."))}
+    ${secHead(num(), "t-install", _("Instalación y uso", "Installation and use"), (x.installNote ? t(x.installNote, lang) : _("Todavía no hay un paquete ni un release: se usa clonando el repositorio.", "There is no package or release yet: you use it by cloning the repository.")))}
     <div class="split">
       ${codeBlock(x.install, "bash", _("Comandos de instalación", "Installation commands"))}
       ${ficha([[_("Requisitos", "Requirements"), esc(x.requires.join(" · "))], [_("Documentación", "Documentation"), external(`${repo}#readme`, "README")], [_("Licencia", "License"), `${licenseLabel(x, lang)}<br><small class="muted">${t(x.licenseNote, lang)}</small>`]])}
