@@ -124,9 +124,9 @@ for (const [label, viewport] of viewports) {
   // Projects: category chips.
   await page.goto(base + "/es/projects/");
   await page.click('[data-chip="security"]');
-  expect((await visibleItems()) === 1, "security chip shows 1 project");
+  expect((await visibleItems()) === 2, "security chip shows 2 projects");
   await page.click('[data-chip=""]');
-  expect((await visibleItems()) === 9, "all chip shows 9 projects");
+  expect((await visibleItems()) === 10, "all chip shows 10 projects");
 
   // Contact form: query preselects the security track and service.
   await page.goto(base + "/es/contact/?track=security&service=api-security");

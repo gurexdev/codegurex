@@ -521,6 +521,78 @@ export const WORK = [
     images: [["psicoquiz", L("Menú principal de PsicoQuiz con los seis modos de estudio", "PsicoQuiz main menu with the six study modes")]],
   },
   {
+    id: "phishvigia",
+    slug: L("phishvigia", "phishvigia"),
+    name: "PhishVigia",
+    kind: L("Vigilancia de dominios que suplantan una marca", "Monitoring for domains that impersonate a brand"),
+    sector: L("Protección de marca · Phishing", "Brand protection · Phishing"),
+    status: "alpha",
+    year: "2026",
+    disciplines: ["security", "engineering"],
+    featured: false,
+    summary: L(
+      "Herramienta de código abierto que encuentra dominios que imitan tu marca, los vigila y avisa cuando aparece uno nuevo, con cada riesgo explicado en lenguaje claro.",
+      "Open-source tool that finds domains imitating your brand, keeps watching them and alerts you when a new one appears, with every risk explained in plain language.",
+    ),
+    context: L(
+      "Muchos fraudes empiezan con un dominio que se parece al de una empresa: una letra cambiada, una palabra añadida o otra terminación. PhishVigia está pensada para que el dueño de un negocio lo detecte a tiempo, sin ser especialista en seguridad.",
+      "Many scams start with a domain that looks like a company's own: a swapped letter, an added word or a different ending. PhishVigia is built so a business owner can spot it in time, without being a security specialist.",
+    ),
+    challenge: L(
+      "Las herramientas existentes generan listas largas y técnicas que un negocio pequeño no sabe interpretar. Además, revisar webs sospechosas tiene riesgos propios: no se puede ejecutar su código, enviar datos ni dejar que redirijan a direcciones internas.",
+      "Existing tools produce long, technical lists that a small business cannot interpret. Checking suspicious sites also carries its own risks: their code must not run, no data may be submitted and they must not redirect to internal addresses.",
+    ),
+    solution: L(
+      "Una herramienta de línea de comandos en Python que genera imitaciones del dominio y busca la marca en certificados públicos y en dominios registrados esa semana. Después comprueba DNS, fecha de registro y contenido web, y puntúa cada dominio de 0 a 100 mostrando qué subió o bajó la nota.",
+      "A Python command-line tool that generates look-alikes of the domain and searches for the brand in public certificates and in domains registered that week. It then checks DNS, registration date and web content, and scores each domain from 0 to 100, showing what raised or lowered the score.",
+    ),
+    architecture: [
+      [L("Candidatos", "Candidates"), [L("Imitaciones del dominio", "Domain look-alikes"), "crt.sh", L("Dominios nuevos (7 días)", "New domains (7 days)")]],
+      [L("Comprobación", "Checks"), ["DNS", "RDAP", L("Visita web segura", "Safe web visit")]],
+      [L("Resultado", "Output"), [L("Puntuación con motivos", "Score with reasons"), "HTML · JSON · CSV", L("Español e inglés", "Spanish and English")]],
+      [L("Vigilancia", "Monitoring"), [L("Alertas por cambios", "Change alerts"), "Telegram · Slack · Email", "GitHub Actions"]],
+    ],
+    features: [
+      L("Imitaciones por letras parecidas, errores de escritura, palabras añadidas y otras terminaciones", "Look-alikes from similar letters, typos, added words and other endings"),
+      L("Búsqueda de la marca en certificados públicos (crt.sh) y en la lista de dominios nuevos", "Brand search in public certificates (crt.sh) and in the list of newly registered domains"),
+      L("Puntuación de 0 a 100 que siempre explica sus motivos", "A 0–100 score that always explains its reasons"),
+      L("Informe en HTML, JSON y CSV, en español o en inglés", "Report in HTML, JSON and CSV, in Spanish or English"),
+      L("Vigilancia continua con alertas por Telegram, Slack, Discord o correo", "Continuous monitoring with alerts via Telegram, Slack, Discord or email"),
+      L("Borrador de denuncia al registrador, que el usuario revisa y envía", "Draft abuse report to the registrar, which the user reviews and sends"),
+      L("Modo demostración con datos ficticios que funciona sin conexión", "Demo mode with fictional data that works offline"),
+    ],
+    stack: [
+      ["Python 3.11+", L("Herramienta de línea de comandos multiplataforma", "Cross-platform command-line tool")],
+      ["dnspython · publicsuffixlist", L("Sus dos únicas dependencias", "Its only two dependencies")],
+      ["crt.sh · RDAP", L("Certificados públicos y datos de registro", "Public certificates and registration data")],
+      ["pytest · ruff", L("Pruebas sin red y análisis estático", "Offline tests and static analysis")],
+      ["GitHub Actions", L("CI en Ubuntu y Windows con Python 3.11 y 3.14", "CI on Ubuntu and Windows with Python 3.11 and 3.14")],
+    ],
+    contribution: L(
+      "Diseño, desarrollo completo, modelo de puntuación, informes bilingües, alertas, pruebas y documentación.",
+      "Design, full development, scoring model, bilingual reports, alerts, tests and documentation.",
+    ),
+    results: [
+      L("77 pruebas en verde y análisis estático limpio, ejecutados el 22/12/2026.", "77 tests passing and clean static analysis, run on 2026-12-22."),
+      L("Al revisar una web no ejecuta su código ni envía datos, y bloquea las direcciones que no son públicas.", "When checking a site it runs none of its code, submits no data and blocks addresses that are not public."),
+      L("Sin cuentas, sin servidor propio y sin telemetría.", "No accounts, no server of its own and no telemetry."),
+    ],
+    pending: L(
+      "Versión 0.1 alfa: las opciones aún pueden cambiar. No ejecuta JavaScript, así que no ve formularios creados después de cargar la página.",
+      "Version 0.1 alpha: options may still change. It does not run JavaScript, so it misses forms created after the page loads.",
+    ),
+    basis: L("Código abierto revisado; pruebas, análisis y demo ejecutados en local", "Open-source code reviewed; tests, linting and demo run locally"),
+    evidence: [
+      [L("Código", "Code"), "github.com/gurexdev/phishvigia"],
+      [L("Licencia", "License"), "MIT"],
+    ],
+    link: "https://github.com/gurexdev/phishvigia",
+    images: [
+      ["phishvigia-resumen", L("Informe de PhishVigia: resumen por nivel de riesgo y novedades desde la revisión anterior (datos ficticios)", "PhishVigia report: summary by risk level and changes since the last scan (fictional data)")],
+      ["phishvigia-dominios", L("Dominios encontrados, cada uno con su puntuación y los motivos que la explican (datos ficticios)", "Domains found, each with its score and the reasons behind it (fictional data)")],
+    ],
+  },
+  {
     id: "codegurex-com",
     slug: L("codegurex-com", "codegurex-com"),
     name: "CodeGurex.com",
@@ -577,7 +649,7 @@ export const WORK = [
 
 // Display order: strongest client-facing work first (visual impact and business value),
 // in-house experiments last.
-export const WORK_ORDER = ["brisel", "adulam", "alertmanta", "prez", "sonoratrino", "crm", "barbus", "psicoquiz", "codegurex-com"];
+export const WORK_ORDER = ["brisel", "adulam", "alertmanta", "prez", "phishvigia", "sonoratrino", "crm", "barbus", "psicoquiz", "codegurex-com"];
 WORK.sort((a, b) => WORK_ORDER.indexOf(a.id) - WORK_ORDER.indexOf(b.id));
 
 // Other verified-by-owner work without a full case study yet.
@@ -593,6 +665,7 @@ const PROJECT_META = {
   adulam: ["adulam-medical-practice", "web"],
   alertmanta: ["alertmanta", "web"],
   psicoquiz: ["psicoquiz", "web"],
+  phishvigia: ["phishvigia", "security"],
   "codegurex-com": ["codegurex-com", "security"],
 };
 for (const item of WORK) {

@@ -108,6 +108,10 @@ export const WORK_SEO = {
     title: L("AlertManta: diario digital con mapa de alertas | CodeGurex", "AlertManta: local news site with alerts map | CodeGurex"),
     h1: L("AlertManta: medio digital de noticias locales con mapa de alertas", "AlertManta: local news outlet with an alerts map"),
   },
+  phishvigia: {
+    title: L("PhishVigia: detector de dominios de phishing | CodeGurex", "PhishVigia: phishing domain monitor | CodeGurex"),
+    h1: L("PhishVigia: vigilancia de dominios que suplantan tu marca", "PhishVigia: monitoring for domains that impersonate your brand"),
+  },
   barbus: {
     title: L("BARBUS: software de gestión para barberías | CodeGurex", "BARBUS: barbershop management software | CodeGurex"),
     h1: L("BARBUS: software de gestión para barberías", "BARBUS: barbershop management software"),
