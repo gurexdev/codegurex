@@ -418,8 +418,8 @@ export const WORK = [
       "New website for a 24-hour medical practice: services with ready-made WhatsApp messages, directions and health tips with official sources. Works without JavaScript.",
     ),
     context: L(
-      "ADULAM es un consultorio de medicina general y atención familiar con el que trabajo desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que desarrollé para el consultorio.",
-      "ADULAM is a general and family-medicine practice I have worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version I built for the practice.",
+      "ADULAM es un consultorio de medicina general y atención familiar con el que CodeGurex trabaja desde 2022. Atiende de día en el consultorio y de noche con aviso previo, y sus pacientes llegan sobre todo por WhatsApp e Instagram. Este sitio reemplaza a la primera versión que CodeGurex desarrolló para el consultorio.",
+      "ADULAM is a general and family-medicine practice CodeGurex has worked with since 2022. It sees patients at the practice during the day and at night by prior contact, and most patients arrive through WhatsApp and Instagram. This site replaces the first version CodeGurex built for the practice.",
     ),
     challenge: L(
       "Explicar con claridad algo poco común —atención 24 horas con reglas distintas de día y de noche—, guiar a pacientes hasta una dirección difícil de encontrar y publicar contenido de salud responsable, sin inventar datos ni recoger información clínica por canales inadecuados.",
@@ -603,8 +603,8 @@ export const WORK = [
     disciplines: ["web", "security"],
     featured: false,
     summary: L(
-      "Mi propio sitio: rendimiento medido, entrega con políticas de seguridad y un sistema bilingüe generado sin dependencias.",
-      "My own website: measured performance, delivery with security policies and a bilingual system generated with zero dependencies.",
+      "El sitio de CodeGurex: rendimiento medido, entrega con políticas de seguridad y un sistema bilingüe generado sin dependencias.",
+      "CodeGurex's own website: measured performance, delivery with security policies and a bilingual system generated with zero dependencies.",
     ),
     context: L(
       "La web debía representar una práctica independiente de ingeniería y seguridad sin exagerar capacidades y sin presentar el futuro como si ya existiera.",

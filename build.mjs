@@ -108,7 +108,7 @@ ${urls}
     "llms.txt",
     `# CodeGurex
 
-> CodeGurex is the professional site of ${SITE.person}, Full-Stack Developer & Cybersecurity, working remotely. Services: full-stack development of web applications, SaaS platforms and APIs (Next.js, TypeScript, Supabase, PostgreSQL) and authorized application and API security testing based on OWASP. Also publishes open-source security tools. It is not an agency and has no employees. Spanish and English. Contact: ${SITE.email}.
+> CodeGurex is a software and cybersecurity studio founded by ${SITE.person}, working remotely with clients in any country. It creates and runs its own products (BARBUS, PhishVigia, PREZ, SonoraTrino and others). Services: full-stack development of web applications, SaaS platforms and APIs (Next.js, TypeScript, Supabase, PostgreSQL) and authorized application and API security testing based on OWASP. Also publishes open-source security tools. It is a small independent studio, not an agency, and it is not presented as a registered company. Spanish and English. Contact: ${SITE.email}.
 
 Everything on the site states its real status (in production, published, in development, experimental, private) and the evidence behind it. No invented clients, metrics or certifications. Security services are not certified penetration tests or compliance audits.
 
@@ -119,7 +119,7 @@ ${list(SERVICES.filter((s) => s.track === "security"), servicePath, (s) => s.sho
 ${list(SERVICES.filter((s) => s.track === "engineering"), servicePath, (s) => s.short, "en")}
 
 ## Open-source tools (source of truth: GitHub)
-${TOOLS.map((x) => `- [${x.name.en}](${loc(toolPath(x, "en"))}): ${x.summary.en} Status: ${x.status}. Repository: ${repoUrl(x)}. No release or LICENSE file yet.`).join("\n")}
+${TOOLS.map((x) => `- [${x.name.en}](${loc(toolPath(x, "en"))}): ${x.summary.en} Status: ${x.status}. Repository: ${repoUrl(x)}. ${x.license ? `License: ${x.license}.` : "No LICENSE file yet."}${x.release ? "" : " No release yet."}`).join("\n")}
 
 ## Projects
 ${list(WORK, projectPath, (w) => w.summary, "en")}
@@ -128,7 +128,7 @@ ${list(WORK, projectPath, (w) => w.summary, "en")}
 ${list(ARTICLES, articlePath, (a) => a.description, "en")}
 
 ## About
-- [About ${SITE.person}](${loc(ROUTES.about.en)})
+- [Company: CodeGurex, founded by ${SITE.person}](${loc(ROUTES.about.en)})
 - [Labs](${loc(ROUTES.labs.en)})
 - [Contact](${loc(ROUTES.contact.en)})
 - Spanish version: ${loc(ROUTES.home.es)}

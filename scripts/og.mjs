@@ -12,8 +12,8 @@ const font = (f) => readFile(fileURLToPath(new URL(`../src/assets/fonts/${f}`, i
 const [archivo, mono] = await Promise.all([font("archivo.woff2"), font("jetbrains-mono.woff2")]);
 
 const copy = {
-  es: [["Desarrollo full-stack", "y ciberseguridad"], "Aplicaciones web · SaaS · APIs · OWASP"],
-  en: [["Full-stack development", "and cybersecurity"], "Web apps · SaaS · APIs · OWASP"],
+  es: [["Software para tu negocio,", "seguro desde el diseño"], "Software y ciberseguridad", "Productos · Desarrollo · Seguridad"],
+  en: [["Software for your business,", "secure by design"], "Software & cybersecurity", "Products · Development · Security"],
 };
 
 // Same tokens as site.css: white, ink #0D1117, muted #59636E and the logo blue #2350F5.
@@ -26,7 +26,7 @@ body{width:1200px;height:630px;background:#FFFFFF;color:#0D1117;font-family:A;po
 .top{display:flex;justify-content:space-between;align-items:center;font-family:M;font-size:17px;letter-spacing:.04em;color:#59636E}
 .brand{display:flex;align-items:center;gap:14px;font-family:A;letter-spacing:-.02em;font-weight:700;font-stretch:112%;font-size:30px;color:#0D1117}
 .role{font-family:M;font-size:20px;letter-spacing:.04em;text-transform:uppercase;color:#2350F5;margin-bottom:22px}
-h1{font-size:92px;font-weight:650;letter-spacing:-.045em;line-height:1}
+h1{font-size:84px;font-weight:650;letter-spacing:-.045em;line-height:1}
 h1 span{display:block}
 h1 span+span{color:#59636E}
 h1 i{color:#2350F5;font-style:normal}
@@ -34,8 +34,8 @@ h1 i{color:#2350F5;font-style:normal}
 .foot b{color:#0D1117;font-weight:500}
 </style></head><body><div class="frame">
 <div class="top"><div class="brand"><svg width="36" height="36" viewBox="0 0 100 100"><path fill="#2350F5" d="${MARK_PATH}"/></svg>CodeGurex</div><span>codegurex.com</span></div>
-<div><p class="role">Full-Stack Developer &amp; Cybersecurity</p><h1><span>${copy[lang][0][0]}</span><span>${copy[lang][0][1]}<i>.</i></span></h1></div>
-<div class="foot"><b>José Alejandro Gutiérrez</b><span>${copy[lang][1]}</span></div>
+<div><p class="role">${copy[lang][1]}</p><h1><span>${copy[lang][0][0]}</span><span>${copy[lang][0][1]}<i>.</i></span></h1></div>
+<div class="foot"><b>CodeGurex</b><span>${copy[lang][2]}</span></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();

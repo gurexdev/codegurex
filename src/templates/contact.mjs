@@ -16,9 +16,9 @@ export function contact(lang) {
 ${hero({
   lang,
   trail,
-  kicker: esc(UI.role),
+  kicker: _("Contacto", "Contact"),
   h1: _("Solicita un proyecto o una evaluación de seguridad", "Request a project or a security assessment"),
-  lead: _("Describe el sistema o el proyecto. Respondo personalmente con una propuesta de alcance y los siguientes pasos.", "Describe the system or project. I reply personally with a proposed scope and next steps."),
+  lead: _("Describe el sistema o el proyecto. Recibirás una respuesta personal con una propuesta de alcance y los siguientes pasos.", "Describe the system or project. You will get a personal reply with a proposed scope and next steps."),
   side: ficha([
     [_("Modalidad", "Mode"), _("Remoto", "Remote")],
     [_("Respuesta", "Reply"), _("Personal, por el canal que elijas", "Personal, through the channel you choose")],
@@ -29,7 +29,7 @@ ${hero({
     <form class="form" id="inquiry" method="post" action="${route("contact", lang)}" novalidate data-form data-lang="${lang}" data-email="${SITE.email}" data-whatsapp="${SITE.phone.replace("+", "")}">
       <noscript><p class="notice warn">${_(
         `El formulario necesita JavaScript para preparar tu mensaje. Puedes escribirme directamente a ${SITE.email}.`,
-        `The form needs JavaScript to prepare your message. You can write to me directly at ${SITE.email}.`,
+        `The form needs JavaScript to prepare your message. You can write directly to ${SITE.email}.`,
       )}</p></noscript>
       <fieldset class="field">
         <legend>${_("¿Qué necesitas?", "What do you need?")}</legend>
@@ -68,7 +68,7 @@ ${hero({
         <span class="error" id="f-email-error" aria-live="polite"></span>
       </div>
       <fieldset class="field">
-        <legend>${_("¿Por dónde prefieres que te responda?", "Where should I reply?")}</legend>
+        <legend>${_("¿Por dónde prefieres recibir la respuesta?", "Where would you like the reply?")}</legend>
         <div class="choice-row">
           <label><input type="radio" name="channel" value="whatsapp" checked> WhatsApp</label>
           <label><input type="radio" name="channel" value="email"> ${_("Correo", "Email")}</label>
@@ -99,7 +99,7 @@ ${hero({
       ])}
       ${notice(_("No envíes contraseñas, tokens, llaves privadas ni datos de pacientes o clientes en el primer mensaje.", "Do not send passwords, tokens, private keys or patient/customer data in the first message."), "warn")}
       <ol class="steps-mini mono">
-        <li><span>01</span>${_("Leo tu mensaje", "I read your message")}</li>
+        <li><span>01</span>${_("Revisión de tu mensaje", "Your message is reviewed")}</li>
         <li><span>02</span>${_("Llamada corta", "Short call")}</li>
         <li><span>03</span>${_("Propuesta escrita", "Written proposal")}</li>
       </ol>
@@ -131,17 +131,17 @@ export function privacy(lang) {
       ),
     ],
     [
-      L("Qué datos trato", "What data I process"),
+      L("Qué datos se tratan", "What data is processed"),
       L(
-        "En el formulario puedes indicar nombre, organización, correo, el servicio que te interesa y una descripción. El formulario prepara el mensaje en tu dispositivo y abre WhatsApp o tu aplicación de correo: no recibo nada hasta que tú lo envías. Cloudflare y GitHub Pages procesan datos técnicos necesarios para entregar y proteger el sitio (IP, navegador, recursos solicitados, eventos de seguridad). Si aceptas la analítica, Google Analytics registra páginas visitadas y datos generales de navegación; nunca envío a Analytics lo que escribes en el formulario.",
-        "In the form you can provide your name, organization, email, the service you are interested in and a description. The form prepares the message on your device and opens WhatsApp or your email app: I receive nothing until you send it. Cloudflare and GitHub Pages process technical data needed to deliver and protect the site (IP address, browser, requested resources, security events). If you accept analytics, Google Analytics records pages visited and general browsing data; I never send what you type in the form to Analytics.",
+        "En el formulario puedes indicar nombre, organización, correo, el servicio que te interesa y una descripción. El formulario prepara el mensaje en tu dispositivo y abre WhatsApp o tu aplicación de correo: CodeGurex no recibe nada hasta que tú lo envías. Cloudflare y GitHub Pages procesan datos técnicos necesarios para entregar y proteger el sitio (IP, navegador, recursos solicitados, eventos de seguridad). Si aceptas la analítica, Google Analytics registra páginas visitadas y datos generales de navegación; nunca envío a Analytics lo que escribes en el formulario.",
+        "In the form you can provide your name, organization, email, the service you are interested in and a description. The form prepares the message on your device and opens WhatsApp or your email app: CodeGurex receives nothing until you send it. Cloudflare and GitHub Pages process technical data needed to deliver and protect the site (IP address, browser, requested resources, security events). If you accept analytics, Google Analytics records pages visited and general browsing data; I never send what you type in the form to Analytics.",
       ),
     ],
     [
-      L("Para qué los uso", "Why I use it"),
+      L("Para qué se usan", "Why it is used"),
       L(
-        "Responder tu solicitud, preparar propuestas, mantener la seguridad y disponibilidad del sitio y, si lo aceptas, medir de forma agregada su uso. La base es tu consentimiento y, si existe una relación profesional, la ejecución de medidas precontractuales o contractuales. No vendo datos ni los uso para publicidad.",
-        "To answer your request, prepare proposals, keep the site secure and available and, if you accept, measure its use in aggregate. The legal basis is your consent and, where a professional relationship exists, pre-contractual or contractual measures. I do not sell data or use it for advertising.",
+        "Responder tu solicitud, preparar propuestas, mantener la seguridad y disponibilidad del sitio y, si lo aceptas, medir de forma agregada su uso. La base es tu consentimiento y, si existe una relación profesional, la ejecución de medidas precontractuales o contractuales. CodeGurex no vende datos ni los usa para publicidad.",
+        "To answer your request, prepare proposals, keep the site secure and available and, if you accept, measure its use in aggregate. The legal basis is your consent and, where a professional relationship exists, pre-contractual or contractual measures. CodeGurex does not sell data or use it for advertising.",
       ),
     ],
     [
@@ -168,15 +168,15 @@ export function privacy(lang) {
     [
       L("Cookies y analítica", "Cookies and analytics"),
       L(
-        `Uso Google Analytics 4 (${SITE.analyticsId}). La analítica empieza desactivada y solo se activa si la aceptas; la publicidad personalizada está siempre desactivada. Puedes cambiar tu decisión en cualquier momento desde “Preferencias de privacidad” en el pie de página.`,
-        `I use Google Analytics 4 (${SITE.analyticsId}). Analytics starts disabled and is only enabled if you accept it; personalised advertising is always disabled. You can change your choice at any time from “Privacy preferences” in the footer.`,
+        `El sitio usa Google Analytics 4 (${SITE.analyticsId}). La analítica empieza desactivada y solo se activa si la aceptas; la publicidad personalizada está siempre desactivada. Puedes cambiar tu decisión en cualquier momento desde “Preferencias de privacidad” en el pie de página.`,
+        `The site uses Google Analytics 4 (${SITE.analyticsId}). Analytics starts disabled and is only enabled if you accept it; personalised advertising is always disabled. You can change your choice at any time from “Privacy preferences” in the footer.`,
       ),
     ],
     [
       L("Seguridad de este sitio", "Security of this site"),
       L(
-        `El sitio usa HTTPS, una política de seguridad de contenido, restricción de permisos del navegador y protección de red. Ningún sistema es absolutamente seguro. Si encuentras un posible problema de seguridad en codegurex.com, escríbeme a ${mail("Seguridad")}; agradezco los reportes responsables.`,
-        `The site uses HTTPS, a content security policy, browser-permission restrictions and network protection. No system is absolutely secure. If you find a possible security issue on codegurex.com, write to ${mail("Security")}; I appreciate responsible reports.`,
+        `El sitio usa HTTPS, una política de seguridad de contenido, restricción de permisos del navegador y protección de red. Ningún sistema es absolutamente seguro. Si encuentras un posible problema de seguridad en codegurex.com, escribe a ${mail("Seguridad")}; los reportes responsables se agradecen.`,
+        `The site uses HTTPS, a content security policy, browser-permission restrictions and network protection. No system is absolutely secure. If you find a possible security issue on codegurex.com, write to ${mail("Security")}; responsible reports are appreciated.`,
       ),
     ],
   ];
@@ -186,7 +186,7 @@ ${hero({
   lang,
   trail,
   h1: t(PAGE_SEO.privacy.h1, lang),
-  lead: _("Qué datos puedo recibir a través de este sitio, para qué y qué control tienes sobre ellos.", "What data I may receive through this site, why, and what control you have over it."),
+  lead: _("Qué datos puede recibir CodeGurex a través de este sitio, para qué y qué control tienes sobre ellos.", "What data CodeGurex may receive through this site, why, and what control you have over it."),
   side: ficha([
     [_("Actualizada", "Updated"), `<time datetime="${SITE.updated}">${SITE.updated}</time>`],
     [_("Aplica a", "Applies to"), "codegurex.com"],

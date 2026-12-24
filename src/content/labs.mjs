@@ -24,5 +24,5 @@ export const LABS = [
   },
 ];
 
-// What I am studying. Nothing here is presented as obtained.
+// What the founder is studying. Nothing here is presented as obtained.
 export const LEARNING = ["CompTIA Security+", "eJPT (INE Security)", "Cisco Networking Academy", "TryHackMe"];

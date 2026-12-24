@@ -4,10 +4,10 @@ import { L } from "./site.mjs";
 // Detail pages (services, tools, projects, articles) build theirs from their own data.
 export const PAGE_SEO = {
   home: {
-    title: L("José Gutiérrez — Desarrollo full-stack y ciberseguridad", "José Gutiérrez — Full-Stack Developer & Cybersecurity"),
+    title: L("CodeGurex — Software y ciberseguridad para empresas", "CodeGurex — Software and cybersecurity for business"),
     description: L(
-      "Full-Stack Developer & Cybersecurity: desarrollo de aplicaciones web y SaaS con Next.js y Supabase, pruebas de seguridad de aplicaciones y APIs basadas en OWASP.",
-      "Full-Stack Developer & Cybersecurity: web and SaaS development with Next.js and Supabase, plus OWASP-based web application and API security testing.",
+      "CodeGurex desarrolla aplicaciones web, SaaS y APIs con Next.js y Supabase, crea productos propios y realiza pruebas de seguridad basadas en OWASP.",
+      "CodeGurex builds web apps, SaaS and APIs with Next.js and Supabase, creates its own products and runs OWASP-based security testing.",
     ),
   },
   cybersecurity: {
@@ -37,8 +37,8 @@ export const PAGE_SEO = {
   projects: {
     title: L("Portafolio: proyectos web, SaaS y seguridad | CodeGurex", "Portfolio: Web, SaaS & Security Projects | CodeGurex"),
     description: L(
-      "Portafolio de proyectos full-stack: plataformas SaaS, sitios web y aplicaciones con Next.js, Supabase y PostgreSQL, con estado, stack y evidencia de cada uno.",
-      "Full-stack project portfolio: SaaS platforms, websites and applications built with Next.js, Supabase and PostgreSQL, with the status, stack and evidence of each.",
+      "Productos propios y trabajos para clientes de CodeGurex: plataformas SaaS, sitios web y aplicaciones, con el estado, el stack y la evidencia de cada uno.",
+      "CodeGurex's own products and client work: SaaS platforms, websites and applications, with the status, the stack and the evidence for each.",
     ),
     h1: L("Proyectos", "Projects"),
   },
@@ -67,12 +67,12 @@ export const PAGE_SEO = {
     h1: L("Desarrollo", "Development"),
   },
   about: {
-    title: L("Sobre José Gutiérrez — Full-Stack Developer & Cybersecurity", "About José Gutiérrez — Full-Stack & Cybersecurity"),
+    title: L("Empresa — CodeGurex, software y ciberseguridad", "Company — CodeGurex, software and cybersecurity"),
     description: L(
-      "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Desarrollo de software para clientes desde 2022, seguridad de aplicaciones y open source.",
-      "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Building software for clients since 2022, application security and open source.",
+      "CodeGurex desarrolla software y lo protege: productos propios, trabajos para clientes desde 2022 y herramientas open source. Fundada por José Gutiérrez.",
+      "CodeGurex builds software and secures it: its own products, client work since 2022 and open-source tools. Founded by José Gutiérrez.",
     ),
-    h1: L("Sobre mí", "About me"),
+    h1: L("Empresa", "Company"),
   },
   contact: {
     title: L("Contacto: desarrollo y ciberseguridad | CodeGurex", "Contact: Development & Cybersecurity | CodeGurex"),

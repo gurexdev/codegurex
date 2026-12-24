@@ -14,6 +14,7 @@ import {
   page,
   closing,
   personSchema,
+  organizationSchema,
   websiteSchema,
   webPage,
   servicePath,
@@ -25,11 +26,10 @@ import {
   UI,
   ROUTES,
 } from "./base.mjs";
-import { PROJECT_CATEGORIES } from "../content/site.mjs";
 
 export function home(lang) {
   const _ = tr(lang);
-  const featured = ["brisel", "prez", "adulam", "barbus"].map((id) => WORK.find((w) => w.id === id));
+  const featured = ["barbus", "phishvigia", "prez", "sonoratrino"].map((id) => WORK.find((w) => w.id === id));
   const latest = [...ARTICLES].sort((a, b) => b.published.localeCompare(a.published)).slice(0, 3);
   const [h1a, h1b] = UI.headline[lang];
 
@@ -48,16 +48,16 @@ export function home(lang) {
   const body = `
 <section class="home-hero" aria-labelledby="home-title">
   <div class="wrap">
-    <p class="kicker mono">José Alejandro Gutiérrez · ${esc(UI.role)}</p>
+    <p class="kicker mono">CodeGurex · ${t(UI.tagline, lang)}</p>
     <h1 id="home-title" class="display"><span>${esc(h1a)}</span> <span>${esc(h1b.replace(/\.$/, ""))}<i>.</i></span></h1>
     <div class="home-hero-foot">
       <p class="lead">${_(
-        "Diseño y desarrollo aplicaciones web, plataformas SaaS y APIs, y realizo pruebas de seguridad autorizadas basadas en OWASP.",
-        "I design and build web applications, SaaS platforms and APIs, and run authorized security testing based on OWASP.",
+        "CodeGurex diseña, desarrolla y protege aplicaciones web, plataformas SaaS y APIs. Crea y opera sus propios productos, como BARBUS y PhishVigia, y realiza pruebas de seguridad autorizadas basadas en OWASP.",
+        "CodeGurex designs, builds and secures web applications, SaaS platforms and APIs. It creates and runs its own products, such as BARBUS and PhishVigia, and carries out authorized OWASP-based security testing.",
       )}</p>
       <div class="actions">
-        <a class="btn" href="${route("contact", lang)}">${_("Contactar", "Get in touch")}</a>
-        <a class="btn btn-line" href="${route("projects", lang)}">${_("Ver portafolio", "View portfolio")}</a>
+        <a class="btn" href="${route("contact", lang)}">${_("Hablar de un proyecto", "Start a project")}</a>
+        <a class="btn btn-line" href="${route("projects", lang)}">${_("Productos y proyectos", "Products and projects")}</a>
       </div>
     </div>
     <nav class="areas" aria-label="${_("Áreas de trabajo", "Areas of work")}">
@@ -70,12 +70,12 @@ export function home(lang) {
 
 <section class="section" aria-labelledby="h-work">
   <div class="wrap">
-    <div class="sec-bar"><h2 id="h-work">${_("Proyectos destacados", "Featured projects")}</h2><a class="mono" href="${route("projects", lang)}">${_(`Los ${WORK.length} proyectos`, `All ${WORK.length} projects`)} →</a></div>
+    <div class="sec-bar"><h2 id="h-work">${_("Productos propios", "In-house products")}</h2><a class="mono" href="${route("projects", lang)}">${_(`Productos y clientes (${WORK.length})`, `Products and clients (${WORK.length})`)} →</a></div>
     <ol class="work-grid">${featured
       .map(
         (w) => `<li><a class="work" href="${projectPath(w, lang)}">
         <span class="work-img">${picture(w.images[0][0], tx(w.images[0][1], lang), { sizes: "(min-width: 1024px) 50vw, 100vw" })}</span>
-        <span class="work-cap"><strong>${esc(tx(w.name, lang))}</strong><span class="mono">${t(PROJECT_CATEGORIES[w.category], lang)} · ${esc(w.year)}</span></span>
+        <span class="work-cap"><strong>${esc(tx(w.name, lang))}</strong><span class="mono">${t(w.kind, lang)} · ${statusTag(w.status, lang)}</span></span>
       </a></li>`,
       )
       .join("")}</ol>
@@ -117,6 +117,6 @@ ${closing(lang)}`;
     current: "home",
     ...meta("home", lang),
     body,
-    schema: [personSchema(lang), websiteSchema(lang), webPage("WebPage", lang, route("home", lang), tx(PAGE_SEO.home.title, lang), tx(PAGE_SEO.home.description, lang))],
+    schema: [organizationSchema(lang), personSchema(lang), websiteSchema(lang), webPage("WebPage", lang, route("home", lang), tx(PAGE_SEO.home.title, lang), tx(PAGE_SEO.home.description, lang))],
   });
 }

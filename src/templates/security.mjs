@@ -20,7 +20,7 @@ import {
   closing,
   breadcrumbSchema,
   webPage,
-  personRef,
+  orgRef,
   servicePath,
   toolPath,
   articlePath,
@@ -49,7 +49,7 @@ export function cybersecurity(lang) {
   const trail = [[route("cybersecurity", lang), t(PAGE_SEO.cybersecurity.h1, lang)]];
   const rules = [
     [_("Autorización escrita", "Written authorization"), _("Alcance, fechas y contactos firmados por el propietario.", "Scope, dates and contacts signed by the owner.")],
-    [_("Nada fuera del alcance", "Nothing out of scope"), _("Si encuentro algo fuera, me detengo y lo informo.", "If I find something outside it, I stop and report it.")],
+    [_("Nada fuera del alcance", "Nothing out of scope"), _("Si aparece algo fuera del alcance, la prueba se detiene y se informa.", "If something outside it turns up, testing stops and it is reported.")],
     [_("Datos mínimos", "Minimum data"), _("Cuentas de prueba y solo los datos necesarios.", "Test accounts and only the data needed.")],
     [_("Confidencialidad", "Confidentiality"), _("Los hallazgos son del cliente y no se publican.", "Findings belong to the client and stay private.")],
   ];
@@ -79,7 +79,7 @@ ${hero({
 </section>
 <section class="section" aria-labelledby="sec-method">
   <div class="wrap">
-    ${secHead("02", "sec-method", _("Cómo trabajo una revisión", "How I run a review"))}
+    ${secHead("02", "sec-method", _("Cómo se hace una revisión", "How a review works"))}
     ${methodList("security", lang)}
   </div>
 </section>
@@ -92,7 +92,7 @@ ${hero({
 </section>
 <section class="section" aria-labelledby="sec-more">
   <div class="wrap two-col">
-    <div>${secHead("04", "sec-more", _("Herramientas propias", "My own tools"))}
+    <div>${secHead("04", "sec-more", _("Herramientas propias", "In-house tools"))}
     <ul class="name-list">${tools.map((x) => `<li><a href="${toolPath(x, lang)}">${t(x.name, lang)}<span aria-hidden="true">→</span></a></li>`).join("")}</ul></div>
     <div>${secHead("05", "sec-research", _("Investigación", "Research"))}
     <ul class="name-list">${articles.map((a) => `<li><a href="${articlePath(a, lang)}">${t(a.h1, lang)}<span aria-hidden="true">→</span></a></li>`).join("")}</ul></div>
@@ -128,14 +128,14 @@ ${hero({
   <div class="wrap">
     ${secHead("A", "sec-security", t(TRACKS.security.name, lang))}
     ${serviceRows("security", lang)}
-    <p class="more"><a href="${route("cybersecurity", lang)}">${_("Cómo trabajo la ciberseguridad", "How I approach cybersecurity")}</a></p>
+    <p class="more"><a href="${route("cybersecurity", lang)}">${_("Cómo trabaja CodeGurex la ciberseguridad", "How CodeGurex approaches cybersecurity")}</a></p>
   </div>
 </section>
 <section class="section" aria-labelledby="sec-engineering">
   <div class="wrap">
     ${secHead("B", "sec-engineering", t(TRACKS.engineering.name, lang))}
     ${serviceRows("engineering", lang)}
-    <p class="more"><a href="${route("engineering", lang)}">${_("Cómo trabajo la ingeniería", "How I approach engineering")}</a></p>
+    <p class="more"><a href="${route("engineering", lang)}">${_("Cómo trabaja CodeGurex la ingeniería", "How CodeGurex approaches engineering")}</a></p>
   </div>
 </section>
 ${closing(lang)}`;
@@ -173,10 +173,10 @@ export function serviceDetail(s, lang) {
   const sections = [];
   sections.push(`<section class="section" aria-labelledby="s-scope"><div class="wrap">${secHead(num(), "s-scope", _("Alcance y entregables", "Scope and deliverables"))}
     <div class="grid-4 spec-grid">
-      ${block(isSec ? _("Qué reviso", "What I review") : _("Qué incluye", "What it includes"), s.scope, "list checks")}
+      ${block(isSec ? _("Qué se revisa", "What is reviewed") : _("Qué incluye", "What it includes"), s.scope, "list checks")}
       ${block(_("Qué recibes", "What you receive"), s.deliverables)}
       ${block(_("Limitaciones", "Limitations"), s.limits, "list limits")}
-      ${block(_("Qué necesito de ti", "What I need from you"), s.requirements)}
+      ${block(_("Qué se necesita de ti", "What is needed from you"), s.requirements)}
     </div></div></section>`);
   sections.push(`<section class="section" aria-labelledby="s-method"><div class="wrap">${secHead(num(), "s-method", _("Método", "Method"))}${methodList(s.track, lang)}${s.references?.length ? `<p class="refs mono">${_("Referencias", "References")}: ${s.references.map(esc).join(" · ")}</p>` : ""}</div></section>`);
   if (s.evidence.length)
@@ -218,7 +218,7 @@ ${sections.join("\n")}`;
         name: tx(s.name, lang),
         description,
         serviceType: tx(TRACKS[s.track].name, lang),
-        provider: personRef,
+        provider: orgRef,
         areaServed: "Worldwide",
         availableLanguage: ["es", "en"],
         url: absolute(path),

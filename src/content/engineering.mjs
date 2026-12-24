@@ -22,8 +22,8 @@ export const TECH = [
     code: "T1",
     name: L("Arquitectura de aplicaciones", "Application architecture"),
     why: L(
-      "Elijo la arquitectura según el problema: renderizado en servidor para productos con datos privados, sitios estáticos para contenido y JavaScript mínimo cuando la velocidad en el celular decide la venta.",
-      "I choose the architecture for the problem: server rendering for products with private data, static sites for content, and minimal JavaScript when phone speed decides the sale.",
+      "La arquitectura se elige según el problema: renderizado en servidor para productos con datos privados, sitios estáticos para contenido y JavaScript mínimo cuando la velocidad en el celular decide la venta.",
+      "The architecture is chosen for the problem: server rendering for products with private data, static sites for content, and minimal JavaScript when phone speed decides the sale.",
     ),
     rows: [
       ["Next.js 16 · React 19", L("App Router con React Server Components y Server Actions; Cache Components y Partial Prefetching en PREZ", "App Router with React Server Components and Server Actions; Cache Components and Partial Prefetching in PREZ"), "PREZ · Finance"],
@@ -70,8 +70,8 @@ export const TECH = [
     code: "T4",
     name: L("Seguridad aplicada (DevSecOps)", "Applied security (DevSecOps)"),
     why: L(
-      "La seguridad empieza en el diseño: modelo las amenazas antes de programar y automatizo los controles para que no dependan de la memoria de nadie.",
-      "Security starts at design time: I model threats before writing code and automate controls so they never depend on anyone's memory.",
+      "La seguridad empieza en el diseño: las amenazas se modelan antes de programar y los controles se automatizan para que no dependan de la memoria de nadie.",
+      "Security starts at design time: threats are modeled before writing code and controls are automated so they never depend on anyone's memory.",
     ),
     rows: [
       [L("Modelado de amenazas STRIDE", "STRIDE threat modelling"), L("Por activo y flujo, cruzado con OWASP Top 10 y OWASP API Security Top 10", "Per asset and flow, mapped to the OWASP Top 10 and OWASP API Security Top 10"), "PREZ"],
@@ -99,8 +99,8 @@ export const TECH = [
     code: "T6",
     name: L("Rendimiento y SEO técnico", "Performance and technical SEO"),
     why: L(
-      "Un sitio lento pierde clientes antes de que lean la primera línea. Mido Core Web Vitals y optimizo cada recurso en el build.",
-      "A slow site loses customers before they read the first line. I measure Core Web Vitals and optimize every asset at build time.",
+      "Un sitio lento pierde clientes antes de que lean la primera línea. Se miden los Core Web Vitals y se optimiza cada recurso en el build.",
+      "A slow site loses customers before they read the first line. Core Web Vitals are measured and every asset is optimized at build time.",
     ),
     rows: [
       ["Core Web Vitals", L("LCP, INP y CLS medidos con Lighthouse en móvil", "LCP, INP and CLS measured with mobile Lighthouse"), "BRISEL · ADULAM · CodeGurex.com"],
@@ -113,8 +113,8 @@ export const TECH = [
     code: "T7",
     name: L("IA", "AI"),
     why: L(
-      "Práctica en crecimiento. Integro modelos desde el servidor, con permisos mínimos, revisión humana y registros, y reviso funciones con IA con los marcos de OWASP. Aún no tengo un caso de IA en producción publicado.",
-      "A growing practice. I integrate models server-side with least privilege, human review and logging, and review AI features with OWASP frameworks. I do not yet have a published AI production case.",
+      "Área en crecimiento. Los modelos se integran desde el servidor, con permisos mínimos, revisión humana y registros, y las funciones con IA se revisan con los marcos de OWASP. Aún no hay un caso de IA en producción publicado.",
+      "A growing area. Models are integrated server-side with least privilege, human review and logging, and AI features are reviewed with OWASP frameworks. There is no published AI production case yet.",
     ),
     rows: [
       [L("Integración de modelos", "Model integration"), L("Llamadas desde el servidor; nunca claves en el cliente", "Server-side calls; never keys in the client"), L("Automatización", "Automation")],

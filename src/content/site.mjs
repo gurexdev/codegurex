@@ -1,5 +1,5 @@
 // Global configuration, routes and shared copy. Every user-facing string is { es, en }.
-// Voice: first person singular. CodeGurex is an independent practice, not a company.
+// Voice: the company speaks as CodeGurex (third person). It is not presented as a registered company.
 export const L = (es, en) => ({ es, en });
 
 export const SITE = {
@@ -43,7 +43,7 @@ export const NAV = [
   ["projects", L("Proyectos", "Projects")],
   ["research", L("Artículos", "Articles")],
   ["engineering", L("Desarrollo", "Development")],
-  ["about", L("Sobre mí", "About")],
+  ["about", L("Empresa", "Company")],
 ];
 
 export const UI = {
@@ -57,19 +57,20 @@ export const UI = {
   contact: L("Contacto", "Contact"),
   home: L("Inicio", "Home"),
   breadcrumb: L("Ruta de navegación", "Breadcrumb"),
-  tagline: "Full-Stack Developer & Cybersecurity",
+  tagline: L("Software y ciberseguridad", "Software & cybersecurity"),
   role: "Full-Stack Developer & Cybersecurity",
+  founderRole: L("Fundador de CodeGurex", "Founder of CodeGurex"),
   // Home headline: two lines, the second in grey.
-  headline: L(["Desarrollo full-stack", "y ciberseguridad."], ["Full-stack development", "and cybersecurity."]),
+  headline: L(["Software para tu negocio,", "seguro desde el diseño."], ["Software for your business,", "secure by design."]),
   footerAbout: L(
-    "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Desarrollo de aplicaciones web y SaaS, pruebas de seguridad de aplicaciones y APIs, y herramientas open source.",
-    "José Alejandro Gutiérrez Guerrero, Full-Stack Developer & Cybersecurity. Web and SaaS application development, application and API security testing, and open-source tools.",
+    "CodeGurex desarrolla aplicaciones web y SaaS, crea sus propios productos, realiza pruebas de seguridad de aplicaciones y APIs, y publica herramientas open source.",
+    "CodeGurex builds web and SaaS applications, creates its own products, runs application and API security testing, and publishes open-source tools.",
   ),
   footerNote: L(
     "Todo lo publicado aquí se puede verificar. El estado de cada proyecto y herramienta se indica de forma explícita, y lo que no existe todavía no aparece como si existiera.",
     "Everything published here can be verified. The status of every project and tool is stated explicitly, and nothing that does not exist yet is shown as if it did.",
   ),
-  location: L("Trabajo remoto · Disponible para proyectos en cualquier país", "Remote · Available for projects worldwide"),
+  location: L("Remoto · Clientes de cualquier país", "Remote · Clients in any country"),
   privacyPrefs: L("Preferencias de privacidad", "Privacy preferences"),
   privacy: L("Privacidad", "Privacy"),
   security: L("Seguridad", "Security"),
@@ -77,8 +78,8 @@ export const UI = {
   lab: L("Laboratorio", "Lab"),
   verified: L("Verificado", "Verified"),
   authorized: L(
-    "Solo trabajo sobre sistemas propios del cliente y con autorización escrita. Sin autorización no hay prueba.",
-    "I only test systems the client owns, with written authorization. No authorization, no testing.",
+    "CodeGurex solo prueba sistemas propios del cliente y con autorización escrita. Sin autorización no hay prueba.",
+    "CodeGurex only tests systems the client owns, with written authorization. No authorization, no testing.",
   ),
 };
 
