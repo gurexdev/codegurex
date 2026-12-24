@@ -21,15 +21,15 @@ export const TRACKS = {
 // How each track works. Rendered on every service page of the track.
 export const METHOD = {
   security: [
-    [L("Autorización", "Authorization"), L("Acordamos por escrito qué sistemas, entornos, fechas y cuentas entran en la revisión. Sin ese documento no empiezo.", "We agree in writing which systems, environments, dates and accounts are in scope. Without that document I do not start.")],
-    [L("Reconocimiento", "Reconnaissance"), L("Mapeo la superficie autorizada: rutas, roles, flujos de datos e integraciones.", "I map the authorized surface: routes, roles, data flows and integrations.")],
+    [L("Autorización", "Authorization"), L("Acordamos por escrito qué sistemas, entornos, fechas y cuentas entran en la revisión. Sin ese documento no se empieza.", "We agree in writing which systems, environments, dates and accounts are in scope. Without that document, work does not start.")],
+    [L("Reconocimiento", "Reconnaissance"), L("Mapeo de la superficie autorizada: rutas, roles, flujos de datos e integraciones.", "Mapping of the authorized surface: routes, roles, data flows and integrations.")],
     [L("Pruebas", "Testing"), L("Pruebas manuales guiadas por guías públicas de OWASP, apoyadas por herramientas cuando aportan.", "Manual testing guided by public OWASP guides, supported by tools where they help.")],
     [L("Verificación", "Verification"), L("Cada hallazgo se reproduce y se documenta con evidencia. Lo que no se puede reproducir no entra en el informe.", "Every finding is reproduced and documented with evidence. What cannot be reproduced does not go in the report.")],
     [L("Informe", "Report"), L("Hallazgos ordenados por impacto y esfuerzo, explicados para quien decide y para quien corrige.", "Findings ranked by impact and effort, written for the person who decides and the person who fixes.")],
-    [L("Revalidación", "Retest"), L("Si está en el alcance, compruebo las correcciones y actualizo el informe.", "If it is in scope, I check the fixes and update the report.")],
+    [L("Revalidación", "Retest"), L("Si está en el alcance, se comprueban las correcciones y se actualiza el informe.", "If it is in scope, the fixes are checked and the report is updated.")],
   ],
   engineering: [
-    [L("Descubrimiento", "Discovery"), L("Entiendo el negocio, los usuarios y los datos, y fijo criterios de aceptación.", "I learn the business, its users and its data, and set acceptance criteria.")],
+    [L("Descubrimiento", "Discovery"), L("Entender el negocio, los usuarios y los datos, y fijar criterios de aceptación.", "Understanding the business, its users and its data, and setting acceptance criteria.")],
     [L("Propuesta", "Proposal"), L("Alcance, fases, entregables y precio por escrito antes de escribir código.", "Scope, phases, deliverables and price in writing before any code.")],
     [L("Construcción", "Build"), L("Entregas por fases en un entorno de vista previa que puedes revisar.", "Phased delivery in a preview environment you can review.")],
     [L("Verificación", "Verification"), L("Pruebas automatizadas, accesibilidad y una revisión de seguridad antes de publicar.", "Automated tests, accessibility and a security review before release.")],
@@ -80,7 +80,7 @@ export const SERVICES = [
     evidence: [["project", "codegurex-com"], ["project", "prez"], ["research", "website-security-checklist"], ["research", "what-is-pentest"]],
     faq: [
       [L("¿En qué se diferencia de un escaneo automático?", "How is this different from an automated scan?"), L("Un escáner encuentra configuraciones conocidas. Los fallos de autorización y de lógica de negocio solo aparecen probando la aplicación como lo haría un usuario con intenciones distintas.", "A scanner finds known misconfigurations. Authorization and business-logic flaws only show up by using the application the way a user with different intentions would.")],
-      [L("¿Puedo pedir la revisión de un sistema que no es mío?", "Can I request a review of a system I do not own?"), L("No. Solo reviso sistemas cuyo propietario lo autoriza por escrito.", "No. I only review systems whose owner authorizes it in writing.")],
+      [L("¿Puedo pedir la revisión de un sistema que no es mío?", "Can I request a review of a system I do not own?"), L("No. CodeGurex solo revisa sistemas cuyo propietario lo autoriza por escrito.", "No. CodeGurex only reviews systems whose owner authorizes it in writing.")],
     ],
   },
   {
@@ -121,7 +121,7 @@ export const SERVICES = [
     references: ["OWASP API Security Top 10", "OWASP ASVS"],
     evidence: [["project", "prez"], ["research", "supabase-rls"]],
     faq: [
-      [L("¿Revisas backends de Supabase?", "Do you review Supabase backends?"), L("Sí. Reviso las políticas RLS, las funciones con privilegios elevados y qué puede hacer la clave pública desde el navegador.", "Yes. I review RLS policies, functions with elevated privileges and what the public key can do from the browser.")],
+      [L("¿Revisas backends de Supabase?", "Do you review Supabase backends?"), L("Sí. Se revisan las políticas RLS, las funciones con privilegios elevados y qué puede hacer la clave pública desde el navegador.", "Yes. The review covers RLS policies, functions with elevated privileges and what the public key can do from the browser.")],
     ],
   },
   {
@@ -162,7 +162,7 @@ export const SERVICES = [
     references: ["CIS Benchmarks (Linux)", "OWASP Secure Headers", "Mozilla TLS guidelines"],
     evidence: [["project", "codegurex-com"], ["project", "prez"], ["tool", "port-scanner"]],
     faq: [
-      [L("¿Trabajas con Cloudflare, Vercel y Supabase?", "Do you work with Cloudflare, Vercel and Supabase?"), L("Sí: son las plataformas que uso en mis propios proyectos, y su configuración entra en la revisión.", "Yes: they are the platforms I use in my own projects, and their configuration is part of the review.")],
+      [L("¿Trabajas con Cloudflare, Vercel y Supabase?", "Do you work with Cloudflare, Vercel and Supabase?"), L("Sí: son las plataformas que CodeGurex usa en sus propios productos, y su configuración entra en la revisión.", "Yes: they are the platforms CodeGurex uses in its own products, and their configuration is part of the review.")],
     ],
   },
   {
@@ -191,7 +191,7 @@ export const SERVICES = [
       L("Controles recomendados y plan de corrección", "Recommended controls and remediation plan"),
     ],
     limits: [
-      L("Servicio reciente: todavía no tengo un caso de IA en producción publicado.", "A newer service: I do not yet have a published AI production case."),
+      L("Servicio reciente: todavía no hay un caso de IA en producción publicado.", "A newer service: there is no published AI production case yet."),
       L("Revisa la integración dentro de tu aplicación, no el modelo del proveedor.", "It reviews the integration inside your application, not the provider's model."),
       L("No evalúa sesgos ni la calidad de las respuestas.", "It does not assess bias or answer quality."),
     ],
@@ -203,7 +203,7 @@ export const SERVICES = [
     references: ["OWASP Top 10 for LLM Applications", "OWASP GenAI Security Project"],
     evidence: [],
     faq: [
-      [L("¿Pruebas el modelo de OpenAI, Anthropic o Google?", "Do you test the OpenAI, Anthropic or Google model?"), L("No. Reviso cómo tu aplicación usa el modelo: qué le das, qué puede hacer y qué haces con lo que responde.", "No. I review how your application uses the model: what you give it, what it can do and what you do with its answers.")],
+      [L("¿Pruebas el modelo de OpenAI, Anthropic o Google?", "Do you test the OpenAI, Anthropic or Google model?"), L("No. Se revisa cómo tu aplicación usa el modelo: qué le das, qué puede hacer y qué haces con lo que responde.", "No. The review covers how your application uses the model: what you give it, what it can do and what you do with its answers.")],
     ],
   },
   {
@@ -231,8 +231,8 @@ export const SERVICES = [
       L("Guía para editar el contenido", "Guide to editing the content"),
     ],
     limits: [
-      L("No vendo plantillas ni constructores visuales.", "I do not sell templates or visual builders."),
-      L("La redacción del contenido es del cliente; ayudo a estructurarla.", "The client writes the content; I help structure it."),
+      L("No se venden plantillas ni constructores visuales.", "No templates or visual builders are sold."),
+      L("La redacción del contenido es del cliente; CodeGurex ayuda a estructurarla.", "The client writes the content; CodeGurex helps structure it."),
     ],
     requirements: [L("Contenido, fotos y datos del negocio", "Content, photos and business details"), L("Acceso al dominio", "Access to the domain")],
     references: ["Astro", "Preact", "Cloudflare", "WCAG 2.2"],
@@ -263,7 +263,7 @@ export const SERVICES = [
       L("Documentación de arquitectura y de seguridad", "Architecture and security documentation"),
       L("Pruebas que verifican el aislamiento entre clientes", "Tests that verify isolation between customers"),
     ],
-    limits: [L("Trabajo por fases cerradas; cada fase termina con evidencia, no con una fecha.", "I work in closed phases; each phase ends with evidence, not with a date.")],
+    limits: [L("Trabajo por fases cerradas; cada fase termina con evidencia, no con una fecha.", "Work runs in closed phases; each phase ends with evidence, not with a date.")],
     requirements: [L("Una persona del negocio que decida sobre el alcance", "A business owner who decides on scope")],
     references: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Playwright"],
     evidence: [["project", "prez"], ["project", "barbus"], ["project", "crm"]],
@@ -289,7 +289,7 @@ export const SERVICES = [
       L("Reportes y documentos en PDF", "Reports and PDF documents"),
     ],
     deliverables: [L("Sistema en uso con datos reales migrados", "System in use with real data migrated"), L("Capacitación y manual de uso", "Training and a user manual")],
-    limits: [L("No reemplazo sistemas contables o tributarios oficiales.", "I do not replace official accounting or tax systems.")],
+    limits: [L("No reemplaza sistemas contables o tributarios oficiales.", "It does not replace official accounting or tax systems.")],
     requirements: [L("Ejemplos reales de los datos y del proceso actual", "Real examples of the data and the current process")],
     references: ["TypeScript", "PostgreSQL", "Prisma", "SheetJS"],
     evidence: [["project", "crm"], ["project", "barbus"]],
@@ -339,7 +339,7 @@ export const SERVICES = [
       L("Integración de modelos de IA solo cuando aportan", "AI model integration only where it adds value"),
     ],
     deliverables: [L("Piloto en uso con métricas acordadas", "Pilot in use with agreed metrics"), L("Registro de cada ejecución", "A log of every run")],
-    limits: [L("Empiezo por un piloto; no automatizo procesos que no están definidos.", "I start with a pilot; I do not automate processes that are not defined.")],
+    limits: [L("Se empieza por un piloto; no se automatizan procesos que no están definidos.", "Work starts with a pilot; processes that are not defined are not automated.")],
     requirements: [L("Una persona que conozca el proceso actual", "Someone who knows the current process")],
     references: ["Python", "Node.js", "GitHub Actions", "Cron"],
     evidence: [["project", "codegurex-com"]],

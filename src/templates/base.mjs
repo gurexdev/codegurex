@@ -107,10 +107,10 @@ function footer(lang) {
     <div class="footer-top">
       <div class="footer-brand">
         ${brand(lang)}
-        <p class="tagline">${esc(UI.tagline)}</p>
+        <p class="tagline">${t(UI.tagline, lang)}</p>
       </div>
       <div class="footer-cols">
-        <div><h2 class="mono">${_("Práctica", "Practice")}</h2>${list([nav("cybersecurity"), [route("services", lang), _("Servicios", "Services")], nav("engineering")])}</div>
+        <div><h2 class="mono">${_("Soluciones", "Solutions")}</h2>${list([nav("cybersecurity"), [route("services", lang), _("Servicios", "Services")], nav("engineering")])}</div>
         <div><h2 class="mono">${_("Laboratorio", "Lab")}</h2>${list([nav("openSource"), nav("projects"), nav("research"), [route("labs", lang), _("Experimentos", "Experiments")]])}</div>
         <div><h2 class="mono">${_("Contacto", "Contact")}</h2><ul>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
@@ -118,12 +118,12 @@ function footer(lang) {
           <li>${external(SITE.linkedin, "LinkedIn")}</li>
           <li>${external(SITE.facebook, "Facebook")}</li>
           <li>${external(SITE.instagram, "Instagram")}</li>
-          <li><a href="${route("about", lang)}">${_("Sobre mí", "About me")}</a></li>
+          <li><a href="${route("about", lang)}">${_("Empresa", "Company")}</a></li>
         </ul></div>
       </div>
     </div>
     <div class="footer-bottom mono">
-      <p>© 2026 ${esc(SITE.person)}</p>
+      <p>© 2026 ${esc(SITE.name)}</p>
       <p>${t(UI.location, lang)} · <a href="${route("privacy", lang)}">${t(UI.privacy, lang)}</a> · <button type="button" data-consent-open>${t(UI.privacyPrefs, lang)}</button></p>
     </div>
   </div>
@@ -135,8 +135,8 @@ export const CSP =
   "default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com; style-src 'self'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests";
 
 const OG_ALT = {
-  es: "José Alejandro Gutiérrez Guerrero — Full-Stack Developer & Cybersecurity · CodeGurex",
-  en: "José Alejandro Gutiérrez Guerrero — Full-Stack Developer & Cybersecurity · CodeGurex",
+  es: "CodeGurex — Software para tu negocio, seguro desde el diseño",
+  en: "CodeGurex — Software for your business, secure by design",
 };
 
 /** Split any paragraph longer than ~45 words at sentence boundaries (readability guardrail). */
@@ -188,7 +188,7 @@ export function page({ lang, paths, current, title, description, body, schema = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="robots" content="${robots}">
-<meta name="author" content="${esc(SITE.person)}">
+<meta name="author" content="${esc(SITE.name)}">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#FFFFFF">
 ${canonical ? `<link rel="canonical" href="${absolute(self)}">
@@ -241,6 +241,8 @@ ${footer(lang)}
 
 /* ---------- Structured data ---------- */
 export const PERSON_ID = `${SITE.origin}/#person`;
+export const ORG_ID = `${SITE.origin}/#organization`;
+export const orgRef = { "@id": ORG_ID };
 export const WEBSITE_ID = `${SITE.origin}/#website`;
 export const personRef = { "@id": PERSON_ID };
 
@@ -251,8 +253,9 @@ export function personSchema(lang) {
     name: SITE.person,
     alternateName: SITE.personShort,
     url: absolute(route("about", lang)),
-    jobTitle: UI.role,
-    description: tx(UI.footerAbout, lang),
+    jobTitle: tx(UI.founderRole, lang),
+    description: `${tx(UI.founderRole, lang)}. ${UI.role}.`,
+    worksFor: orgRef,
     email: `mailto:${SITE.email}`,
     image: `${SITE.origin}/favicon-512.png`,
     knowsAbout: [
@@ -276,6 +279,28 @@ export function personSchema(lang) {
   };
 }
 
+/** CodeGurex as an organization, with José as founder. It does not claim legal registration. */
+export function organizationSchema(lang) {
+  return {
+    "@type": "Organization",
+    "@id": ORG_ID,
+    name: SITE.name,
+    url: `${SITE.origin}/`,
+    logo: `${SITE.origin}/favicon-512.png`,
+    image: `${SITE.origin}/assets/og-${lang}.png`,
+    description: tx(UI.footerAbout, lang),
+    slogan: tx(UI.headline, lang).join(" "),
+    email: SITE.email,
+    founder: personRef,
+    foundingDate: "2022",
+    areaServed: "Worldwide",
+    knowsLanguage: ["es", "en"],
+    knowsAbout: ["Web application development", "SaaS", "API development", "Application security", "API security", "Penetration testing", "OWASP ASVS", "Next.js", "Supabase", "PostgreSQL"],
+    contactPoint: { "@type": "ContactPoint", contactType: "sales", email: SITE.email, availableLanguage: ["Spanish", "English"] },
+    sameAs: [SITE.github, SITE.linkedin, SITE.facebook, SITE.instagram],
+  };
+}
+
 export function websiteSchema(lang) {
   return {
     "@type": "WebSite",
@@ -284,8 +309,8 @@ export function websiteSchema(lang) {
     name: "CodeGurex",
     description: tx(UI.footerAbout, lang),
     inLanguage: ["es", "en"],
-    author: personRef,
-    publisher: personRef,
+    author: orgRef,
+    publisher: orgRef,
   };
 }
 
@@ -310,7 +335,7 @@ export const webPage = (type, lang, path, name, description) => ({
   description,
   inLanguage: lang,
   isPartOf: { "@id": WEBSITE_ID },
-  author: personRef,
+  author: orgRef,
 });
 
 /* ---------- Shared components ---------- */

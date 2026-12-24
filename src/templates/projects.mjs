@@ -21,7 +21,7 @@ import {
   closing,
   breadcrumbSchema,
   webPage,
-  personRef,
+  orgRef,
   projectPath,
   servicePath,
   statusTag,
@@ -54,9 +54,9 @@ export function projectsIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: _("Portafolio", "Portfolio"),
+  kicker: _("Productos y clientes", "Products and clients"),
   h1: _("Proyectos de desarrollo web, SaaS y seguridad", "Web development, SaaS and security projects"),
-  lead: _("Aplicaciones en producción y en desarrollo, con su stack, mi rol y la evidencia de cada una.", "Applications in production and in development, with the stack, my role and the evidence for each."),
+  lead: _("Productos propios de CodeGurex y trabajos para clientes, en producción y en desarrollo, con su stack, el papel de CodeGurex y la evidencia de cada uno.", "CodeGurex's own products and client work, in production and in development, with the stack, CodeGurex's role and the evidence for each."),
 })}
 <section class="section" aria-labelledby="p-all">
   <div class="wrap">
@@ -118,7 +118,7 @@ ${hero({
     [_("Estado", "Status"), statusTag(w.status, lang)],
     [_("Tipo", "Type"), t(w.kind, lang)],
     [_("Año", "Year"), esc(w.year)],
-    [_("Mi papel", "My role"), t(w.contribution, lang)],
+    [_("Papel de CodeGurex", "CodeGurex's role"), t(w.contribution, lang)],
   ]),
 })}
 ${w.images.length ? `<section class="section shots" aria-label="${_("Capturas", "Screenshots")}"><div class="wrap">${figure(w.images[0], 0)}</div></section>` : ""}
@@ -177,7 +177,7 @@ ${closing(lang, { track: w.category === "security" ? "security" : "engineering" 
         name: tx(w.name, lang),
         description: tx(w.summary, lang),
         genre: tx(w.kind, lang),
-        creator: personRef,
+        creator: orgRef,
         dateCreated: w.year,
         url: absolute(projectPath(w, lang)),
         inLanguage: lang,

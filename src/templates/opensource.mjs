@@ -19,7 +19,7 @@ import {
   closing,
   breadcrumbSchema,
   webPage,
-  personRef,
+  orgRef,
   toolPath,
   statusTag,
   external,
@@ -69,7 +69,7 @@ ${hero({
   trail,
   kicker: "Open Source",
   h1: t(PAGE_SEO.openSource.h1, lang),
-  lead: _("Herramientas de seguridad y redes que escribo y publico en GitHub.", "Security and networking tools I write and publish on GitHub."),
+  lead: _("Herramientas de seguridad y redes que CodeGurex escribe y publica en GitHub.", "Security and networking tools that CodeGurex writes and publishes on GitHub."),
   side: ficha([
     [_("Fuente de verdad", "Source of truth"), external(SITE.github, "github.com/gurexdev")],
     [_("Verificado", "Verified"), `<time datetime="${SITE.updated}">${SITE.updated}</time>`],
@@ -185,7 +185,7 @@ ${x.code ? `<section class="section" aria-labelledby="t-code"><div class="wrap">
         codeRepository: repo,
         programmingLanguage: x.languages,
         runtimePlatform: x.requires[0],
-        author: personRef,
+        author: orgRef,
         dateModified: x.updated,
         url: absolute(toolPath(x, lang)),
         inLanguage: lang,
@@ -205,7 +205,7 @@ ${hero({
   trail,
   kicker: _("Experimentos", "Experiments"),
   h1: _("Laboratorio: experimentos y herramientas internas", "Labs: experiments and internal tools"),
-  lead: _("Lo que estoy construyendo y todavía no es público. Sin fechas ni promesas.", "What I am building that is not public yet. No dates, no promises."),
+  lead: _("Lo que CodeGurex está construyendo y todavía no es público. Sin fechas ni promesas.", "What CodeGurex is building that is not public yet. No dates, no promises."),
 })}
 <section class="section" aria-labelledby="l-experiments">
   <div class="wrap">
@@ -215,7 +215,7 @@ ${hero({
       <div class="lab-head"><h3>${esc(l.name)}</h3>${statusTag(l.status, lang)}</div>
       <p class="mono muted">${t(l.kind, lang)}</p>
       <p>${t(l.summary, lang)}</p>
-      <p><strong>${_("Lo que me enseña", "What it teaches me")}:</strong> ${t(l.learned, lang)}</p>
+      <p><strong>${_("Lo que aporta", "What it teaches")}:</strong> ${t(l.learned, lang)}</p>
       ${ficha(l.facts.map(([k, v]) => [t(k, lang), t(v, lang)]))}
     </li>`,
     ).join("")}</ul>
@@ -223,7 +223,7 @@ ${hero({
 </section>
 <section class="section" aria-labelledby="l-learning">
   <div class="wrap split">
-    <div>${secHead("02", "l-learning", _("Lo que estoy estudiando", "What I am studying"))}
+    <div>${secHead("02", "l-learning", _("Formación en curso", "Ongoing training"))}
     ${notice(_("Son estudios y preparación en curso. Ninguno se presenta como certificación obtenida.", "These are ongoing studies and preparation. None is presented as a certification held."))}</div>
     <ul class="tags">${LEARNING.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
   </div>

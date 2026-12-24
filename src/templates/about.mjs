@@ -18,7 +18,8 @@ import {
   breadcrumbSchema,
   webPage,
   personSchema,
-  personRef,
+  organizationSchema,
+  orgRef,
   projectPath,
   external,
   ROUTES,
@@ -37,7 +38,7 @@ export function engineering(lang) {
     (g) => `<details class="tech">
   <summary><span class="mono">${g.code}</span><strong>${t(g.name, lang)}</strong></summary>
   <p>${t(g.why, lang)}</p>
-  <div class="table-scroll"><table class="spec"><thead><tr><th scope="col">${_("Tecnología", "Technology")}</th><th scope="col">${_("Cómo la uso", "How I use it")}</th><th scope="col">${_("Dónde", "Where")}</th></tr></thead><tbody>
+  <div class="table-scroll"><table class="spec"><thead><tr><th scope="col">${_("Tecnología", "Technology")}</th><th scope="col">${_("Cómo se usa", "How it is used")}</th><th scope="col">${_("Dónde", "Where")}</th></tr></thead><tbody>
   ${g.rows.map(([a, b, c]) => `<tr><th scope="row">${t(a, lang)}</th><td>${t(b, lang)}</td><td class="mono">${t(c, lang)}</td></tr>`).join("")}
   </tbody></table></div>
 </details>`,
@@ -70,7 +71,7 @@ ${hero({
 </section>
 <section class="section" aria-labelledby="e-method">
   <div class="wrap">
-    ${secHead("03", "e-method", _("Cómo trabajo un proyecto", "How I run a project"))}
+    ${secHead("03", "e-method", _("Cómo se trabaja un proyecto", "How a project runs"))}
     ${methodList("engineering", lang)}
   </div>
 </section>
@@ -113,50 +114,62 @@ export function about(lang) {
 ${hero({
   lang,
   trail,
-  kicker: esc(UI.role),
-  h1: esc(SITE.person),
+  kicker: t(UI.tagline, lang),
+  h1: _("CodeGurex crea software y lo protege", "CodeGurex builds software and secures it"),
   lead: _(
-    "Desarrollo aplicaciones web, plataformas SaaS y APIs de extremo a extremo, y realizo pruebas de seguridad de aplicaciones basadas en OWASP. Desarrollo software para clientes desde 2022.",
-    "I build web applications, SaaS platforms and APIs end to end, and run OWASP-based application security testing. I have been building software for clients since 2022.",
+    "CodeGurex diseña, desarrolla y protege aplicaciones web, plataformas SaaS y APIs. Crea y opera sus propios productos y desarrolla software para clientes desde 2022.",
+    "CodeGurex designs, builds and secures web applications, SaaS platforms and APIs. It creates and runs its own products and has built software for clients since 2022.",
   ),
   side: ficha([
-    [_("Rol", "Role"), esc(UI.role)],
-    [_("Especialidad", "Focus"), _("Seguridad de aplicaciones y APIs", "Application and API security")],
-    [_("Experiencia", "Experience"), _("Software para clientes desde 2022", "Client software since 2022")],
-    [_("Modalidad", "Work mode"), _("Remoto · Proyectos en cualquier país", "Remote · Projects worldwide")],
-    [_("Práctica", "Practice"), _("CodeGurex, práctica profesional independiente", "CodeGurex, independent professional practice")],
+    [_("Fundador", "Founder"), esc(SITE.person)],
+    [_("Productos propios", "In-house products"), "BARBUS · PhishVigia · PREZ · SonoraTrino"],
+    [_("Especialidad", "Focus"), _("Desarrollo full-stack y seguridad de aplicaciones y APIs", "Full-stack development and application and API security")],
+    [_("Clientes desde", "Clients since"), "2022"],
+    [_("Modalidad", "Work mode"), _("Remoto · Clientes de cualquier país", "Remote · Clients in any country")],
   ]),
 })}
 <section class="section" aria-labelledby="a-story">
   <div class="wrap split">
-    <div>${secHead("01", "a-story", _("Perfil", "Profile"))}</div>
+    <div>${secHead("01", "a-story", _("Qué hace CodeGurex", "What CodeGurex does"))}</div>
     <div class="prose">
       <p class="big">${_(
-        "Trabajo en todo el ciclo: arquitectura, base de datos, backend, interfaz, despliegue y pruebas de seguridad. Esa visión completa es la que aplico al auditar aplicaciones de terceros.",
-        "I work across the whole lifecycle: architecture, database, backend, interface, deployment and security testing. That end-to-end view is what I bring to auditing other teams' applications.",
+        "CodeGurex trabaja en todo el ciclo: arquitectura, base de datos, backend, interfaz, despliegue y pruebas de seguridad. Esa visión completa es la que aplica al construir sus productos y al auditar aplicaciones de terceros.",
+        "CodeGurex works across the whole lifecycle: architecture, database, backend, interface, deployment and security testing. It applies that end-to-end view to its own products and to auditing other teams' applications.",
       )}</p>
       <p>${_(
-        "Proyectos recientes: PREZ (SaaS de entrenamiento con Next.js, Supabase y Row Level Security), un CRM comercial a medida y BARBUS. Publico herramientas de seguridad open source en GitHub.",
-        "Recent projects: PREZ (a training SaaS built with Next.js, Supabase and Row Level Security), a custom sales CRM and BARBUS. I publish open-source security tools on GitHub.",
+        "Productos propios: BARBUS (SaaS de gestión para barberías), PhishVigia (vigilancia de dominios que imitan una marca, open source), PREZ (rendimiento deportivo y salud, en desarrollo) y SonoraTrino (aprender trompeta, beta). Trabajos para clientes: el catálogo mayorista BRISEL, el sitio del consultorio ADULAM y un CRM comercial a medida.",
+        "In-house products: BARBUS (management SaaS for barbershops), PhishVigia (monitoring for domains that imitate a brand, open source), PREZ (sports performance and health, in development) and SonoraTrino (learning the trumpet, beta). Client work: the BRISEL wholesale catalog, the ADULAM practice website and a custom sales CRM.",
+      )}</p>
+    </div>
+  </div>
+</section>
+<section class="section" aria-labelledby="a-founder">
+  <div class="wrap split">
+    <div>${secHead("02", "a-founder", _("Fundador", "Founder"))}</div>
+    <div class="prose">
+      <p class="big">${esc(SITE.person)}</p>
+      <p>${_(
+        "Fundó CodeGurex y dirige el desarrollo y la seguridad de sus proyectos. Desarrollador full-stack especializado en seguridad de aplicaciones y APIs, desarrolla software para clientes desde 2022.",
+        "Founded CodeGurex and leads development and security on its projects. A full-stack developer specialised in application and API security, building software for clients since 2022.",
       )}</p>
     </div>
   </div>
 </section>
 <section class="section" aria-labelledby="a-stack">
   <div class="wrap">
-    ${secHead("02", "a-stack", _("Stack técnico", "Tech stack"))}
+    ${secHead("03", "a-stack", _("Stack técnico", "Tech stack"))}
     <div class="grid-4 spec-grid">${stack.map(([h, items]) => `<div><h3 class="mono">${h}</h3><ul class="tags">${items.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}</div>
   </div>
 </section>
 <section class="section" aria-labelledby="a-principles">
   <div class="wrap">
-    ${secHead("03", "a-principles", _("Principios de trabajo", "Working principles"))}
+    ${secHead("04", "a-principles", _("Principios de trabajo", "Working principles"))}
     <ul class="grid-4 cells">${principles.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ul>
   </div>
 </section>
 <section class="section" aria-labelledby="a-learning">
   <div class="wrap split">
-    <div>${secHead("04", "a-learning", _("Formación en curso", "Ongoing training"))}
+    <div>${secHead("05", "a-learning", _("Formación del fundador", "Founder's training"))}
       <p class="muted"><small>${_("Preparación en curso; no se presentan como certificaciones obtenidas.", "In progress; not presented as certifications held.")}</small></p>
     </div>
     <ul class="tags">${LEARNING.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
@@ -164,7 +177,7 @@ ${hero({
 </section>
 <section class="section" aria-labelledby="a-links">
   <div class="wrap split">
-    <div>${secHead("05", "a-links", _("Perfiles y contacto", "Profiles and contact"))}</div>
+    <div>${secHead("06", "a-links", _("Perfiles y contacto", "Profiles and contact"))}</div>
     ${ficha([
       ["GitHub", external(SITE.github, "github.com/gurexdev")],
       ["LinkedIn", external(SITE.linkedin, "linkedin.com/in/gurexdev")],
@@ -183,7 +196,8 @@ ${closing(lang)}`;
     ...meta("about", lang),
     body,
     schema: [
-      { ...webPage("ProfilePage", lang, route("about", lang), tx(PAGE_SEO.about.title, lang), tx(PAGE_SEO.about.description, lang)), mainEntity: personRef },
+      { ...webPage("AboutPage", lang, route("about", lang), tx(PAGE_SEO.about.title, lang), tx(PAGE_SEO.about.description, lang)), mainEntity: orgRef },
+      organizationSchema(lang),
       personSchema(lang),
       breadcrumbSchema(lang, trail),
     ],

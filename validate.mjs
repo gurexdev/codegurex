@@ -80,9 +80,12 @@ for (const [url, { file, html }] of pages) {
   if (/jossdevvv@/i.test(html)) fail(file, "exposes the owner's private email");
   // Owner's decision: no physical location anywhere on the site (international positioning).
   if (/\b(manta|ecuador|ecuatorian[ao]s?|ecuadorian|manab[ií]|GMT-5|es[-_]EC)\b|\+593/i.test(html)) fail(file, "mentions a physical location (Manta / Ecuador)");
-  // Identity: an independent practice, not a company.
+  // Identity: CodeGurex is presented as an organization (with its founder), but not as a registered
+  // or physical business: no LocalBusiness/Corporation types and no legal-registration fields.
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
-    if (/"@type":"(Organization|ProfessionalService|LocalBusiness|Corporation)"/.test(m[1])) fail(file, "schema implies a company (Organization/ProfessionalService)");
+    if (/"@type":"(ProfessionalService|LocalBusiness|Corporation)"/.test(m[1])) fail(file, "schema implies a registered or physical business");
+    if (/"(legalName|taxID|vatID|numberOfEmployees|duns|leiCode|iso6523Code)"/.test(m[1])) fail(file, "schema claims legal-registration data");
+    if (/"@type":"Organization"/.test(m[1]) && !/"founder":/.test(m[1])) fail(file, "Organization schema must name its founder");
   }
   if (/\bCEO\b|nuestro equipo|\bour team\b|nuestra empresa|\bour company\b|nuestros clientes|\bour clients\b/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ""))) fail(file, "company voice (CEO / our team / our company)");
   // Repository links must point at the owner's GitHub account (article sources, class="src", are exempt).
