@@ -13,6 +13,187 @@ export const AUTHOR = {
 
 export const ARTICLES = [
   {
+    id: "pgbouncer-security-release-december-2026",
+    slug: L("pgbouncer-1-26-2-vulnerabilidades-supabase", "pgbouncer-1-26-2-security-fixes-supabase"),
+    title: L("PgBouncer 1.26.2: vulnerabilidades y aviso de Supabase", "PgBouncer 1.26.2 security fixes and the Supabase pooler"),
+    h1: L(
+      "PgBouncer 1.26.2: qué vulnerabilidades corrige, qué cambió en Supabase y cómo revisar tus roles de PostgreSQL",
+      "PgBouncer 1.26.2: what it fixes, what changed in the Supabase pooler and how to audit your Postgres roles",
+    ),
+    description: L(
+      "PgBouncer 1.26.2 corrige diez vulnerabilidades y Supabase ya parcheó su pooler. Cómo saber si te afecta, revisar roles en PostgreSQL y actualizar.",
+      "PgBouncer 1.26.2 fixes ten vulnerabilities and Supabase has patched its dedicated pooler. How to check exposure, audit Postgres roles and upgrade.",
+    ),
+    published: "2026-12-24",
+    updated: "2026-12-24",
+    topic: L("Ciberseguridad", "Cybersecurity"),
+    related: [["service", "infrastructure-security"], ["service", "application-security"], ["research", "supabase-rls"], ["research", "nextjs-security-release-december-2026"]],
+    body: [
+      ["p", L(
+        "El 15 de diciembre de 2026 PgBouncer publicó la versión 1.26.2, que corrige diez vulnerabilidades. Varias permiten iniciar sesión sin la contraseña correcta o ejecutar consultas con los permisos de otro usuario. Dos días después, Supabase anunció que ya había corregido su pooler dedicado, que funciona con PgBouncer.",
+        "PgBouncer 1.26.2 shipped on December 15, 2026 with fixes for ten vulnerabilities. Several of them let a client log in without the right password or run queries with another user's privileges. Two days later Supabase announced that its dedicated pooler, which runs PgBouncer, was already patched.",
+      )],
+      ["p", L(
+        "Si usas Supabase, la mayoría de los proyectos no tiene que hacer nada, pero hay un caso que conviene revisar. Si administras tu propio PgBouncer delante de PostgreSQL, en un servidor, un contenedor o un Supabase autoalojado, tienes que actualizar. Aquí explico cómo comprobar ambas cosas y qué cambiar.",
+        "Most Supabase projects need no action, but there is one case worth checking. If you run your own PgBouncer in front of PostgreSQL, on a server, in a container or in a self-hosted Supabase stack, you need to upgrade. This guide shows how to check both and what to change.",
+      )],
+      ["h2", L("Qué vulnerabilidades corrige PgBouncer 1.26.2", "Which vulnerabilities PgBouncer 1.26.2 fixes")],
+      ["p", L(
+        "El changelog oficial recoge diez CVE, de CVE-2026-145678 a CVE-2026-145687. No todas afectan a todas las instalaciones: cada una depende del método de autenticación, del modo de pooling o de una opción concreta. Las agrupo por tipo de riesgo.",
+        "The official changelog lists ten CVEs, CVE-2026-145678 through CVE-2026-145687. Not all of them apply to every setup: each depends on the authentication method, the pooling mode or a specific setting. Here they are grouped by risk.",
+      )],
+      ["ul", [
+        L(
+          "Acceso sin contraseña válida · CVE-2026-145678: si auth_query devuelve una contraseña NULL, las versiones 1.6.0 a 1.26.1 aceptan md5 como contraseña. Con el auth_query por defecto ocurre con roles cuya contraseña caducó; con cualquier auth_query, con roles sin contraseña.",
+          "Login without a valid password · CVE-2026-145678: when auth_query returns a NULL password, versions 1.6.0 to 1.26.1 accept md5 as the password. With the default auth_query this hits roles whose password has expired; with any auth_query, roles with no password.",
+        ),
+        L(
+          "Acceso sin contraseña válida · CVE-2026-145680: con auth_type = scram-sha-256, un usuario con la contraseña almacenada vacía podía entrar con una contraseña vacía. Incluye usuarios de auth_file sin contraseña y el usuario interno pgbouncer cuando se usa auth_user.",
+          "Login without a valid password · CVE-2026-145680: with auth_type = scram-sha-256, a user whose stored password is empty could log in with an empty password. That includes auth_file users without a password and the built-in pgbouncer user when auth_user is set.",
+        ),
+        L(
+          "Acceso sin contraseña válida · CVE-2026-145679: con auth_type = hba y reglas ldap, las versiones 1.25.0 a 1.26.1 comprobaban la regla equivocada en las conexiones de replicación.",
+          "Login without a valid password · CVE-2026-145679: with auth_type = hba and ldap rules, versions 1.25.0 to 1.26.1 checked the wrong HBA rule for replication connections.",
+        ),
+        L(
+          "Permisos de otro usuario · CVE-2026-145682: con auth_query y autenticación plain, trust, cert o peer, un cliente podía terminar de iniciar sesión con la conexión de auth_user y ejecutar consultas con sus privilegios. md5, scram-sha-256 y pam no están afectados.",
+          "Another user's privileges · CVE-2026-145682: with auth_query and plain, trust, cert or peer authentication, a client could finish logging in while holding the auth_user connection and run queries with its privileges. md5, scram-sha-256 and pam are not affected.",
+        ),
+        L(
+          "Permisos de otro usuario · CVE-2026-145683: en modo transaction o statement, el resto de un paquete grande podía llegar a otra conexión, incluso de otro usuario y otra base de datos. El modo session, el predeterminado, no está afectado.",
+          "Another user's privileges · CVE-2026-145683: in transaction or statement pooling, the rest of a large packet could reach another server connection, even one for a different user and database. The default session mode is not affected.",
+        ),
+        L(
+          "Caídas y errores de memoria · CVE-2026-145681, 145684, 145685, 145686 y 145687: fallos con prepared statements, al eliminar una base de datos con KILL, con nonces SCRAM largos de un backend malicioso, con contraseñas en texto claro demasiado largas y con nombres de usuario largos si log_connections está activo, que es lo predeterminado.",
+          "Crashes and memory errors · CVE-2026-145681, 145684, 145685, 145686 and 145687: bugs with prepared statements, when a database is killed with KILL, with long SCRAM nonces from a malicious backend, with over-long clear-text passwords, and with long user names when log_connections is on, which is the default.",
+        ),
+      ]],
+      ["p", L(
+        "Para un SaaS, las más delicadas son las tres primeras. Según el changelog, en CVE-2026-145678 bastaba con conocer el nombre de un rol olvidado sin contraseña o con la contraseña caducada para entrar como ese rol.",
+        "For a SaaS, the first three are the ones to worry about. According to the changelog, CVE-2026-145678 only required knowing the name of a forgotten role with no password or an expired one to log in as that role.",
+      )],
+      ["h2", L("Qué cambió en el pooler dedicado de Supabase", "What changed in the Supabase dedicated pooler")],
+      ["p", L(
+        "Supabase publicó el aviso en su changelog el 17 de diciembre e indica que aplicó la corrección el 16. Antes del cambio, el pooler dedicado podía aceptar el inicio de sesión de algunos roles de Postgres sin una contraseña válida. Supabase cambió su configuración para que rechace esos inicios de sesión, igual que Postgres en una conexión directa.",
+        "Supabase posted the advisory to its changelog on December 17 and says the fix went live on December 16. Before the change, the dedicated pooler could accept a login for some Postgres roles without a valid password. Supabase changed the pooler configuration so it refuses those logins, just as Postgres does on a direct connection.",
+      )],
+      ["p", L(
+        "El aviso cita CVE-2026-145680 y señala dos tipos de roles afectados en los proyectos que usan el pooler dedicado: roles sin contraseña y roles con la contraseña caducada, es decir, con una fecha valid until en el pasado. Supabase afirma que no encontró señales de que alguien usara la vulnerabilidad para acceder a proyectos.",
+        "The advisory cites CVE-2026-145680 and names two kinds of affected roles in projects that use the dedicated pooler: roles with no password, and roles whose password has expired because their valid until date is in the past. Supabase says it found no sign that anyone used the vulnerability to access projects.",
+      )],
+      ["p", L(
+        "La consecuencia práctica va en sentido contrario: si una aplicación, un cron o un script se conectaba por el pooler con uno de esos roles, ahora recibe un error de autenticación. Ese es el caso que hay que revisar.",
+        "The practical effect runs the other way: if an app, a cron job or a script connected through the pooler with one of those roles, it now gets an authentication error. That is the case to look for.",
+      )],
+      ["p", L(
+        "Las versiones de Supabase Postgres 17.12.0.010, 15.20.0.010 y 17.11.0.092-orioledb ya incluyen PgBouncer 1.26.2. Para pasar a esa versión, Supabase indica actualizar la extensión pgbouncer con su guía de actualización de extensiones.",
+        "Supabase Postgres 17.12.0.010, 15.20.0.010 and 17.11.0.092-orioledb now ship PgBouncer 1.26.2. To move a project to it, Supabase says to upgrade the pgbouncer extension by following its upgrade extensions guide.",
+      )],
+      ["h2", L("Cómo comprobar qué versión de PgBouncer usas", "How to check which PgBouncer version you run")],
+      ["p", L(
+        "Si administras tu propio PgBouncer, conéctate a su consola de administración: la base de datos virtual pgbouncer, en el puerto donde escucha, que por defecto es el 6432. Solo pueden entrar los usuarios incluidos en admin_users o stats_users.",
+        "If you run your own PgBouncer, connect to its admin console: the virtual pgbouncer database on the port it listens on, 6432 by default. Only users listed in admin_users or stats_users can log in to it.",
+      )],
+      ["code", "bash", `# PgBouncer admin console (listens on port 6432 by default)
+psql -h 127.0.0.1 -p 6432 -U postgres pgbouncer -c "SHOW VERSION;"
+
+# Settings that decide which of the December CVEs apply to you
+psql -h 127.0.0.1 -p 6432 -U postgres pgbouncer -At -c "SHOW CONFIG;" \\
+  | grep -E '^(auth_type|auth_query|auth_user|pool_mode|max_prepared_statements|log_connections)\\|'`],
+      ["p", L(
+        "Si SHOW VERSION muestra una versión anterior a la 1.26.2, tu instalación necesita la actualización. La salida de SHOW CONFIG te dice qué vulnerabilidades te afectan más de cerca:",
+        "If SHOW VERSION reports anything older than 1.26.2, your installation needs the upgrade. The SHOW CONFIG output tells you which vulnerabilities matter most for you:",
+      )],
+      ["ul", [
+        L("auth_query o auth_user con valor: revisa los roles como se explica en la siguiente sección (CVE-2026-145678 y CVE-2026-145682).", "auth_query or auth_user set: audit your roles as shown in the next section (CVE-2026-145678 and CVE-2026-145682)."),
+        L("auth_type = scram-sha-256: busca usuarios sin contraseña en auth_file (CVE-2026-145680).", "auth_type = scram-sha-256: look for users without a password in auth_file (CVE-2026-145680)."),
+        L("pool_mode = transaction o statement: aplica CVE-2026-145683, que permite ejecutar SQL como otro usuario con un solo inicio de sesión válido.", "pool_mode = transaction or statement: CVE-2026-145683 applies, which lets a single valid login run SQL as another user."),
+        L("max_prepared_statements distinto de 0: aplica CVE-2026-145681.", "max_prepared_statements other than 0: CVE-2026-145681 applies."),
+      ]],
+      ["h2", L("Cómo encontrar roles sin contraseña o con la contraseña caducada", "How to find Postgres roles with no password or an expired one")],
+      ["p", L(
+        "Aunque actualices, conviene saber qué roles estaban expuestos. Cualquier rol puede leer la vista pg_roles, que muestra la fecha de caducidad pero no la contraseña. Para saber qué roles no tienen contraseña hay que consultar pg_authid, que contiene las contraseñas y por eso solo la puede leer un superusuario.",
+        "Even after upgrading, you want to know which roles were exposed. Any role can read the pg_roles view, which shows the expiry date but blanks out the password. To find roles with no password you need pg_authid, which stores the passwords and is therefore readable only by a superuser.",
+      )],
+      ["code", "sql", `-- 1. Login roles whose password has expired (any role can run this)
+SELECT rolname, rolvaliduntil
+FROM pg_roles
+WHERE rolcanlogin
+  AND rolvaliduntil < now()
+ORDER BY rolname;
+
+-- 2. Login roles with no password or an expired one (superuser only)
+SELECT rolname,
+       rolpassword IS NULL AS no_password,
+       rolvaliduntil < now() AS expired
+FROM pg_authid
+WHERE rolcanlogin
+  AND (rolpassword IS NULL OR rolvaliduntil < now())
+ORDER BY rolname;`],
+      ["p", L(
+        "Probé ambas consultas en PostgreSQL 16 con roles sin contraseña, caducados y correctos. La primera devuelve solo los caducados; la segunda, todos los problemáticos. Con un rol sin privilegios, la segunda falla con permission denied for table pg_authid, que es lo esperado.",
+        "I tested both queries on PostgreSQL 16 with roles that had no password, an expired one and a valid one. The first returns only the expired roles; the second returns every problem role. Run as an unprivileged role, the second fails with permission denied for table pg_authid, as expected.",
+      )],
+      ["p", L(
+        "No todo resultado es un fallo. El superusuario de la instalación suele aparecer sin contraseña cuando se autentica de otra forma, por ejemplo con peer en conexiones locales. Lo que importa es si ese rol puede entrar a través de PgBouncer.",
+        "Not every row is a problem. The installation superuser often shows up with no password because it authenticates another way, such as peer on local connections. What matters is whether that role can log in through PgBouncer.",
+      )],
+      ["h2", L("Cómo corregir los roles y actualizar PgBouncer", "How to fix the roles and upgrade PgBouncer")],
+      ["p", L(
+        "Para cada rol de la lista, decide si debe poder iniciar sesión. Si no debe, quítale el permiso de login. Si debe, dale una contraseña o una nueva fecha de caducidad. Supabase recuerda en su aviso que cambiar la contraseña no borra la fecha de caducidad: hay que fijar una nueva.",
+        "For each role on the list, decide whether it should be able to log in at all. If not, remove its login. If it should, give it a password or a new expiry date. As the Supabase advisory points out, a new password does not clear the expiry date: you have to set a new one.",
+      )],
+      ["code", "sql", `-- Role that should not log in at all
+ALTER ROLE old_report_user NOLOGIN;
+
+-- Role with an expired password that must keep working
+ALTER ROLE app_backend VALID UNTIL '2027-12-31';
+
+-- Role with no password: set one from psql without leaving it in any log
+\\password app_worker`],
+      ["p", L(
+        "\\password pide la contraseña dos veces, la cifra y la envía al servidor como un ALTER ROLE. Así no queda en texto claro ni en el historial de psql ni en el log del servidor. Lo comprobé después de ejecutarlo: la contraseña no aparecía en ninguno de los dos.",
+        "\\password prompts for the password twice, encrypts it and sends it to the server as an ALTER ROLE command, so it never appears in clear text in the psql history or the server log. I checked both after running it and the password was in neither.",
+      )],
+      ["p", L(
+        "Para tu propio PgBouncer, actualiza a la 1.26.2 o posterior con el mismo método con el que lo instalaste: paquete del sistema, imagen de contenedor o compilación desde el código. Reinicia el proceso y repite SHOW VERSION para confirmar que corre la versión nueva, no solo que está instalada.",
+        "For your own PgBouncer, upgrade to 1.26.2 or later the same way you installed it: system package, container image or a source build. Restart the process and run SHOW VERSION again to confirm the new version is the one running, not just the one installed.",
+      )],
+      ["p", L(
+        "En un Supabase autoalojado, el aviso es claro: solo te afecta si ejecutas tu propio PgBouncer delante de la base de datos, y en ese caso tienes que actualizarlo a la 1.26.2 o posterior.",
+        "For self-hosted Supabase the advisory is clear: it only applies if you run your own PgBouncer in front of the database, and in that case you need to upgrade it to 1.26.2 or later.",
+      )],
+      ["h2", L("Errores comunes al aplicar la corrección", "Common mistakes when applying the fix")],
+      ["ul", [
+        L("Cambiar la contraseña de un rol caducado y esperar que funcione: la fecha valid until sigue en el pasado.", "Changing the password of an expired role and expecting it to work: the valid until date is still in the past."),
+        L("Actualizar el paquete sin reiniciar PgBouncer: el proceso antiguo sigue atendiendo conexiones.", "Upgrading the package without restarting PgBouncer: the old process keeps serving connections."),
+        L("Dar contraseña a roles que nadie usa en lugar de quitarles el login.", "Giving a password to roles nobody uses instead of removing their login."),
+        L("Revisar solo pg_roles, que no muestra qué roles no tienen contraseña.", "Checking only pg_roles, which cannot tell you which roles have no password."),
+        L("Olvidar los usuarios de auth_file sin contraseña, que también cuentan para CVE-2026-145680.", "Forgetting password-less users in auth_file, which also count for CVE-2026-145680."),
+        L("Suponer que el modo session lo protege todo: evita CVE-2026-145683, pero no las vulnerabilidades de autenticación.", "Assuming session mode protects you from everything: it avoids CVE-2026-145683, not the authentication bugs."),
+      ]],
+      ["h2", L("Qué hacer hoy", "What to do today")],
+      ["ol", [
+        L("Si usas Supabase, revisa los logs de las aplicaciones y scripts que se conectan por el pooler dedicado: un error de autenticación nuevo apunta a un rol sin contraseña o caducado.", "On Supabase, check the logs of apps and scripts that connect through the dedicated pooler: a new authentication error points to a role with no password or an expired one."),
+        L("Ejecuta las consultas de roles y corrige cada resultado con NOLOGIN, VALID UNTIL o \\password.", "Run the role queries and fix each result with NOLOGIN, VALID UNTIL or \\password."),
+        L("Si administras PgBouncer, comprueba SHOW VERSION y actualiza a la 1.26.2 o posterior.", "If you run PgBouncer yourself, check SHOW VERSION and upgrade to 1.26.2 or later."),
+        L("Revisa SHOW CONFIG para saber qué vulnerabilidades te afectan, empezando por auth_query y el modo transaction.", "Review SHOW CONFIG to see which vulnerabilities apply, starting with auth_query and transaction mode."),
+        L("En Supabase, si quieres pasar a PgBouncer 1.26.2, actualiza la extensión pgbouncer con la guía oficial.", "On Supabase, to move to PgBouncer 1.26.2, upgrade the pgbouncer extension with the official guide."),
+      ]],
+      ["p", L(
+        "Si necesitas revisar la seguridad de tu base de datos PostgreSQL o de tu proyecto en Supabase, incluidos los roles, las políticas de Row Level Security y las conexiones, CodeGurex hace esa revisión con autorización por escrito. Puedes escribir desde la página de contacto.",
+        "If you need a security review of your PostgreSQL database or Supabase project, covering roles, Row Level Security policies and connections, CodeGurex does it with written authorization. You can get in touch from the contact page.",
+      )],
+      ["sources", [
+        [L("Supabase: corrección de seguridad del pooler dedicado (CVE-2026-145680)", "Supabase: Security fix for the dedicated pooler (PgBouncer): CVE-2026-145680"), "https://supabase.com/changelog/pgbouncer-pooler-cve-2026-145680"],
+        [L("PgBouncer: changelog oficial (NEWS.md)", "PgBouncer: official changelog (NEWS.md)"), "https://github.com/pgbouncer/pgbouncer/blob/master/NEWS.md"],
+        [L("PgBouncer: uso y consola de administración", "PgBouncer: usage and admin console"), "https://github.com/pgbouncer/pgbouncer/blob/master/doc/usage.md"],
+        [L("PostgreSQL: catálogo pg_authid", "PostgreSQL: pg_authid catalog"), "https://www.postgresql.org/docs/current/catalog-pg-authid.html"],
+        [L("PostgreSQL: psql y el comando \\password", "PostgreSQL: psql and the \\password command"), "https://www.postgresql.org/docs/current/app-psql.html"],
+      ]],
+    ],
+  },
+  {
     id: "nextjs-webpack-to-turbopack",
     slug: L("migrar-nextjs-webpack-a-turbopack", "migrate-nextjs-webpack-to-turbopack"),
     title: L("Migrar Next.js de webpack a Turbopack antes de Next.js 17", "Migrate Next.js from webpack to Turbopack"),
@@ -412,7 +593,7 @@ export async function HEAD() {
     published: "2026-11-15",
     updated: "2026-12-14",
     topic: L("SaaS y bases de datos", "SaaS & databases"),
-    related: [["service", "web-applications"], ["service", "api-security"], ["project", "prez"], ["project", "barbus"]],
+    related: [["service", "web-applications"], ["service", "api-security"], ["project", "prez"], ["research", "pgbouncer-security-release-december-2026"]],
     body: [
       ["p", L(
         "En un SaaS multi-tenant, muchas empresas comparten la misma base de datos. El error más grave que puede tener es que un cliente vea los datos de otro. En productos como BARBUS y PREZ resuelvo ese riesgo en la capa que no se puede saltar: la propia base de datos, con Row Level Security (RLS).",
