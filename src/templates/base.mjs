@@ -1,6 +1,6 @@
 import { SITE, ROUTES, NAV, UI, STATUS, STATUS_TONE, LOCALE } from "../content/site.mjs";
 
-export const ASSET_VERSION = "9";
+export const ASSET_VERSION = "10";
 
 /* ---------- Helpers ---------- */
 export const esc = (value) =>
@@ -347,14 +347,14 @@ export function crumbs(lang, trail) {
 }
 
 /** Page hero: breadcrumb, kicker, h1, a one-line lead and an optional side block. */
-export function hero({ lang, trail, kicker = "", h1, lead = "", side = "" }) {
+export function hero({ lang, trail, kicker = "", h1, lead = "", action = "", side = "" }) {
   return `<section class="page-hero">
   <div class="wrap">
     ${crumbs(lang, trail)}
     ${kicker ? `<p class="kicker mono">${kicker}</p>` : ""}
     <h1>${h1}</h1>
     <div class="hero-grid${side ? "" : " solo"}">
-      <div>${lead ? `<p class="lead">${lead}</p>` : ""}</div>
+      <div>${lead ? `<p class="lead">${lead}</p>` : ""}${action}</div>
       ${side}
     </div>
   </div>
@@ -373,6 +373,12 @@ export const notice = (html, tone = "") => `<p class="notice${tone ? ` ${tone}` 
 
 export const codeBlock = (code, caption = "", label = "") =>
   `<figure class="code">${caption ? `<figcaption class="mono">${caption}</figcaption>` : ""}<pre tabindex="0"${label ? ` aria-label="${esc(label)}"` : ""}><code>${esc(code)}</code></pre></figure>`;
+
+/** One command with a copy button. The button only appears when site.js can use it. */
+export const copyCommand = (command, lang) => {
+  const _ = tr(lang);
+  return `<div class="cmd"><code>${esc(command)}</code><button type="button" data-copy="${esc(command)}" data-done="${_("Copiado", "Copied")}" data-fail="${_("Cópialo a mano", "Copy it manually")}" hidden><span aria-live="polite">${_("Copiar", "Copy")}</span></button></div>`;
+};
 
 export const bullets = (items, lang, cls = "list") => `<ul class="${cls}">${items.map((i) => `<li>${t(i, lang)}</li>`).join("")}</ul>`;
 

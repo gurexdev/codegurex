@@ -15,6 +15,7 @@ import {
   notice,
   bullets,
   codeBlock,
+  copyCommand,
   page,
   closing,
   breadcrumbSchema,
@@ -137,6 +138,7 @@ ${hero({
   kicker: `${t(TOOL_CATEGORIES[x.category], lang)} · ${esc(x.languages.join(", "))}`,
   h1: t(x.name, lang),
   lead: t(x.summary, lang),
+  action: x.npm ? `${copyCommand(`npx ${x.npm}`, lang)}<p class="cmd-note">${_("Pégalo en tu terminal y presiona Enter. Necesitas", "Paste it into your terminal and press Enter. You need")} ${esc(x.requires.join(" · "))}.</p>` : "",
   side: ficha([
     [_("Estado", "Status"), statusTag(x.status, lang)],
     [_("Propósito", "Purpose"), t(PURPOSE[x.purpose], lang)],

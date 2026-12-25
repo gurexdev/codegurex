@@ -68,6 +68,26 @@
     }
   }
 
+  /* ---------- Copy a command ---------- */
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    if (!navigator.clipboard) return;
+    const label = button.querySelector("span");
+    const idle = label.textContent;
+    let timer;
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy);
+        label.textContent = button.dataset.done;
+      } catch {
+        label.textContent = button.dataset.fail;
+        window.getSelection().selectAllChildren(button.previousElementSibling);
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => (label.textContent = idle), 2000);
+    });
+  });
+
   /* ---------- Contact form ---------- */
   const form = document.querySelector("[data-form]");
   if (form) {
