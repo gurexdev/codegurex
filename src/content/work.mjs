@@ -628,7 +628,7 @@ export const WORK = [
       L("Analítica solo con consentimiento", "Analytics only with consent"),
       L("Formulario sin almacenamiento de datos", "Form with no data storage"),
       L("Redirecciones para URLs anteriores", "Redirects for previous URLs"),
-      L("Catálogo open source verificado contra GitHub", "Open-source catalog verified against GitHub"),
+      L("Catálogo de herramientas verificado contra GitHub", "Tools catalog verified against GitHub"),
     ],
     stack: [
       [L("Generador estático (Node.js ESM)", "Static generator (Node.js ESM)"), L("Contenido bilingüe como datos y plantillas; cero dependencias en ejecución", "Bilingual content as data and templates; zero runtime dependencies")],

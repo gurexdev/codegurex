@@ -70,7 +70,7 @@ export function openSourceIndex(lang) {
 ${hero({
   lang,
   trail,
-  kicker: "Open Source",
+  kicker: _("Laboratorio", "Lab"),
   h1: t(PAGE_SEO.openSource.h1, lang),
   lead: _("Herramientas de seguridad, redes y aprendizaje que CodeGurex escribe y publica en GitHub.", "Security, networking and learning tools that CodeGurex writes and publishes on GitHub."),
   side: ficha([

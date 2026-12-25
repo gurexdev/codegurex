@@ -2,7 +2,7 @@
 
 # CodeGurex
 
-### Cybersecurity. Engineering. Open Source.
+### Cybersecurity. Engineering. Tools.
 
 **Desarrollo tecnología. Investigo seguridad. Construyo herramientas.**
 
@@ -12,12 +12,12 @@
 
 ---
 
-CodeGurex es la práctica técnica independiente y el laboratorio de código abierto de **José Alejandro Gutiérrez Guerrero**, con trabajo 100 % remoto. No es una agencia ni una empresa con equipo.
+CodeGurex es la práctica técnica independiente y el laboratorio de herramientas de **José Alejandro Gutiérrez Guerrero**, con trabajo 100 % remoto. No es una agencia ni una empresa con equipo.
 
 | Orden | Área | Qué incluye |
 |---|---|---|
 | 1 | **Ciberseguridad** (especialización principal) | Revisiones autorizadas de aplicaciones web, APIs, infraestructura web y funciones con IA |
-| 2 | **Open Source y laboratorio** | Herramientas propias publicadas en GitHub y experimentos defensivos |
+| 2 | **Herramientas y laboratorio** | Herramientas propias publicadas en GitHub y experimentos defensivos |
 | 3 | **Ingeniería de software** (servicio comercial) | Sitios web, aplicaciones y SaaS, sistemas a medida, APIs e integraciones, automatización |
 
 ## Este repositorio
@@ -37,7 +37,7 @@ node scripts/og.mjs   # regenera las imágenes Open Graph (Playwright)
 |---|---|
 | `src/content/site.mjs` | Datos globales, rutas, navegación, estados y mapa de URLs antiguas (`LEGACY_MAP`) |
 | `src/content/services.mjs` | 9 servicios con problema, alcance, método, entregables, limitaciones y requisitos |
-| `src/content/opensource.mjs` | Catálogo open source (verificado contra GitHub; valores desconocidos = `null`) |
+| `src/content/opensource.mjs` | Catálogo de herramientas (verificado contra GitHub; valores desconocidos = `null`) |
 | `src/content/work.mjs` | Proyectos con estado, evidencia y capturas |
 | `src/content/articles.mjs` | Artículos de investigación |
 | `src/content/labs.mjs` | Experimentos privados y lo que estoy estudiando |
@@ -46,7 +46,7 @@ node scripts/og.mjs   # regenera las imágenes Open Graph (Playwright)
 | `src/templates/*.mjs` | Plantillas (funciones que devuelven HTML) |
 | `src/assets/` | CSS, JS (mejora progresiva), fuentes, imágenes |
 
-### Añadir una herramienta open source
+### Añadir una herramienta
 
 1. Publica el repositorio en `github.com/gurexdev` (idealmente con `LICENSE` y un GitHub Release).
 2. Añade una entrada a `TOOLS` en `src/content/opensource.mjs`. Deja `version`, `release` y `license` en `null` hasta que existan en GitHub.

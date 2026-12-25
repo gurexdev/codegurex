@@ -77,7 +77,7 @@ export const TECH = [
       [L("Modelado de amenazas STRIDE", "STRIDE threat modelling"), L("Por activo y flujo, cruzado con OWASP Top 10 y OWASP API Security Top 10", "Per asset and flow, mapped to the OWASP Top 10 and OWASP API Security Top 10"), "PREZ"],
       [L("Cabeceras de seguridad", "Security headers"), L("Content Security Policy, HSTS, COOP, Permissions-Policy y frame-ancestors en cada respuesta", "Content Security Policy, HSTS, COOP, Permissions-Policy and frame-ancestors on every response"), "PREZ · CodeGurex.com"],
       ["gitleaks · pnpm audit", L("Detección de secretos y de dependencias vulnerables en CI", "Secret scanning and vulnerable-dependency checks in CI"), "PREZ"],
-      [L("Criptografía aplicada", "Applied cryptography"), L("Cifrado autenticado Fernet y derivación de clave con scrypt", "Fernet authenticated encryption and scrypt key derivation"), L("Open source", "Open source")],
+      [L("Criptografía aplicada", "Applied cryptography"), L("Cifrado autenticado Fernet y derivación de clave con scrypt", "Fernet authenticated encryption and scrypt key derivation"), L("Herramientas", "Tools")],
       ["OWASP ASVS · API Top 10 · LLM Top 10", L("Marcos de referencia para evaluar aplicaciones, APIs y sistemas con IA", "Reference frameworks for assessing applications, APIs and AI systems"), L("Servicios de seguridad", "Security services")],
     ],
   },

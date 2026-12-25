@@ -37,7 +37,7 @@ export function home(lang) {
   const areas = [
     ["engineering", _("Desarrollo full-stack", "Full-stack development"), "Next.js · React · TypeScript · Supabase · PostgreSQL"],
     ["cybersecurity", _("Ciberseguridad", "Cybersecurity"), "AppSec · API Security · OWASP ASVS · WSTG"],
-    ["openSource", "Open Source", _("Herramientas de seguridad en Python", "Security tools in Python")],
+    ["openSource", _("Herramientas", "Tools"), _("Herramientas de seguridad en Python", "Security tools in Python")],
   ];
 
   const serviceList = (track) =>
@@ -94,7 +94,7 @@ export function home(lang) {
 
 <section class="section" aria-labelledby="h-oss">
   <div class="wrap">
-    <div class="sec-bar"><h2 id="h-oss">Open Source</h2><a class="mono" href="${route("openSource", lang)}">${_("Catálogo completo", "Full catalog")} →</a></div>
+    <div class="sec-bar"><h2 id="h-oss">${_("Herramientas", "Tools")}</h2><a class="mono" href="${route("openSource", lang)}">${_("Catálogo completo", "Full catalog")} →</a></div>
     <ol class="tiles">${TOOLS.map(
       (x, i) => `<li><a href="${toolPath(x, lang)}"><span class="mono">${pad(i)}</span><strong>${t(x.name, lang)}</strong><span class="mono">${esc(x.languages.join(", "))} · ${statusTag(x.status, lang)}</span></a></li>`,
     ).join("")}</ol>

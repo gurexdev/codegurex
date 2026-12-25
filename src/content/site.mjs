@@ -39,7 +39,7 @@ export const ROUTES = {
 
 export const NAV = [
   ["cybersecurity", L("Ciberseguridad", "Cybersecurity")],
-  ["openSource", L("Open Source", "Open Source")],
+  ["openSource", L("Herramientas", "Tools")],
   ["projects", L("Proyectos", "Projects")],
   ["research", L("Artículos", "Articles")],
   ["engineering", L("Desarrollo", "Development")],
@@ -63,8 +63,8 @@ export const UI = {
   // Home headline: two lines, the second in grey.
   headline: L(["Software para tu negocio,", "seguro desde el diseño."], ["Software for your business,", "secure by design."]),
   footerAbout: L(
-    "CodeGurex desarrolla aplicaciones web y SaaS, crea sus propios productos, realiza pruebas de seguridad de aplicaciones y APIs, y publica herramientas open source.",
-    "CodeGurex builds web and SaaS applications, creates its own products, runs application and API security testing, and publishes open-source tools.",
+    "CodeGurex desarrolla aplicaciones web y SaaS, crea sus propios productos, realiza pruebas de seguridad de aplicaciones y APIs, y publica herramientas de seguridad.",
+    "CodeGurex builds web and SaaS applications, creates its own products, runs application and API security testing, and publishes security tools.",
   ),
   footerNote: L(
     "Todo lo publicado aquí se puede verificar. El estado de cada proyecto y herramienta se indica de forma explícita, y lo que no existe todavía no aparece como si existiera.",
@@ -120,7 +120,7 @@ export const PROJECT_CATEGORIES = {
   internal: L("Herramientas internas", "Internal Tools"),
 };
 
-// Tool categories (Open Source catalog) — only categories with entries are shown.
+// Tool categories (tools catalog) — only categories with entries are shown.
 export const TOOL_CATEGORIES = {
   learning: L("Aprendizaje", "Learning"),
   security: L("Herramientas de seguridad", "Security Tools"),

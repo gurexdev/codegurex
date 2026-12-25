@@ -27,12 +27,12 @@ export const PAGE_SEO = {
     h1: L("Servicios", "Services"),
   },
   openSource: {
-    title: L("Herramientas de seguridad open source | CodeGurex", "Open-Source Security Tools | CodeGurex"),
+    title: L("Herramientas de ciberseguridad | CodeGurex", "Cybersecurity Tools | CodeGurex"),
     description: L(
-      "Recursos open source de ciberseguridad: una ruta para aprender, gestor de contraseñas, detector de phishing y escáner de puertos, verificados en GitHub.",
-      "Open-source cybersecurity resources: a learning path for your terminal, password manager, phishing detector and port scanner, verified against GitHub.",
+      "Recursos de ciberseguridad de CodeGurex: una ruta para aprender, gestor de contraseñas, detector de phishing y escáner de puertos, verificados en GitHub.",
+      "Cybersecurity resources by CodeGurex: a learning path for your terminal, password manager, phishing detector and port scanner, verified against GitHub.",
     ),
-    h1: L("Herramientas open source", "Open-source tools"),
+    h1: L("Herramientas", "Tools"),
   },
   projects: {
     title: L("Portafolio: proyectos web, SaaS y seguridad | CodeGurex", "Portfolio: Web, SaaS & Security Projects | CodeGurex"),
@@ -69,8 +69,8 @@ export const PAGE_SEO = {
   about: {
     title: L("Empresa — CodeGurex, software y ciberseguridad", "Company — CodeGurex, software and cybersecurity"),
     description: L(
-      "CodeGurex desarrolla software y lo protege: productos propios, trabajos para clientes desde 2022 y herramientas open source. Fundada por José Gutiérrez.",
-      "CodeGurex builds software and secures it: its own products, client work since 2022 and open-source tools. Founded by José Gutiérrez.",
+      "CodeGurex desarrolla software y lo protege: productos propios, trabajos para clientes desde 2022 y herramientas de seguridad. Fundada por José Gutiérrez.",
+      "CodeGurex builds software and secures it: its own products, client work since 2022 and security tools. Founded by José Gutiérrez.",
     ),
     h1: L("Empresa", "Company"),
   },

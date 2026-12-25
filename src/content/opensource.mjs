@@ -1,6 +1,6 @@
 import { L } from "./site.mjs";
 
-// Open source catalog. GitHub is the source of truth: every field below was checked
+// Tools catalog. GitHub is the source of truth: every field below was checked
 // against the public repository on `verified`. Unknown values stay null and are shown
 // as such ("no release published", "no LICENSE file") — never guessed.
 //
