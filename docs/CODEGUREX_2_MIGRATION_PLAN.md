@@ -21,7 +21,7 @@ El dueño delegó las decisiones de esta fase ("tienes todo el control y permiso
 | D8 | Analítica | GA4 solo con consentimiento (sin cambios) | Cambiar a Cloudflare Web Analytics y quitar GA4 |
 | D9 | Inglés | Redactado con cuidado y **marcado para revisión humana** | — |
 | D10 | Página de Manta | Se integra en Engineering (sección "Manta y Ecuador") con redirección | Mantenerla como página propia |
-| D11 | Repos excluidos | Siguen fuera: MediDocs demo, setdj, codegurex-path, DeLight, tahor-clean | — |
+| D11 | Repos excluidos | Siguen fuera: MediDocs demo, setdj, DeLight, tahor-clean. CodeGurex Path entró en Open Source el 2026-12-25 por decisión del dueño | — |
 | D12 | Despliegue | **PR sin merge.** El dueño aprueba el merge, que es lo que publica | Merge automático |
 
 ---

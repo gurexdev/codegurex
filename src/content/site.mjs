@@ -122,6 +122,7 @@ export const PROJECT_CATEGORIES = {
 
 // Tool categories (Open Source catalog) — only categories with entries are shown.
 export const TOOL_CATEGORIES = {
+  learning: L("Aprendizaje", "Learning"),
   security: L("Herramientas de seguridad", "Security Tools"),
   networking: L("Redes", "Networking"),
   cli: L("CLI y utilidades", "CLI & Utilities"),

@@ -5,8 +5,60 @@ import { L } from "./site.mjs";
 // as such ("no release published", "no LICENSE file") — never guessed.
 //
 // status: experimental | alpha | beta | stable | archived
+// repoOwner: only when the repository is not under gurexdev. npm: package name when published there.
 // release: null until a GitHub Release exists; then { tag, url, date }.
 export const TOOLS = [
+  {
+    slug: "codegurex-path",
+    name: L("CodeGurex Path", "CodeGurex Path"),
+    repoOwner: "codegurex",
+    repoName: "codegurex-path",
+    npm: "codegurex-path",
+    category: "learning",
+    status: "beta",
+    purpose: "educational",
+    summary: L(
+      "Aprende ciberseguridad desde tu terminal: 88 lecciones, laboratorios y simuladores a pantalla completa, de los fundamentos a la seguridad de IA.",
+      "Learn cybersecurity in your terminal: 88 full-screen lessons, labs and simulators, from the fundamentals to AI security.",
+    ),
+    problem: L(
+      "Empezar en ciberseguridad entendiendo primero cómo funcionan los sistemas, con una ruta ordenada, gratis y en español, sin crear una cuenta.",
+      "Start in cybersecurity by first understanding how systems work, with an ordered, free path in Spanish and English and no account.",
+    ),
+    features: [
+      L("88 lecciones en 13 etapas: redes, Linux, programación, web, nube, DevSecOps, seguridad de IA y criptografía poscuántica", "88 lessons in 13 stages: networking, Linux, programming, web, cloud, DevSecOps, AI security and post-quantum cryptography"),
+      L("8 laboratorios en una terminal simulada que nunca toca tus archivos", "8 labs in a simulated terminal that never touches your files"),
+      L("4 simuladores: subredes, efecto avalancha del hash, TLS 1.3 poscuántico y ataque a un agente de IA", "4 simulators: subnets, hash avalanche, post-quantum TLS 1.3 and an attack on an AI agent"),
+      L("Repaso espaciado: vuelve a preguntar justo antes de que se te olvide", "Spaced repetition: it asks again right before you forget"),
+      L("Todo en español e inglés; detecta el idioma de tu sistema", "Everything in Spanish and English; it detects your system language"),
+      L("Sin cuenta ni rastreo, y sin conexión después de instalarlo", "No account, no tracking, and offline once installed"),
+    ],
+    limits: [
+      L("Es una base para aprender, no una certificación.", "It is a foundation for learning, not a certification."),
+      L("Los exámenes reutilizan las preguntas de las lecciones.", "Exams reuse the questions from the lessons."),
+      L("La pantalla completa necesita 256 colores y al menos 60x20; en otras terminales se abre una versión simple.", "Full screen needs 256 colors and at least 60x20; other terminals get a simple version."),
+      L("Las terminales y los simuladores son didácticos: no sirven para auditar sistemas reales.", "The terminals and simulators are for learning: they do not audit real systems."),
+    ],
+    languages: ["TypeScript"],
+    requires: ["Node.js 22.13+ / 24+"],
+    installNote: L("Está publicado en npm: se abre con un solo comando.", "It is published on npm: one command opens it."),
+    install: `npx codegurex-path
+npx codegurex-path labs
+npx codegurex-path tools agent`,
+    code: null,
+    demo: { file: "codegurex-path", alt: L("Así se abre: portada, mapa de la ruta y un laboratorio resuelto", "How it opens: home, route map and a solved lab") },
+    images: [
+      ["codegurex-path-lab", L("Laboratorio: encontrar un ataque en un registro, en una terminal simulada", "Lab: find an attack in a log, in a simulated terminal")],
+    ],
+    version: "0.2.0",
+    release: null,
+    license: "MIT",
+    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    docs: "README",
+    updated: "2026-12-25",
+    verified: "2026-12-25",
+    authorization: false,
+  },
   {
     slug: "phishvigia",
     name: L("PhishVigia", "PhishVigia"),
@@ -213,4 +265,4 @@ export const PURPOSE = {
   production: L("Uso real", "Production use"),
 };
 
-export const repoUrl = (tool) => `https://github.com/gurexdev/${tool.repoName}`;
+export const repoUrl = (tool) => `https://github.com/${tool.repoOwner ?? "gurexdev"}/${tool.repoName}`;
