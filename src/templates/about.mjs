@@ -137,8 +137,8 @@ ${hero({
         "CodeGurex works across the whole lifecycle: architecture, database, backend, interface, deployment and security testing. It applies that end-to-end view to its own products and to auditing other teams' applications.",
       )}</p>
       <p>${_(
-        "Productos propios: BARBUS (SaaS de gestión para barberías), PhishVigia (vigilancia de dominios que imitan una marca, open source), PREZ (rendimiento deportivo y salud, en desarrollo) y SonoraTrino (aprender trompeta, beta). Trabajos para clientes: el catálogo mayorista BRISEL, el sitio del consultorio ADULAM y un CRM comercial a medida.",
-        "In-house products: BARBUS (management SaaS for barbershops), PhishVigia (monitoring for domains that imitate a brand, open source), PREZ (sports performance and health, in development) and SonoraTrino (learning the trumpet, beta). Client work: the BRISEL wholesale catalog, the ADULAM practice website and a custom sales CRM.",
+        "Productos propios: BARBUS (SaaS de gestión para barberías), PhishVigia (vigilancia de dominios que imitan una marca), PREZ (rendimiento deportivo y salud, en desarrollo) y SonoraTrino (aprender trompeta, beta). Trabajos para clientes: el catálogo mayorista BRISEL, el sitio del consultorio ADULAM y un CRM comercial a medida.",
+        "In-house products: BARBUS (management SaaS for barbershops), PhishVigia (monitoring for domains that imitate a brand), PREZ (sports performance and health, in development) and SonoraTrino (learning the trumpet, beta). Client work: the BRISEL wholesale catalog, the ADULAM practice website and a custom sales CRM.",
       )}</p>
     </div>
   </div>

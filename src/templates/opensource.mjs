@@ -34,7 +34,7 @@ import {
 
 const none = (lang) => `<span class="muted">${tr(lang)("No publicada", "Not published")}</span>`;
 const versionLabel = (x, lang) => (x.version ? esc(x.version) : `<span class="muted">${tr(lang)("Sin versión publicada", "No version published")}</span>`);
-const licenseLabel = (x, lang) => (x.license ? esc(x.license) : `<span class="muted">${tr(lang)("Sin archivo LICENSE", "No LICENSE file")}</span>`);
+const licenseLabel = (x, lang) => (x.license ? t(x.license, lang) : `<span class="muted">${tr(lang)("Sin archivo LICENSE", "No LICENSE file")}</span>`);
 
 /* ---------- Catalog ---------- */
 export function openSourceIndex(lang) {
@@ -96,7 +96,7 @@ ${hero({
     ${secHead("02", "policy-title", _("Cómo leer este catálogo", "How to read this catalog"))}
     <ul class="grid-3 cells">
       <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental: para aprender, no para producción. Alfa: ya funciona para uso real, pero sus opciones aún pueden cambiar. Beta: completa, pero aún puede tener fallos.", "Experimental: for learning, not for production. Alpha: already works for real use, but its options may still change. Beta: complete, but it may still have bugs.")}</p></li>
-      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("La versión es la que indica el código; la licencia, solo si hay archivo LICENSE.", "The version is the one stated in the code; the license, only with a LICENSE file.")}</p></li>
+      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("La versión es la que indica el código; la licencia, la del archivo LICENSE de cada repositorio. Que el código sea visible no significa que se pueda reutilizar.", "The version is the one stated in the code; the license, the one in each repository's LICENSE file. Visible code does not mean it can be reused.")}</p></li>
       <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Análisis de red solo en equipos propios o autorizados.", "Network analysis only on your own or authorized machines.")}</p></li>
     </ul>
   </div>
@@ -182,7 +182,7 @@ ${(x.images ?? []).map(([file, alt], i) => shots(_("Capturas", "Screenshots"), f
     paths: both((l) => toolPath(x, l)),
     current: "openSource",
     title: `${tx(x.name, lang)} ${_("en", "in")} ${x.languages[0]} | CodeGurex`,
-    description: description.length > 165 ? description.slice(0, 162).replace(/\s+\S*$/, "") + "…" : description.length < 110 ? `${description} ${_("Código abierto en GitHub.", "Open source on GitHub.")}` : description,
+    description: description.length > 165 ? description.slice(0, 162).replace(/\s+\S*$/, "") + "…" : description.length < 110 ? `${description} ${_("Código visible en GitHub.", "Code visible on GitHub.")}` : description,
     body,
     schema: [
       {

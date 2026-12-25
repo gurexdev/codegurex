@@ -531,8 +531,8 @@ export const WORK = [
     disciplines: ["security", "engineering"],
     featured: false,
     summary: L(
-      "Herramienta de código abierto que encuentra dominios que imitan tu marca, los vigila y avisa cuando aparece uno nuevo, con cada riesgo explicado en lenguaje claro.",
-      "Open-source tool that finds domains imitating your brand, keeps watching them and alerts you when a new one appears, with every risk explained in plain language.",
+      "Herramienta que encuentra dominios que imitan tu marca, los vigila y avisa cuando aparece uno nuevo, con cada riesgo explicado en lenguaje claro.",
+      "A tool that finds domains imitating your brand, keeps watching them and alerts you when a new one appears, with every risk explained in plain language.",
     ),
     context: L(
       "Muchos fraudes empiezan con un dominio que se parece al de una empresa: una letra cambiada, una palabra añadida o otra terminación. PhishVigia está pensada para que el dueño de un negocio lo detecte a tiempo, sin ser especialista en seguridad.",
@@ -581,10 +581,10 @@ export const WORK = [
       "Versión 0.1 alfa: las opciones aún pueden cambiar. No ejecuta JavaScript, así que no ve formularios creados después de cargar la página.",
       "Version 0.1 alpha: options may still change. It does not run JavaScript, so it misses forms created after the page loads.",
     ),
-    basis: L("Código abierto revisado; pruebas, análisis y demo ejecutados en local", "Open-source code reviewed; tests, linting and demo run locally"),
+    basis: L("Código revisado; pruebas, análisis y demo ejecutados en local", "Code reviewed; tests, linting and demo run locally"),
     evidence: [
       [L("Código", "Code"), "github.com/gurexdev/phishvigia"],
-      [L("Licencia", "License"), "MIT"],
+      [L("Licencia", "License"), L("Todos los derechos reservados", "All rights reserved")],
     ],
     link: "https://github.com/gurexdev/phishvigia",
     images: [

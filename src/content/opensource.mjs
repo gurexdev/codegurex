@@ -7,6 +7,13 @@ import { L } from "./site.mjs";
 // status: experimental | alpha | beta | stable | archived
 // npm: package name when published there.
 // release: null until a GitHub Release exists; then { tag, url, date }.
+// license: a string (SPDX id) or L() text; null when the repository has no LICENSE file.
+const ALL_RIGHTS = L("Todos los derechos reservados", "All rights reserved");
+const ALL_RIGHTS_NOTE = L(
+  "Puedes descargarla y usarla gratis. No se puede modificar, copiar ni redistribuir sin permiso por escrito.",
+  "You may download and use it free of charge. It may not be modified, copied or redistributed without written permission.",
+);
+
 export const TOOLS = [
   {
     slug: "codegurex-path",
@@ -107,11 +114,11 @@ phishvigia scan yourcompany.com`,
     codeFile: "src/phishvigia/webcheck.py",
     version: "0.1.0",
     release: null,
-    license: "MIT",
-    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    license: ALL_RIGHTS,
+    licenseNote: ALL_RIGHTS_NOTE,
     docs: "README",
-    updated: "2026-12-22",
-    verified: "2026-12-23",
+    updated: "2026-12-25",
+    verified: "2026-12-25",
     authorization: false,
   },
   {
@@ -157,8 +164,8 @@ python3 gestor_contrasenas.py`,
     codeFile: "gestor_contrasenas.py",
     version: null,
     release: null,
-    license: "MIT",
-    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    license: ALL_RIGHTS,
+    licenseNote: ALL_RIGHTS_NOTE,
     docs: "README",
     updated: "2026-12-25",
     verified: "2026-12-25",
@@ -203,8 +210,8 @@ python3 detector_phishing.py url "https://paypa1.com/login"`,
     code: null,
     version: "2.0.0",
     release: null,
-    license: "MIT",
-    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    license: ALL_RIGHTS,
+    licenseNote: ALL_RIGHTS_NOTE,
     docs: "README",
     updated: "2026-12-25",
     verified: "2026-12-25",
@@ -249,8 +256,8 @@ python3 escaner_puertos.py 127.0.0.1 -p 1-1024 --banner`,
     code: null,
     version: "2.0.0",
     release: null,
-    license: "MIT",
-    licenseNote: L("Archivo LICENSE incluido en el repositorio.", "LICENSE file included in the repository."),
+    license: ALL_RIGHTS,
+    licenseNote: ALL_RIGHTS_NOTE,
     docs: "README",
     updated: "2026-12-25",
     verified: "2026-12-25",
