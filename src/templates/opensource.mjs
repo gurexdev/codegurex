@@ -23,6 +23,7 @@ import {
   toolPath,
   statusTag,
   external,
+  picture,
   dateLabel,
   pad,
   UI,
@@ -71,7 +72,7 @@ ${hero({
   trail,
   kicker: "Open Source",
   h1: t(PAGE_SEO.openSource.h1, lang),
-  lead: _("Herramientas de seguridad y redes que CodeGurex escribe y publica en GitHub.", "Security and networking tools that CodeGurex writes and publishes on GitHub."),
+  lead: _("Herramientas de seguridad, redes y aprendizaje que CodeGurex escribe y publica en GitHub.", "Security, networking and learning tools that CodeGurex writes and publishes on GitHub."),
   side: ficha([
     [_("Fuente de verdad", "Source of truth"), external(SITE.github, "github.com/gurexdev")],
     [_("Verificado", "Verified"), `<time datetime="${verified}">${verified}</time>`],
@@ -94,7 +95,7 @@ ${hero({
   <div class="wrap">
     ${secHead("02", "policy-title", _("Cómo leer este catálogo", "How to read this catalog"))}
     <ul class="grid-3 cells">
-      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental: para aprender, no para producción. Alfa: ya funciona para uso real, pero sus opciones aún pueden cambiar.", "Experimental: for learning, not for production. Alpha: already works for real use, but its options may still change.")}</p></li>
+      <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental: para aprender, no para producción. Alfa: ya funciona para uso real, pero sus opciones aún pueden cambiar. Beta: completa, pero aún puede tener fallos.", "Experimental: for learning, not for production. Alpha: already works for real use, but its options may still change. Beta: complete, but it may still have bugs.")}</p></li>
       <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("La versión es la que indica el código; la licencia, solo si hay archivo LICENSE.", "The version is the one stated in the code; the license, only with a LICENSE file.")}</p></li>
       <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Análisis de red solo en equipos propios o autorizados.", "Network analysis only on your own or authorized machines.")}</p></li>
     </ul>
@@ -126,6 +127,8 @@ export function toolDetail(x, lang) {
   const repo = repoUrl(x);
   let n = 0;
   const num = () => pad(n++);
+  const figure = (alt, media, i) => `<figure class="shot"><figcaption class="mono"><span>FIG. ${pad(i)}</span><span>${t(alt, lang)}</span></figcaption>${media}</figure>`;
+  const shots = (label, content) => `<section class="section shots" aria-label="${label}"><div class="wrap">${content}</div></section>`;
 
   const body = `
 ${hero({
@@ -140,12 +143,14 @@ ${hero({
     [_("Versión", "Version"), versionLabel(x, lang)],
     [_("Release", "Release"), x.release ? external(x.release.url, esc(x.release.tag)) : none(lang)],
     [_("Licencia", "License"), licenseLabel(x, lang)],
-    [_("Repositorio", "Repository"), external(repo, `github.com/gurexdev/${esc(x.repoName)}`)],
+    [_("Repositorio", "Repository"), external(repo, esc(repo.replace("https://", "")))],
+    ...(x.npm ? [["npm", external(`https://www.npmjs.com/package/${x.npm}`, esc(x.npm))]] : []),
     [_("Último commit", "Last commit"), `<time datetime="${x.updated}">${dateLabel(x.updated, lang)}</time>`],
     [_("Verificado", "Verified"), `<time datetime="${x.verified}">${x.verified}</time>`],
   ]),
 })}
 ${x.authorization ? `<div class="wrap">${notice(`<strong>${_("Uso autorizado.", "Authorized use.")}</strong> ${_("Escanear equipos de terceros sin permiso puede ser ilegal. Úsalo solo en tus propios equipos, en laboratorios o con autorización escrita del propietario.", "Scanning third-party machines without permission can be illegal. Use it only on your own machines, in labs or with the owner's written authorization.")}`, "warn")}</div>` : ""}
+${x.demo ? shots(_("Demostración", "Demo"), figure(x.demo.alt, `<video controls muted playsinline preload="none" width="1600" height="830" poster="/assets/img/work/${x.demo.file}-1600.webp" aria-label="${esc(tx(x.demo.alt, lang))}"><source src="/assets/video/${x.demo.file}.mp4" type="video/mp4"></video>`, 0)) : ""}
 <section class="section" aria-labelledby="t-problem">
   <div class="wrap split">
     <div>${secHead(num(), "t-problem", _("Para qué sirve", "What it is for"))}<div class="prose"><p>${t(x.problem, lang)}</p></div></div>
@@ -162,6 +167,7 @@ ${x.authorization ? `<div class="wrap">${notice(`<strong>${_("Uso autorizado.", 
   </div>
 </section>
 ${x.code ? `<section class="section" aria-labelledby="t-code"><div class="wrap">${secHead(num(), "t-code", _("Un fragmento del código", "An excerpt of the code"))}${codeBlock(x.code, `${_("Fragmento real", "Actual excerpt")} · ${esc(x.codeFile)}`, x.codeFile)}</div></section>` : ""}
+${(x.images ?? []).map(([file, alt], i) => shots(_("Capturas", "Screenshots"), figure(alt, picture(file, tx(alt, lang)), i + (x.demo ? 1 : 0)))).join("")}
 <section class="section" aria-labelledby="t-limits">
   <div class="wrap">
     ${secHead(num(), "t-limits", _("Limitaciones", "Limitations"))}

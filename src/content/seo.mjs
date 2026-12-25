@@ -29,8 +29,8 @@ export const PAGE_SEO = {
   openSource: {
     title: L("Herramientas de seguridad open source | CodeGurex", "Open-Source Security Tools | CodeGurex"),
     description: L(
-      "Herramientas open source de ciberseguridad y redes escritas en Python: gestor de contraseñas, detector de phishing y escáner de puertos, verificadas contra GitHub.",
-      "Open-source cybersecurity and networking tools written in Python: password manager, phishing detector and port scanner, verified against GitHub.",
+      "Recursos open source de ciberseguridad: una ruta para aprender, gestor de contraseñas, detector de phishing y escáner de puertos, verificados en GitHub.",
+      "Open-source cybersecurity resources: a learning path for your terminal, password manager, phishing detector and port scanner, verified against GitHub.",
     ),
     h1: L("Herramientas open source", "Open-source tools"),
   },

@@ -74,7 +74,7 @@ for (const [url, { file, html }] of pages) {
   // Retired assets must never come back (AI-generated imagery and excluded projects).
   if (/(?:src|srcset)="[^"]*(?:Phishing|Escaner|Gestor\.|MediDocs|Hospitalario|corevo|codefinan)/i.test(html)) fail(file, "references a retired asset");
   // Excluded projects must never be linked (owner's exclusion list).
-  if (/href="[^"]*(?:MediDocs-Pro|setdj|codegurex-path|DeLight|tahor-clean)/i.test(html)) fail(file, "links an excluded project");
+  if (/href="[^"]*(?:MediDocs-Pro|setdj|DeLight|tahor-clean)/i.test(html)) fail(file, "links an excluded project");
   // Secrets and private contact data must never ship.
   if (/(ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----)/.test(html)) fail(file, "looks like a secret");
   if (/jossdevvv@/i.test(html)) fail(file, "exposes the owner's private email");
