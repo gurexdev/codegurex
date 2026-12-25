@@ -5,13 +5,12 @@ import { L } from "./site.mjs";
 // as such ("no release published", "no LICENSE file") — never guessed.
 //
 // status: experimental | alpha | beta | stable | archived
-// repoOwner: only when the repository is not under gurexdev. npm: package name when published there.
+// npm: package name when published there.
 // release: null until a GitHub Release exists; then { tag, url, date }.
 export const TOOLS = [
   {
     slug: "codegurex-path",
     name: L("CodeGurex Path", "CodeGurex Path"),
-    repoOwner: "codegurex",
     repoName: "codegurex-path",
     npm: "codegurex-path",
     category: "learning",
@@ -265,4 +264,4 @@ export const PURPOSE = {
   production: L("Uso real", "Production use"),
 };
 
-export const repoUrl = (tool) => `https://github.com/${tool.repoOwner ?? "gurexdev"}/${tool.repoName}`;
+export const repoUrl = (tool) => `https://github.com/gurexdev/${tool.repoName}`;
