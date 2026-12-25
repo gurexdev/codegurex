@@ -41,6 +41,8 @@ export function openSourceIndex(lang) {
   const trail = [[route("openSource", lang), t(PAGE_SEO.openSource.h1, lang)]];
   const categories = [...new Set(TOOLS.map((x) => x.category))];
   const statuses = [...new Set(TOOLS.map((x) => x.status))];
+  // Oldest check in the catalog, so the page never claims more than was verified.
+  const verified = TOOLS.map((x) => x.verified).sort()[0];
   const select = (id, label, all, values) =>
     `<div class="field"><label for="${id}">${label}</label><select id="${id}" data-filter-key="${id === "cat-filter" ? "category" : "status"}"><option value="">${all}</option>${values
       .map(([v, l]) => `<option value="${v}">${l}</option>`)
@@ -72,7 +74,7 @@ ${hero({
   lead: _("Herramientas de seguridad y redes que CodeGurex escribe y publica en GitHub.", "Security and networking tools that CodeGurex writes and publishes on GitHub."),
   side: ficha([
     [_("Fuente de verdad", "Source of truth"), external(SITE.github, "github.com/gurexdev")],
-    [_("Verificado", "Verified"), `<time datetime="${SITE.updated}">${SITE.updated}</time>`],
+    [_("Verificado", "Verified"), `<time datetime="${verified}">${verified}</time>`],
   ]),
 })}
 <section class="section" aria-labelledby="catalog-title">
@@ -93,7 +95,7 @@ ${hero({
     ${secHead("02", "policy-title", _("Cómo leer este catálogo", "How to read this catalog"))}
     <ul class="grid-3 cells">
       <li><h3>${_("Estados", "Statuses")}</h3><p>${_("Experimental: para aprender, no para producción. Alfa: ya funciona para uso real, pero sus opciones aún pueden cambiar.", "Experimental: for learning, not for production. Alpha: already works for real use, but its options may still change.")}</p></li>
-      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("Solo con un GitHub Release o un archivo LICENSE.", "Only with a GitHub Release or a LICENSE file.")}</p></li>
+      <li><h3>${_("Versiones y licencias", "Versions and licenses")}</h3><p>${_("La versión es la que indica el código; la licencia, solo si hay archivo LICENSE.", "The version is the one stated in the code; the license, only with a LICENSE file.")}</p></li>
       <li><h3>${_("Uso responsable", "Responsible use")}</h3><p>${_("Análisis de red solo en equipos propios o autorizados.", "Network analysis only on your own or authorized machines.")}</p></li>
     </ul>
   </div>
