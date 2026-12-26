@@ -119,7 +119,7 @@ ${list(SERVICES.filter((s) => s.track === "security"), servicePath, (s) => s.sho
 ${list(SERVICES.filter((s) => s.track === "engineering"), servicePath, (s) => s.short, "en")}
 
 ## Tools (source of truth: GitHub)
-${TOOLS.map((x) => `- [${x.name.en}](${loc(toolPath(x, "en"))}): ${x.summary.en} Status: ${x.status}. Repository: ${repoUrl(x)}. ${x.license ? `License: ${x.license.en ?? x.license}.` : "No LICENSE file yet."}${x.npm ? ` npm: ${x.npm}.` : x.release ? "" : " No release yet."}`).join("\n")}
+${TOOLS.map((x) => `- [${x.name.en}](${loc(toolPath(x, "en"))}): ${x.summary.en} Status: ${x.status}. Repository: ${repoUrl(x)}. ${x.license ? `License: ${x.license.en ?? x.license}.` : "No LICENSE file yet."}${x.npm ? ` npm: ${x.npm}.` : x.release ? ` Latest release: ${x.release.tag} (${x.release.url}).` : " No release yet."}`).join("\n")}
 
 ## Projects
 ${list(WORK, projectPath, (w) => w.summary, "en")}
