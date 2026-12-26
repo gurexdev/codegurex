@@ -96,8 +96,8 @@ npx codegurex-path tools agent`,
     ],
     languages: ["Python"],
     requires: ["Python 3.11+", "dnspython", "publicsuffixlist"],
-    installNote: L("Todavía no hay un release: se instala con pip directamente desde el repositorio.", "There is no release yet: you install it with pip straight from the repository."),
-    install: `pip install git+https://github.com/gurexdev/phishvigia
+    installNote: L("Se instala con pip desde el release v0.1.0 de GitHub. Requiere Python 3.11 o superior.", "Install it with pip from the v0.1.0 GitHub release. Requires Python 3.11 or later."),
+    install: `pip install git+https://github.com/gurexdev/phishvigia@v0.1.0
 phishvigia demo
 phishvigia scan yourcompany.com`,
     code: `def is_public(address: str) -> bool:
@@ -113,12 +113,12 @@ phishvigia scan yourcompany.com`,
     return ip.is_global and not ip.is_multicast`,
     codeFile: "src/phishvigia/webcheck.py",
     version: "0.1.0",
-    release: null,
+    release: { tag: "v0.1.0", url: "https://github.com/gurexdev/phishvigia/releases/tag/v0.1.0", date: "2026-12-26" },
     license: ALL_RIGHTS,
     licenseNote: ALL_RIGHTS_NOTE,
     docs: "README",
-    updated: "2026-12-25",
-    verified: "2026-12-25",
+    updated: "2026-12-26",
+    verified: "2026-12-26",
     authorization: false,
   },
   {
