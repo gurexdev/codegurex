@@ -13,6 +13,203 @@ export const AUTHOR = {
 
 export const ARTICLES = [
   {
+    id: "secure-nextjs-server-actions",
+    slug: L("seguridad-server-actions-nextjs-zod", "secure-nextjs-server-actions-zod"),
+    title: L("Seguridad de Server Actions en Next.js: auth y Zod", "Secure Next.js Server Actions: auth, roles and Zod"),
+    h1: L(
+      "Seguridad de Server Actions en Next.js: autenticación, autorización y validación con Zod",
+      "How to secure Next.js Server Actions: authentication, authorization and Zod validation",
+    ),
+    description: L(
+      "Cómo proteger las Server Actions de Next.js: autenticar y autorizar dentro de cada acción, validar FormData con Zod 4 y evitar los errores que exponen datos.",
+      "How to secure Next.js Server Actions: authenticate and authorize inside every action, validate FormData with Zod 4 and avoid the mistakes that expose data.",
+    ),
+    published: "2026-12-29",
+    updated: "2026-12-29",
+    topic: L("Ciberseguridad", "Cybersecurity"),
+    related: [["service", "application-security"], ["service", "web-applications"], ["research", "nextjs-security-release-december-2026"], ["research", "supabase-rls"]],
+    body: [
+      ["p", L(
+        "Las Server Actions permiten que un formulario de Next.js llame a una función del servidor sin escribir una API. Es cómodo, pero esconde un detalle: cada acción es un endpoint que cualquiera puede llamar con una petición POST, haya o no un botón en la pantalla.",
+        "Server Actions let a Next.js form call a server function without writing an API route. That convenience hides one detail: every action is an endpoint that anyone can call with a POST request, whether or not a button for it is on screen.",
+      )],
+      ["p", L(
+        "En esta guía explico cómo protegerlas en tres capas: quién llama (autenticación), qué puede hacer sobre ese recurso (autorización) y qué datos manda (validación con Zod 4). Todo el código está probado con Next.js 16.5.3, React 19.3.1 y Zod 4.6.7.",
+        "This guide covers three layers of protection: who is calling (authentication), what they may do to that resource (authorization) and what data they send (validation with Zod 4). All the code was tested with Next.js 16.5.3, React 19.3.1 and Zod 4.6.7.",
+      )],
+      ["h2", L("Por qué una Server Action es un endpoint público", "Why a Server Action is a public endpoint")],
+      ["p", L(
+        "La guía de seguridad de Next.js lo dice sin rodeos: una Server Action exportada se puede llamar con una petición POST directa, no solo desde la interfaz. Next.js genera identificadores cifrados y elimina del bundle las acciones que no se usan, pero pide tratarlas igualmente como accesibles y verificar la autenticación y la autorización dentro de cada una.",
+        "The Next.js data security guide is blunt about it: an exported Server Action can be reached with a direct POST request, not only through your UI. Next.js generates encrypted IDs and strips unused actions from the client bundle, but it still tells you to treat every action as reachable and to verify authentication and authorization inside each one.",
+      )],
+      ["p", L(
+        "La consecuencia más importante: comprobar la sesión en la página no protege las acciones definidas en esa página. La página decide qué interfaz se muestra; la acción es otra puerta de entrada y tiene que comprobar por su cuenta quién llama.",
+        "The most important consequence: checking the session in a page does not protect the actions defined in that page. The page decides which UI is rendered; the action is a separate entry point and has to check the caller on its own.",
+      )],
+      ["h2", L("Cómo autenticar y autorizar dentro de cada Server Action", "How to authenticate and authorize inside every Server Action")],
+      ["p", L(
+        "Autenticar responde a si el usuario inició sesión. Autorizar responde a si ese usuario puede actuar sobre ese recurso concreto. Saltarse lo segundo produce un IDOR: un usuario cambia el identificador del formulario y modifica datos de otra cuenta.",
+        "Authentication answers whether the user is signed in. Authorization answers whether that user may act on this specific resource. Skipping the second one creates an IDOR: a user changes the ID in the form and modifies another account's data.",
+      )],
+      ["p", L(
+        "Next.js recomienda llevar estas comprobaciones a una capa de acceso a datos marcada con import \"server-only\", para que las acciones queden finas y la lógica de permisos viva en un solo sitio. En el ejemplo las dejo dentro de la acción para que se vea el orden completo.",
+        "Next.js recommends moving these checks into a data access layer marked with import \"server-only\", so actions stay thin and permission logic lives in one place. In the example I keep them inside the action so the whole sequence is visible.",
+      )],
+      ["h2", L("Cómo validar FormData con Zod 4 en una Server Action", "How to validate FormData with Zod 4 in a Server Action")],
+      ["p", L(
+        "Este es un caso típico de un SaaS: renombrar un proyecto que pertenece a una organización. La acción sigue cuatro pasos en orden: autenticar, validar, autorizar y escribir solo los campos validados.",
+        "Here is a typical SaaS case: renaming a project that belongs to an organization. The action runs four steps in order: authenticate, validate, authorize and write only the validated fields.",
+      )],
+      ["code", "typescript", `// app/projects/actions.ts
+"use server";
+
+import { z } from "zod";
+import { getCurrentUser } from "@/lib/auth";
+import { db } from "@/lib/db";
+
+const RenameProject = z.object({
+  projectId: z.uuid(),
+  name: z.string().trim().min(1, "Name is required").max(80, "Use 80 characters or fewer"),
+});
+
+export type ActionState =
+  | { ok: true }
+  | { ok: false; message: string; fieldErrors?: Record<string, string[] | undefined> };
+
+export async function renameProject(_prev: ActionState, formData: FormData): Promise<ActionState> {
+  // 1. Authentication: the action is a public POST endpoint, not just a button
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, message: "Sign in to continue." };
+
+  // 2. Validation: FormData comes from the client, so pick and check each field
+  const parsed = RenameProject.safeParse({
+    projectId: formData.get("projectId"),
+    name: formData.get("name"),
+  });
+  if (!parsed.success) {
+    return { ok: false, message: "Check the form.", fieldErrors: z.flattenError(parsed.error).fieldErrors };
+  }
+
+  // 3. Authorization: the project must belong to the user's organization
+  const project = await db.project.findById(parsed.data.projectId);
+  if (!project || project.orgId !== user.orgId) {
+    return { ok: false, message: "Project not found." };
+  }
+  if (user.role === "member") {
+    return { ok: false, message: "Only owners and admins can rename projects." };
+  }
+
+  // 4. Mutation: write only the validated fields, and return only what the UI needs
+  await db.project.update(project.id, { name: parsed.data.name });
+  return { ok: true };
+}`],
+      ["p", L(
+        "getCurrentUser y db representan tu sistema de sesión y tu base de datos. Para probar la acción los sustituí por versiones en memoria y la llamé directamente con FormData, como haría un atacante. Pasó cinco casos: usuario anónimo, datos inválidos, proyecto de otra organización, usuario sin permiso y un renombrado válido.",
+        "getCurrentUser and db stand for your session system and your database. To test the action I replaced them with in-memory versions and called it directly with FormData, the way an attacker would. It passed five cases: anonymous user, invalid data, a project from another organization, a user without permission and a valid rename.",
+      )],
+      ["p", L(
+        "En el caso válido envié además campos plan y orgId que el formulario no tiene. No llegaron a la base de datos, porque la acción lee cada campo por su nombre y escribe solo el nombre validado. Devolver \"Project not found\" para proyectos ajenos evita confirmar que ese identificador existe.",
+        "In the valid case I also sent plan and orgId fields that the form does not have. They never reached the database, because the action reads each field by name and writes only the validated name. Returning \"Project not found\" for someone else's project avoids confirming that the ID exists.",
+      )],
+      ["note", L(
+        "El ejemplo de la guía de formularios de Next.js usa invalid_type_error y error.flatten(), que son de Zod 3. En Zod 4, invalid_type_error ya no existe y .flatten() está obsoleto: usa z.flattenError(error) para formularios planos, o z.treeifyError(error) para estructuras anidadas.",
+        "The Next.js forms guide example uses invalid_type_error and error.flatten(), which come from Zod 3. In Zod 4, invalid_type_error is gone and .flatten() is deprecated: use z.flattenError(error) for flat forms, or z.treeifyError(error) for nested structures.",
+      )],
+      ["h2", L("Cómo mostrar los errores en el formulario con useActionState", "How to show validation errors with useActionState")],
+      ["p", L(
+        "Con useActionState, la acción recibe el estado anterior como primer argumento y el formulario muestra lo que devuelve. Este componente cliente usa la acción anterior y pasa tsc en modo estricto contra los tipos de Next.js 16.5.3 y React 19.3.1.",
+        "With useActionState, the action receives the previous state as its first argument and the form shows whatever it returns. This client component uses the action above and passes tsc in strict mode against the Next.js 16.5.3 and React 19.3.1 types.",
+      )],
+      ["code", "typescript", `// app/projects/rename-form.tsx
+"use client";
+
+import { useActionState } from "react";
+import { renameProject, type ActionState } from "./actions";
+
+const initialState: ActionState = { ok: true };
+
+export function RenameForm({ projectId }: { projectId: string }) {
+  const [state, formAction, pending] = useActionState(renameProject, initialState);
+
+  return (
+    <form action={formAction}>
+      <input type="hidden" name="projectId" value={projectId} />
+      <label htmlFor="name">Project name</label>
+      <input id="name" name="name" required maxLength={80} />
+      {!state.ok && state.fieldErrors?.name && <p role="alert">{state.fieldErrors.name[0]}</p>}
+      {!state.ok && !state.fieldErrors && <p role="alert">{state.message}</p>}
+      <button disabled={pending}>Save</button>
+    </form>
+  );
+}`],
+      ["p", L(
+        "Los atributos required y maxLength mejoran la experiencia, pero no son seguridad: quien llama a la acción directamente no pasa por el formulario. El campo oculto projectId también lo puede cambiar cualquiera, y por eso la acción vuelve a comprobar a quién pertenece el proyecto.",
+        "The required and maxLength attributes improve the experience, but they are not security: whoever calls the action directly never sees the form. Anyone can change the hidden projectId field too, which is why the action checks again who owns the project.",
+      )],
+      ["h2", L("Qué protege Next.js por ti y qué no", "What Next.js protects for you and what it does not")],
+      ["p", L(
+        "Contra CSRF, Next.js solo acepta Server Actions por POST y compara el host de la cabecera Origin con X-Forwarded-Host, o con Host si no existe. Si no coinciden, rechaza la petición. La documentación aclara que las peticiones sin cabecera Origin no pasan por esta comparación, así que no sustituye a la autenticación.",
+        "Against CSRF, Next.js only accepts Server Actions over POST and compares the host in the Origin header with X-Forwarded-Host, or with Host when that is absent. A mismatch is rejected. The docs note that requests without an Origin header skip this comparison, so it does not replace authentication.",
+      )],
+      ["p", L(
+        "El cuerpo de la petición está limitado a 1 MB por defecto. Las variables que una acción definida dentro de un componente captura de su entorno se cifran antes de viajar al cliente, aunque Next.js advierte que no conviene confiar solo en ese cifrado para proteger valores sensibles.",
+        "The request body is limited to 1 MB by default. Variables that an action defined inside a component captures from its scope are encrypted before they travel to the client, although Next.js warns against relying on that encryption alone to protect sensitive values.",
+      )],
+      ["p", L(
+        "Si alojas la aplicación en varios servidores, cada instancia puede acabar con una clave de cifrado distinta. Para ese caso, Next.js permite fijar una clave compartida con la variable de entorno NEXT_SERVER_ACTIONS_ENCRYPTION_KEY.",
+        "If you self-host across several servers, each instance may end up with a different encryption key. For that case Next.js lets you set one shared key with the NEXT_SERVER_ACTIONS_ENCRYPTION_KEY environment variable.",
+      )],
+      ["p", L(
+        "Si un proxy o una CDN sirve la aplicación con otro host, o una acción recibe archivos, se ajusta en next.config. Ambas opciones siguen bajo experimental.serverActions. Esta configuración pasa la comprobación de tipos de Next.js 16.5.3:",
+        "If a proxy or CDN serves the app under a different host, or an action receives files, you adjust it in next.config. Both options still live under experimental.serverActions. This configuration passes the Next.js 16.5.3 type check:",
+      )],
+      ["code", "typescript", `// next.config.ts
+import type { NextConfig } from "next";
+
+const nextConfig: NextConfig = {
+  experimental: {
+    serverActions: {
+      // Only if a proxy or CDN serves the app under another host
+      allowedOrigins: ["app.example.com"],
+      // Default is 1 MB; raise it only for actions that receive files
+      bodySizeLimit: "2mb",
+    },
+  },
+};
+
+export default nextConfig;`],
+      ["h2", L("Errores comunes en Server Actions", "Common Server Action security mistakes")],
+      ["ul", [
+        L("Comprobar la sesión solo en la página o en el Proxy y no dentro de la acción.", "Checking the session only in the page or in Proxy, not inside the action."),
+        L("Comprobar que hay sesión, pero no que el recurso pertenece a ese usuario u organización.", "Checking that a session exists but not that the resource belongs to that user or organization."),
+        L("Pasar Object.fromEntries(formData) directamente al update: el cliente puede añadir campos como role, plan u orgId.", "Passing Object.fromEntries(formData) straight to the update: the client can add fields such as role, plan or orgId."),
+        L("Devolver el registro completo de la base de datos. Lo que retorna una acción se serializa y llega al navegador.", "Returning the full database record. Whatever an action returns is serialized and sent to the browser."),
+        L("Fiarse del campo oculto con el identificador o de los atributos HTML de validación.", "Trusting the hidden ID field or HTML validation attributes."),
+        L("Acciones caras, como enviar correos, sin límite de peticiones.", "Expensive actions, such as sending email, without rate limiting."),
+      ]],
+      ["h2", L("Checklist para revisar tus Server Actions", "Checklist for reviewing your Server Actions")],
+      ["ol", [
+        L("Busca todos los archivos con \"use server\" y las acciones definidas dentro de componentes.", "Find every file with \"use server\" and every action defined inside a component."),
+        L("Confirma que cada acción obtiene el usuario de la sesión en el servidor, nunca de un campo del formulario.", "Confirm each action reads the user from the server-side session, never from a form field."),
+        L("Comprueba que cada acción verifica que el recurso pertenece al usuario o a su organización y que su rol lo permite.", "Check that each action verifies the resource belongs to the user or their organization and that their role allows it."),
+        L("Valida cada campo con un esquema de Zod y escribe solo los datos validados.", "Validate every field with a Zod schema and write only the validated data."),
+        L("Revisa qué devuelve cada acción y recórtalo a lo que la interfaz necesita.", "Review what each action returns and trim it to what the UI needs."),
+        L("Prueba las acciones llamándolas directamente, sin pasar por la interfaz, con un usuario de otra organización.", "Test the actions by calling them directly, without the UI, as a user from another organization."),
+      ]],
+      ["p", L(
+        "Si necesitas una revisión de seguridad de tu aplicación Next.js, incluidas las Server Actions, el control de acceso y la validación de datos, CodeGurex hace esa revisión con autorización por escrito. Puedes escribir desde la página de contacto.",
+        "If you want a security review of your Next.js app, including Server Actions, access control and input validation, CodeGurex does it with written authorization. You can get in touch from the contact page.",
+      )],
+      ["sources", [
+        [L("Next.js: guía de seguridad de datos", "Next.js: Data Security guide"), "https://nextjs.org/docs/app/guides/data-security"],
+        [L("Next.js: formularios con Server Actions", "Next.js: Forms with Server Actions"), "https://nextjs.org/docs/app/guides/forms"],
+        [L("Next.js: referencia de serverActions en next.config", "Next.js: serverActions config reference"), "https://nextjs.org/docs/app/api-reference/config/next-config-js/serverActions"],
+        [L("Zod: formato de errores (z.flattenError)", "Zod: Formatting errors (z.flattenError)"), "https://zod.dev/error-formatting"],
+        [L("Zod 4: cambios respecto a Zod 3", "Zod 4: migration guide and changelog"), "https://zod.dev/v4/changelog"],
+      ]],
+    ],
+  },
+  {
     id: "pgbouncer-security-release-december-2026",
     slug: L("pgbouncer-1-26-2-vulnerabilidades-supabase", "pgbouncer-1-26-2-security-fixes-supabase"),
     title: L("PgBouncer 1.26.2: vulnerabilidades y aviso de Supabase", "PgBouncer 1.26.2 security fixes and the Supabase pooler"),
@@ -202,7 +399,7 @@ ALTER ROLE app_backend VALID UNTIL '2027-12-31';
     published: "2026-12-22",
     updated: "2026-12-22",
     topic: L("Desarrollo de software", "Software development"),
-    related: [["service", "web-applications"], ["service", "custom-systems"], ["research", "nextjs-security-release-december-2026"]],
+    related: [["service", "web-applications"], ["service", "custom-systems"], ["research", "nextjs-security-release-december-2026"], ["research", "secure-nextjs-server-actions"]],
     body: [
       ["p", L("El 16 de diciembre de 2026 el equipo de Next.js anunció que Next.js 17, previsto para principios de 2027, tendrá Turbopack como único bundler y eliminará el soporte de webpack. Si tu proyecto todavía compila con webpack, ahora es buen momento para planificar el cambio.", "On December 16, 2026, the Next.js team announced that Next.js 17, planned for early 2027, will make Turbopack the only bundler and remove webpack support. If your project still builds with webpack, now is a good time to plan the switch.")],
       ["p", L("En este artículo explico cómo saber qué ata tu proyecto a webpack, cómo traducir las configuraciones más comunes y cómo comprobar que la migración no rompe nada. Todo el código lo he probado con Next.js 16.5.3.", "This article covers how to find what ties your project to webpack, how to translate the most common configurations and how to check that the migration breaks nothing. I tested all the code with Next.js 16.5.3.")],
