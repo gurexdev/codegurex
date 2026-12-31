@@ -6,7 +6,7 @@ Palabra clave principal entre paréntesis (ES / EN).
 
 ## Next.js y React
 - [x] 2026-12-29 · Cómo proteger las Server Actions de Next.js: autenticación, autorización y validación con Zod (server actions seguridad / secure next.js server actions) · `secure-nextjs-server-actions`
-- [ ] Cabeceras de seguridad y Content Security Policy en Next.js sin romper la web (csp next.js / next.js content security policy)
+- [x] 2026-12-31 · Cabeceras de seguridad y Content Security Policy en Next.js sin romper la web (csp next.js / next.js content security policy) · `nextjs-content-security-policy`
 - [ ] Autenticación en el middleware de Next.js: qué protege y qué no (middleware next.js autenticación / next.js middleware auth)
 - [ ] Variables de entorno en Next.js: qué llega al navegador y cómo evitar filtrar secretos (variables de entorno next.js / next.js environment variables security)
 

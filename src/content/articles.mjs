@@ -13,6 +13,239 @@ export const AUTHOR = {
 
 export const ARTICLES = [
   {
+    id: "nextjs-content-security-policy",
+    slug: L("csp-nextjs-cabeceras-seguridad", "nextjs-content-security-policy-headers"),
+    title: L("CSP en Next.js: cabeceras de seguridad sin romper la web", "Next.js Content Security Policy without breaking your app"),
+    h1: L(
+      "Content Security Policy en Next.js: nonce, modo informe y cabeceras de seguridad sin romper la web",
+      "Next.js Content Security Policy: nonces, report-only mode and security headers without breaking your app",
+    ),
+    description: L(
+      "Cómo configurar una Content Security Policy con nonce y cabeceras de seguridad en Next.js 16, probarla en modo informe y activarla sin romper la aplicación.",
+      "How to set a nonce-based Content Security Policy and security headers in Next.js 16, test it in report-only mode and enforce it without breaking your app.",
+    ),
+    published: "2026-12-31",
+    updated: "2026-12-31",
+    topic: L("Ciberseguridad", "Cybersecurity"),
+    related: [["service", "application-security"], ["service", "web-applications"], ["research", "secure-nextjs-server-actions"], ["research", "website-security-checklist"]],
+    body: [
+      ["p", L(
+        "Una Content Security Policy (CSP) le dice al navegador qué scripts, estilos, imágenes y conexiones puede usar una página. Si un atacante consigue inyectar un script en tu HTML, el navegador se niega a ejecutarlo. La documentación de Next.js la presenta como protección frente a cross-site scripting, clickjacking y otras inyecciones de código.",
+        "A Content Security Policy (CSP) tells the browser which scripts, styles, images and connections a page may use. If an attacker manages to inject a script into your HTML, the browser refuses to run it. The Next.js docs describe it as protection against cross-site scripting, clickjacking and other code injection attacks.",
+      )],
+      ["p", L(
+        "El problema es que una CSP mal configurada rompe la aplicación: scripts de Next.js bloqueados, hidratación fallida, analítica que deja de cargar. En esta guía monto una CSP con nonce en Next.js 16.5.3, la pruebo primero en modo informe y después la activo. Todo el código lo compilé, lo ejecuté y lo probé en Chromium.",
+        "The catch is that a misconfigured CSP breaks the app: blocked Next.js scripts, failed hydration, analytics that stop loading. In this guide I set up a nonce-based CSP on Next.js 16.5.3, test it in report-only mode first and then enforce it. I built, ran and tested all the code in Chromium.",
+      )],
+      ["h2", L("Nonce, cabecera fija o SRI: qué opción elegir en Next.js", "Nonce, static header or SRI: which Next.js CSP approach to choose")],
+      ["p", L(
+        "Next.js documenta tres formas de aplicar una CSP. La diferencia está en lo seguras que son y en cómo afectan al renderizado:",
+        "Next.js documents three ways to apply a CSP. They differ in how strict they are and how they affect rendering:",
+      )],
+      ["ul", [
+        L(
+          "Con nonce: la más estricta. Exige renderizado dinámico en todas las páginas, desactiva la generación estática y el ISR, impide el caché en CDN sin configuración adicional y no es compatible con Partial Prerendering.",
+          "Nonce-based: the strictest. It requires dynamic rendering on every page, disables static generation and ISR, prevents CDN caching without extra setup and is incompatible with Partial Prerendering.",
+        ),
+        L(
+          "Cabecera fija en next.config: mantiene las páginas estáticas, pero el ejemplo oficial usa 'unsafe-inline' en script-src, lo que deja pasar los scripts inline inyectados.",
+          "Static header in next.config: keeps pages static, but the official example uses 'unsafe-inline' in script-src, which lets injected inline scripts through.",
+        ),
+        L(
+          "Subresource Integrity (SRI): calcula hashes de los scripts en el build y permite una CSP estricta con páginas estáticas. Es experimental, solo funciona con el App Router y no cubre scripts generados en tiempo de ejecución.",
+          "Subresource Integrity (SRI): hashes scripts at build time and allows a strict CSP with static pages. It is experimental, App Router only, and cannot handle scripts generated at runtime.",
+        ),
+      ]],
+      ["p", L(
+        "Para una aplicación con sesión de usuario y datos sensibles, que ya se renderiza de forma dinámica, el nonce es la opción natural. Es la que desarrollo en el resto del artículo.",
+        "For an app with user sessions and sensitive data, which is already rendered dynamically, nonces are the natural fit. That is the approach the rest of this article follows.",
+      )],
+      ["h2", L("Cómo generar el nonce en el Proxy de Next.js 16", "How to generate the nonce in Next.js 16 Proxy")],
+      ["p", L(
+        "El nonce es una cadena aleatoria que cambia en cada petición. El Proxy (antes middleware) lo genera, lo mete en la política y pasa esa política tanto a la respuesta como a la petición que llega al renderizado. Parto del ejemplo oficial con tres cambios: modo informe por defecto, connect-src explícito y un endpoint de informes.",
+        "The nonce is a random string that changes on every request. Proxy (formerly middleware) generates it, adds it to the policy and passes that policy both to the response and to the request that reaches rendering. I start from the official example with three changes: report-only by default, an explicit connect-src and a reporting endpoint.",
+      )],
+      ["code", "typescript", `// proxy.ts
+import { NextResponse, type NextRequest } from "next/server";
+
+export function proxy(request: NextRequest) {
+  // A fresh, unpredictable nonce for every request
+  const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
+  const isDev = process.env.NODE_ENV === "development";
+
+  const csp = [
+    "default-src 'self'",
+    \`script-src 'self' 'nonce-\${nonce}' 'strict-dynamic'\${isDev ? " 'unsafe-eval'" : ""}\`,
+    \`style-src 'self' \${isDev ? "'unsafe-inline'" : \`'nonce-\${nonce}'\`}\`,
+    "img-src 'self' blob: data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+    "upgrade-insecure-requests",
+    "report-uri /api/csp-report",
+  ].join("; ");
+
+  // Start in report-only mode: the browser reports violations but blocks nothing
+  const header = process.env.CSP_ENFORCE === "true"
+    ? "Content-Security-Policy"
+    : "Content-Security-Policy-Report-Only";
+
+  // Next.js reads the nonce from the request header and adds it to its own scripts
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set(header, csp);
+
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
+  response.headers.set(header, csp);
+  return response;
+}
+
+export const config = {
+  matcher: [
+    {
+      // Skip API routes, static files, image optimization and prefetches
+      source: "/((?!api|_next/static|_next/image|favicon.ico).*)",
+      missing: [
+        { type: "header", key: "next-router-prefetch" },
+        { type: "header", key: "purpose", value: "prefetch" },
+      ],
+    },
+  ],
+};`],
+      ["p", L(
+        "Durante el renderizado, Next.js lee el nonce de la cabecera de la petición y lo añade a sus scripts, a los bundles de cada página y a los componentes Script que reciben la prop nonce. Comprobé en el código de Next.js 16.5.3 que, si no encuentra Content-Security-Policy, lo busca en Content-Security-Policy-Report-Only, así que el modo informe también funciona.",
+        "During rendering, Next.js reads the nonce from the request header and adds it to its own scripts, to each page's bundles and to Script components that receive the nonce prop. I checked the Next.js 16.5.3 source: if it finds no Content-Security-Policy header, it falls back to Content-Security-Policy-Report-Only, so report-only mode works too.",
+      )],
+      ["p", L(
+        "'strict-dynamic' hace que los scripts que cargan los scripts con nonce hereden esa confianza, y que se ignoren las listas como 'self'. 'unsafe-eval' solo se añade en desarrollo, porque React lo usa para depurar y, según la documentación, ni React ni Next.js usan eval en producción.",
+        "'strict-dynamic' makes scripts loaded by nonce-bearing scripts inherit that trust, and makes allowlists such as 'self' be ignored. 'unsafe-eval' is only added in development, because React uses it for debugging and, according to the docs, neither React nor Next.js uses eval in production.",
+      )],
+      ["h2", L("Cómo usar el nonce en tus propios scripts", "How to use the nonce in your own scripts")],
+      ["p", L(
+        "Los scripts de Next.js reciben el nonce solos, pero los tuyos no. Léelo con headers() y pásalo al componente Script. La página tiene que renderizarse en cada petición; connection() lo garantiza.",
+        "Next.js scripts get the nonce automatically, but yours do not. Read it with headers() and pass it to the Script component. The page has to render on every request, and connection() guarantees that.",
+      )],
+      ["code", "typescript", `// app/page.tsx
+import { connection } from "next/server";
+import { headers } from "next/headers";
+import Script from "next/script";
+import { Counter } from "./counter/counter";
+
+export default async function Page() {
+  // Nonces need a fresh render per request, so opt out of static rendering
+  await connection();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
+  return (
+    <main>
+      <h1>CSP test</h1>
+      <Counter />
+      {/* Your own inline script: it only runs if it carries the nonce */}
+      <Script id="app-config" nonce={nonce} strategy="afterInteractive">
+        {\`window.__appReady = true;\`}
+      </Script>
+    </main>
+  );
+}`],
+      ["h2", L("Cómo probar la CSP en modo informe antes de activarla", "How to test the CSP in report-only mode before enforcing it")],
+      ["p", L(
+        "Con Content-Security-Policy-Report-Only el navegador no bloquea nada: solo informa de lo que habría bloqueado. Así puedes desplegar la política, recoger las infracciones reales durante unos días y corregirlas antes de activarla. Este Route Handler recibe los informes que envía el navegador:",
+        "With Content-Security-Policy-Report-Only the browser blocks nothing: it only reports what it would have blocked. That lets you deploy the policy, collect real violations for a few days and fix them before enforcing it. This Route Handler receives the reports the browser sends:",
+      )],
+      ["code", "typescript", `// app/api/csp-report/route.ts
+// Receives violation reports sent by the browser (report-uri)
+export async function POST(request: Request) {
+  const body = await request.text();
+  if (body.length > 10_000) return new Response(null, { status: 413 });
+  try {
+    const report = JSON.parse(body)["csp-report"] ?? {};
+    console.warn("CSP violation", {
+      directive: report["effective-directive"],
+      blocked: report["blocked-uri"],
+      page: report["document-uri"],
+    });
+  } catch {
+    return new Response(null, { status: 400 });
+  }
+  return new Response(null, { status: 204 });
+}`],
+      ["p", L(
+        "Lo probé con una página que simula un XSS: un script inline sin nonce dentro del HTML. En modo informe, la aplicación funcionó, el script se ejecutó y llegó el informe al endpoint. Con CSP_ENFORCE=true, el script inyectado quedó bloqueado, se envió el informe y la aplicación siguió funcionando.",
+        "I tested it with a page that simulates XSS: an inline script without a nonce inside the HTML. In report-only mode the app worked, the script ran and the report reached the endpoint. With CSP_ENFORCE=true the injected script was blocked, the report was sent and the app kept working.",
+      )],
+      ["p", L(
+        "En ambos modos los 11 scripts que generó Next.js llevaban el nonce correcto, el nonce cambiaba en cada petición, el componente cliente se hidrató y el script propio con nonce se ejecutó. El endpoint respondió 204 a un informe válido, 400 a un cuerpo que no es JSON y 413 a uno de 20 KB.",
+        "In both modes all 11 scripts Next.js generated carried the correct nonce, the nonce changed on every request, the client component hydrated and my own nonce-bearing script ran. The endpoint answered 204 to a valid report, 400 to a non-JSON body and 413 to a 20 KB body.",
+      )],
+      ["note", L(
+        "Dos detalles. En modo informe, Chromium avisa en la consola de que ignora upgrade-insecure-requests; es esperable y desaparece al activar la política. Y MDN marca report-uri como obsoleta en favor de report-to: si pones ambas, los navegadores que soportan report-to ignoran report-uri.",
+        "Two details. In report-only mode Chromium logs that it ignores upgrade-insecure-requests; that is expected and goes away once the policy is enforced. And MDN marks report-uri as deprecated in favor of report-to: if you set both, browsers that support report-to ignore report-uri.",
+      )],
+      ["h2", L("Cabeceras de seguridad que conviene añadir en next.config", "Security headers worth adding in next.config")],
+      ["p", L(
+        "La CSP depende del nonce y vive en el Proxy. El resto de cabeceras son fijas y van mejor en next.config. Esta configuración pasó la comprobación de tipos de Next.js 16.5.3 y las cuatro cabeceras aparecieron en la respuesta:",
+        "The CSP depends on the nonce, so it lives in Proxy. The other headers are fixed and fit better in next.config. This configuration passed the Next.js 16.5.3 type check and all four headers showed up in the response:",
+      )],
+      ["code", "typescript", `// next.config.ts
+import type { NextConfig } from "next";
+
+const securityHeaders = [
+  // HTTPS only, for two years, including subdomains
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  // Do not guess content types (blocks MIME sniffing)
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // Send only the origin to other sites, never the full URL
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Turn off browser features the app does not use
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/(.*)", headers: securityHeaders }];
+  },
+};
+
+export default nextConfig;`],
+      ["p", L(
+        "Con includeSubDomains, todos los subdominios quedan obligados a usar HTTPS: la documentación de Next.js advierte que bloquea los que solo se sirven por HTTP. X-Frame-Options ya no hace falta, porque frame-ancestors de la CSP la sustituye. poweredByHeader: false elimina la cabecera x-powered-by, que en la prueba dejó de aparecer.",
+        "With includeSubDomains every subdomain must use HTTPS: the Next.js docs warn that it blocks subdomains served only over HTTP. X-Frame-Options is no longer needed, because the CSP frame-ancestors directive supersedes it. poweredByHeader: false removes the x-powered-by header, which no longer appeared in my test.",
+      )],
+      ["h2", L("Errores comunes al configurar CSP en Next.js", "Common Next.js CSP mistakes")],
+      ["ul", [
+        L("Activar la política directamente en producción sin pasar por el modo informe.", "Enforcing the policy straight in production without a report-only phase."),
+        L("Usar un nonce fijo o generado una sola vez: tiene que ser nuevo e impredecible en cada petición.", "Using a fixed nonce or one generated once: it must be new and unpredictable on every request."),
+        L("Aplicar nonces a páginas estáticas: no hay petición en el build, así que no hay nonce que inyectar.", "Using nonces on static pages: there is no request at build time, so there is no nonce to inject."),
+        L("Dejar 'unsafe-eval' o 'unsafe-inline' en producción porque eran necesarios en desarrollo.", "Leaving 'unsafe-eval' or 'unsafe-inline' in production because development needed them."),
+        L("Olvidar el nonce en scripts propios o de terceros, como la analítica.", "Forgetting the nonce on your own or third-party scripts, such as analytics."),
+        L("Un matcher del Proxy que deja fuera rutas que sirven HTML.", "A Proxy matcher that leaves out routes that serve HTML."),
+      ]],
+      ["h2", L("Cómo activar la CSP paso a paso", "How to roll out the CSP step by step")],
+      ["ol", [
+        L("Añade las cabeceras fijas en next.config y comprueba que aparecen en la respuesta.", "Add the fixed headers in next.config and check they appear in the response."),
+        L("Despliega el Proxy en modo informe con el endpoint de informes.", "Deploy Proxy in report-only mode with the reporting endpoint."),
+        L("Recorre la aplicación, incluidos el login, los pagos y la analítica, y revisa los informes.", "Walk through the app, including login, payments and analytics, and review the reports."),
+        L("Corrige cada infracción: añade el nonce al script o el dominio a la directiva que corresponda.", "Fix each violation: add the nonce to the script or the domain to the matching directive."),
+        L("Cuando ya no lleguen informes nuevos, activa la política con CSP_ENFORCE=true y sigue vigilando el endpoint.", "Once no new reports arrive, enforce the policy with CSP_ENFORCE=true and keep watching the endpoint."),
+      ]],
+      ["p", L(
+        "Si necesitas revisar las cabeceras de seguridad y la CSP de tu aplicación Next.js, CodeGurex hace esa revisión con autorización por escrito, junto con el resto de controles de seguridad de la aplicación. Puedes escribir desde la página de contacto.",
+        "If you need a review of your Next.js app's security headers and CSP, CodeGurex does it with written authorization, together with the rest of the application's security controls. You can get in touch from the contact page.",
+      )],
+      ["sources", [
+        [L("Next.js: cómo configurar una Content Security Policy", "Next.js: How to set a Content Security Policy"), "https://nextjs.org/docs/app/guides/content-security-policy"],
+        [L("Next.js: headers en next.config y cabeceras de seguridad", "Next.js: headers in next.config and security headers"), "https://nextjs.org/docs/app/api-reference/config/next-config-js/headers"],
+        [L("MDN: Content-Security-Policy-Report-Only", "MDN: Content-Security-Policy-Report-Only"), "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy-Report-Only"],
+        [L("MDN: directiva report-uri", "MDN: report-uri directive"), "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-uri"],
+        [L("MDN: script-src y 'strict-dynamic'", "MDN: script-src and 'strict-dynamic'"), "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src"],
+      ]],
+    ],
+  },
+  {
     id: "secure-nextjs-server-actions",
     slug: L("seguridad-server-actions-nextjs-zod", "secure-nextjs-server-actions-zod"),
     title: L("Seguridad de Server Actions en Next.js: auth y Zod", "Secure Next.js Server Actions: auth, roles and Zod"),
@@ -27,7 +260,7 @@ export const ARTICLES = [
     published: "2026-12-29",
     updated: "2026-12-29",
     topic: L("Ciberseguridad", "Cybersecurity"),
-    related: [["service", "application-security"], ["service", "web-applications"], ["research", "nextjs-security-release-december-2026"], ["research", "supabase-rls"]],
+    related: [["service", "application-security"], ["service", "web-applications"], ["research", "nextjs-security-release-december-2026"], ["research", "nextjs-content-security-policy"]],
     body: [
       ["p", L(
         "Las Server Actions permiten que un formulario de Next.js llame a una función del servidor sin escribir una API. Es cómodo, pero esconde un detalle: cada acción es un endpoint que cualquiera puede llamar con una petición POST, haya o no un botón en la pantalla.",
